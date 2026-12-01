@@ -13,7 +13,7 @@ This project is pre-1.0; any release may change schemas incompatibly.
   `peak_demand_mw`, `construction_year`, voluntary curtailment (`max_demand_curtailment`,
   `curtailment_cost`), `value_of_lost_load` for the rest, and time shifting
   (`flexible_fraction`, `max_demand_delay`, `max_demand_advance`, `shift_efficiency`,
-  `shift_cost`).
+  `shift_cost`). It requires `financial_data`, whose rates discount its costs.
 - `RetrofitPotential.retrofit_efficiency`: option capacity obtained per unit of source
   capacity retrofitted, replacing `retrofit_fraction`.
 

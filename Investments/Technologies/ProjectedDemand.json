@@ -97,9 +97,14 @@
       "description": "Cost of shifting demand, per MWh shifted. Units: USD/MWh.",
       "$ref": "../../Core/common.json#/$defs/ValueCurve",
       "x-unit": "USD/MWh"
+    },
+    "financial_data": {
+      "description": "Struct containing relevant financial information for a technology.",
+      "$ref": "../Financials/TechnologyFinancialData.json"
     }
   },
   "required": [
+    "financial_data",
     "id",
     "name",
     "power_systems_type"
