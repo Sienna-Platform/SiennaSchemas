@@ -138,6 +138,79 @@
       "title": "EmissionBasis",
       "type": "string"
     },
+    "EnergyInputCurve": {
+      "description": "Variable operation cost of a device expressed in the energy it takes in, in the quantity `energy_input_units` names, together with the price that converts that energy to currency. `energy_input_type` says what the input is: `FUEL` the device burns, or `HEAT` it receives, such as a steam turbine fed by a heat recovery steam generator. Wraps a `ValueCurve` in input-output, incremental, or average-rate form, whose y axis is energy input per hour; exactly one of `energy_input_cost` and `energy_input_cost_time_series` supplies the price.",
+      "properties": {
+        "energy_input_cost": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Fixed energy input cost in USD per one `energy_input_units` of input, or null when energy_input_cost_time_series names a time-varying one. Exactly one of the two is set; producers and consumers enforce it."
+        },
+        "energy_input_cost_time_series": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Store-minted id of the energy input cost time series association, or null when energy_input_cost carries a fixed value. Exactly one of the two is set."
+        },
+        "energy_input_type": {
+          "default": "FUEL",
+          "description": "What the curve's input is: `FUEL` the device burns, or `HEAT` it receives.",
+          "$ref": "#/$defs/EnergyInputType"
+        },
+        "energy_input_units": {
+          "description": "The energy quantity the curve's y axis counts (per hour) and `energy_input_cost` is priced per. No default: an unstated unit is ambiguous.",
+          "$ref": "#/$defs/EnergyInputUnit"
+        },
+        "power_units": {
+          "$ref": "#/$defs/UnitSystem"
+        },
+        "startup_energy_input_offtake": {
+          "description": "Energy input consumed during startup, as a curve in `energy_input_units`.",
+          "$ref": "#/$defs/InputOutputCurve"
+        },
+        "value_curve": {
+          "$ref": "#/$defs/ValueCurve"
+        },
+        "variable_cost_type": {
+          "const": "ENERGY_INPUT",
+          "type": "string",
+          "default": "ENERGY_INPUT"
+        },
+        "vom_cost": {
+          "$ref": "#/$defs/InputOutputCurve"
+        }
+      },
+      "required": [
+        "value_curve",
+        "power_units",
+        "energy_input_units",
+        "vom_cost",
+        "variable_cost_type"
+      ],
+      "title": "EnergyInputCurve",
+      "type": "object"
+    },
+    "EnergyInputType": {
+      "description": "What an `EnergyInputCurve` takes in: `FUEL` the device burns, or `HEAT` it receives from outside, such as a steam turbine fed by a heat recovery steam generator.",
+      "enum": [
+        "FUEL",
+        "HEAT"
+      ],
+      "title": "EnergyInputType",
+      "type": "string"
+    },
+    "EnergyInputUnit": {
+      "description": "Energy quantity an `EnergyInputCurve` is expressed in: `MMBTU` (million British thermal units) or `GJ` (gigajoules) of heat content.",
+      "enum": [
+        "MMBTU",
+        "GJ"
+      ],
+      "title": "EnergyInputUnit",
+      "type": "string"
+    },
     "EnergyUnit": {
       "description": "Energy unit forming the denominator of an emission rate: `MMBTU` or `GJ` for a fuel-input basis, `MWH` for a power-output basis.",
       "enum": [
@@ -227,65 +300,6 @@
       "required": ["from_to_min", "from_to_max", "to_from_min", "to_from_max"],
       "title": "OperationalFlowLimit",
       "type": "object"
-    },
-    "FuelCurve": {
-      "description": "Variable operation cost of a device expressed in fuel consumed, in the fuel quantity `fuel_units` names, together with the price that converts fuel to currency. Wraps a `ValueCurve` in input-output, incremental, or average-rate form, whose y axis is fuel per hour; exactly one of `fuel_cost` and `fuel_cost_time_series` supplies the price.",
-      "properties": {
-        "fuel_cost": {
-          "type": [
-            "number",
-            "null"
-          ],
-          "description": "Fixed fuel cost in USD per one `fuel_units` of fuel, or null when fuel_cost_time_series names a time-varying one. Exactly one of the two is set; producers and consumers enforce it."
-        },
-        "fuel_cost_time_series": {
-          "type": [
-            "integer",
-            "null"
-          ],
-          "description": "Store-minted id of the fuel-cost time series association, or null when fuel_cost carries a fixed value. Exactly one of the two is set."
-        },
-        "fuel_units": {
-          "description": "The fuel quantity the curve's y axis counts (per hour) and `fuel_cost` is priced per. No default: an unstated fuel unit is ambiguous.",
-          "$ref": "#/$defs/FuelUnit"
-        },
-        "power_units": {
-          "$ref": "#/$defs/UnitSystem"
-        },
-        "startup_fuel_offtake": {
-          "description": "Fuel consumed during startup, as a curve in `fuel_units`.",
-          "$ref": "#/$defs/InputOutputCurve"
-        },
-        "value_curve": {
-          "$ref": "#/$defs/ValueCurve"
-        },
-        "variable_cost_type": {
-          "const": "FUEL",
-          "type": "string",
-          "default": "FUEL"
-        },
-        "vom_cost": {
-          "$ref": "#/$defs/InputOutputCurve"
-        }
-      },
-      "required": [
-        "value_curve",
-        "power_units",
-        "fuel_units",
-        "vom_cost",
-        "variable_cost_type"
-      ],
-      "title": "FuelCurve",
-      "type": "object"
-    },
-    "FuelUnit": {
-      "description": "Fuel quantity a `FuelCurve` is expressed in: `MMBTU` (million British thermal units) or `GJ` (gigajoules) of heat content.",
-      "enum": [
-        "MMBTU",
-        "GJ"
-      ],
-      "title": "FuelUnit",
-      "type": "string"
     },
     "FunctionData": {
       "description": "Raw mathematical data defining a function `f(x)` — coefficients or point tables with no units or interpretation attached. `function_type` selects the shape: linear, quadratic, piecewise linear through (x, y) points, or piecewise constant between x endpoints. What `x` and `y` stand for is supplied by whatever wraps this, and the `TIME_SERIES_*` variants hold a reference to a stored series in place of the numbers.",
@@ -606,7 +620,7 @@
       "type": "object"
     },
     "InputOutputCurve": {
-      "description": "A curve whose y values are the total input `f(x)` at production level `x` — currency per hour against MW in a cost curve, fuel per hour against MW in a fuel curve. The y axis is an absolute quantity, not a rate; use `IncrementalCurve` for marginal-rate data.",
+      "description": "A curve whose y values are the total input `f(x)` at production level `x` — currency per hour against MW in a cost curve, energy input per hour against MW in an energy input curve. The y axis is an absolute quantity, not a rate; use `IncrementalCurve` for marginal-rate data.",
       "default": {
         "curve_type": "INPUT_OUTPUT",
         "function_data": {
@@ -1118,12 +1132,12 @@
       "type": "string"
     },
     "ProductionVariableCostCurve": {
-      "description": "Variable production cost of a device, selected by `variable_cost_type` between a curve denominated directly in currency (`COST`) and one denominated in fuel with a separate fuel price (`FUEL`).",
+      "description": "Variable production cost of a device, selected by `variable_cost_type` between a curve denominated directly in currency (`COST`) and one denominated in energy input (fuel or heat) with a separate price (`ENERGY_INPUT`).",
       "title": "ProductionVariableCostCurve",
       "discriminator": {
         "mapping": {
           "COST": "#/$defs/CostCurve",
-          "FUEL": "#/$defs/FuelCurve"
+          "ENERGY_INPUT": "#/$defs/EnergyInputCurve"
         },
         "propertyName": "variable_cost_type"
       },
@@ -1132,7 +1146,7 @@
           "$ref": "#/$defs/CostCurve"
         },
         {
-          "$ref": "#/$defs/FuelCurve"
+          "$ref": "#/$defs/EnergyInputCurve"
         }
       ],
       "type": "object"
@@ -1716,7 +1730,7 @@
       "type": "object"
     },
     "ValueCurve": {
-      "description": "A cost or fuel curve: function data plus a declaration of how to read its y axis. `INPUT_OUTPUT` reads y as the total `f(x)`, `INCREMENTAL` as the marginal rate `f'(x)`, and `AVERAGE_RATE` as the average `f(x)/x`; the three can express the same underlying function and are inter-convertible given `initial_input`. The `TIME_SERIES_*` variants are the time-varying equivalents. Which form to use follows the data source: bid stacks are incremental, total cost tables input-output, efficiency tables average rate.",
+      "description": "A cost or energy input curve: function data plus a declaration of how to read its y axis. `INPUT_OUTPUT` reads y as the total `f(x)`, `INCREMENTAL` as the marginal rate `f'(x)`, and `AVERAGE_RATE` as the average `f(x)/x`; the three can express the same underlying function and are inter-convertible given `initial_input`. The `TIME_SERIES_*` variants are the time-varying equivalents. Which form to use follows the data source: bid stacks are incremental, total cost tables input-output, efficiency tables average rate.",
       "discriminator": {
         "mapping": {
           "AVERAGE_RATE": "#/$defs/AverageRateCurve",

@@ -80,11 +80,14 @@
       "FdbdPnts": {
         "$ref": "Core/common.json#/$defs/FdbdPnts"
       },
-      "FuelCurve": {
-        "$ref": "Core/common.json#/$defs/FuelCurve"
+      "EnergyInputCurve": {
+        "$ref": "Core/common.json#/$defs/EnergyInputCurve"
       },
-      "FuelUnit": {
-        "$ref": "Core/common.json#/$defs/FuelUnit"
+      "EnergyInputType": {
+        "$ref": "Core/common.json#/$defs/EnergyInputType"
+      },
+      "EnergyInputUnit": {
+        "$ref": "Core/common.json#/$defs/EnergyInputUnit"
       },
       "GenericOperationCost": {
         "$ref": "Core/common.json#/$defs/GenericOperationCost"
