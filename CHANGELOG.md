@@ -7,8 +7,20 @@ This project is pre-1.0; any release may change schemas incompatibly.
 
 ## [Unreleased]
 
+### Added
+
+- `EnergyInputType` (`FUEL`, `HEAT`) and the optional `EnergyInputCurve.energy_input_type`,
+  default `FUEL`, which says what the curve's input is.
+
 ### Changed
 
+- **Breaking:** `FuelCurve` is now `EnergyInputCurve`, so one curve can describe fuel a device
+  burns or heat it receives, such as a steam turbine fed by a heat recovery steam generator.
+  Its `variable_cost_type` tag is `ENERGY_INPUT` (was `FUEL`), and its properties are
+  `energy_input_cost`, `energy_input_cost_time_series`, `energy_input_units` and
+  `startup_energy_input_offtake` (were `fuel_cost`, `fuel_cost_time_series`, `fuel_units` and
+  `startup_fuel_offtake`). `FuelUnit` is now `EnergyInputUnit`. Documents with the old tag or
+  properties do not read; regenerate them.
 - Documented that numeric time-series feature values use JSON token spelling
   to distinguish integers from floats. Updated fixture validation to check
   the expected Python types of time-series feature values.

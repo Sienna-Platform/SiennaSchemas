@@ -284,11 +284,14 @@
       "FromTo_ToFrom": {
         "$ref": "Core/common.json#/$defs/FromTo_ToFrom"
       },
-      "FuelCurve": {
-        "$ref": "Core/common.json#/$defs/FuelCurve"
+      "EnergyInputCurve": {
+        "$ref": "Core/common.json#/$defs/EnergyInputCurve"
       },
-      "FuelUnit": {
-        "$ref": "Core/common.json#/$defs/FuelUnit"
+      "EnergyInputType": {
+        "$ref": "Core/common.json#/$defs/EnergyInputType"
+      },
+      "EnergyInputUnit": {
+        "$ref": "Core/common.json#/$defs/EnergyInputUnit"
       },
       "FunctionData": {
         "$ref": "Core/common.json#/$defs/FunctionData"
