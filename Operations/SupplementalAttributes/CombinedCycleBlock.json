@@ -21,6 +21,7 @@
     },
     "hrsg_heat_loss": {
       "type": "number",
+      "minimum": 0,
       "description": "Heat each HRSG of the block loses per hour for each committed CT that feeds it, taken from the recovered heat. Finite and not negative, in the energy input units of the block's unit curves, per hour.",
       "default": 0.0
     },

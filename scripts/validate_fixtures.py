@@ -176,6 +176,9 @@ COMPONENT = {
     "combined_cycle_block_duct_firing_no_limits": (
         "Operations/SupplementalAttributes/CombinedCycleBlock.json", None, False,
     ),
+    "combined_cycle_block_negative_heat_loss": (
+        "Operations/SupplementalAttributes/CombinedCycleBlock.json", None, False,
+    ),
 }
 
 
