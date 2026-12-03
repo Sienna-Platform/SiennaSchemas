@@ -25,6 +25,8 @@ This project is pre-1.0; any release may change schemas incompatibly.
   `startup_energy_input_offtake` (were `fuel_cost`, `fuel_cost_time_series`, `fuel_units` and
   `startup_fuel_offtake`). `FuelUnit` is now `EnergyInputUnit`. Documents with the old tag or
   properties do not read; regenerate them.
+- Documented that each CT in a `CombinedCycleAssociation` feeds a single HRSG; a CA can
+  still receive from several.
 - Documented that numeric time-series feature values use JSON token spelling
   to distinguish integers from floats. Updated fixture validation to check
   the expected Python types of time-series feature values.
