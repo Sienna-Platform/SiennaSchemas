@@ -11,6 +11,10 @@ This project is pre-1.0; any release may change schemas incompatibly.
 
 - `EnergyInputType` (`FUEL`, `HEAT`) and the optional `EnergyInputCurve.energy_input_type`,
   default `FUEL`, which says what the curve's input is.
+- `DuctFiring` and the optional `CombinedCycleBlock.duct_firing`, default empty: per steam
+  turbine of the block, the extra output from duct firing, in MW, and its fuel curve.
+- The optional `CombinedCycleBlock.hrsg_heat_loss`, default 0, the heat each HRSG loses per
+  hour for each committed CT that feeds it.
 
 ### Changed
 

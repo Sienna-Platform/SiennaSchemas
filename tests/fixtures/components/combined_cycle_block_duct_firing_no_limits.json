@@ -1,0 +1,35 @@
+{
+  "id": 7,
+  "name": "cc_block_1",
+  "configuration": "DoubleCombustionOneSteam",
+  "heat_recovery_to_steam_factor": 0.6,
+  "hrsg_heat_loss": 15.0,
+  "duct_firing": [
+    {
+      "unit_id": 3,
+      "energy_input_curve": {
+        "variable_cost_type": "ENERGY_INPUT",
+        "power_units": "NATURAL_UNITS",
+        "energy_input_units": "MMBTU",
+        "value_curve": {
+          "curve_type": "INPUT_OUTPUT",
+          "function_data": {
+            "function_type": "LINEAR",
+            "constant_term": 0.0,
+            "proportional_term": 8.5
+          }
+        },
+        "energy_input_cost": 3.2,
+        "energy_input_cost_time_series": null,
+        "vom_cost": {
+          "curve_type": "INPUT_OUTPUT",
+          "function_data": {
+            "function_type": "LINEAR",
+            "constant_term": 0,
+            "proportional_term": 0
+          }
+        }
+      }
+    }
+  ]
+}

@@ -170,6 +170,12 @@ COMPONENT = {
     "energy_input_curve_old_fuel_tag": (
         "Core/common.json", "/$defs/ProductionVariableCostCurve", False,
     ),
+    "combined_cycle_block_duct_firing": (
+        "Operations/SupplementalAttributes/CombinedCycleBlock.json", None, True,
+    ),
+    "combined_cycle_block_duct_firing_no_limits": (
+        "Operations/SupplementalAttributes/CombinedCycleBlock.json", None, False,
+    ),
 }
 
 
