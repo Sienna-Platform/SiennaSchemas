@@ -54,7 +54,7 @@
       }
     },
     "plant_associations": {
-      "description": "Links a power plant supplemental attribute (ThermalPowerPlant, HydroPowerPlant, RenewablePowerPlant, CombinedCycleFractional) to a generating unit and the group it belongs to within the plant: shafts, penstocks, PCCs, or exclusion groups.",
+      "description": "Links a power plant supplemental attribute (ThermalPowerPlant, HydroPowerPlant, RenewablePowerPlant, HybridPowerPlant, CombinedCycleFractional) to a generating unit and the group it belongs to within the plant: shafts, penstocks, PCCs, or exclusion groups.",
       "type": "array",
       "items": {
         "$ref": "../Operations/Associations/PlantAssociation.json"
