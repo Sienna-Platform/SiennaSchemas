@@ -70,5 +70,5 @@ vocabulary or components that do not exist yet.
 
 - Neither codegen toolchain renders the `x-unit` vendor extension;
   the `Units:` description sentences carry units to generated code meanwhile.
-- SiennaGridDB tables for `GenericArcImpedance`, `TransmissionInterface`, and
-  `HybridSystem` (schemas exist; no DB tables yet).
+- SiennaGridDB tables for `GenericArcImpedance` and `TransmissionInterface` (schemas exist;
+  no DB tables yet).
