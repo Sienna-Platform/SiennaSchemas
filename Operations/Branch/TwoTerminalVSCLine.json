@@ -36,9 +36,11 @@
       "x-quantity": "Conductance"
     },
     "reactive_power_setpoint_from": {
-      "description": "Reactive power setpoint of the `from` converter, injected into the `from` bus. Used when `ac_control_from` is `AC_REACTIVE_POWER`; ignored otherwise. The solved reactive power is an output. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
-      "default": 0.0,
-      "type": "number",
+      "description": "Reactive power setpoint of the `from` converter, injected into the `from` bus. Required when `ac_control_from` is `AC_REACTIVE_POWER`; `null` otherwise. The solved reactive power is an output. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
+      "type": [
+        "number",
+        "null"
+      ],
       "x-unit-discriminator": "power_units",
       "x-units": {
         "NATURAL_UNITS": "MVAr",
@@ -47,12 +49,26 @@
       "x-quantity": "ReactivePower"
     },
     "dc_control_from": {
-      "description": "DC-side control mode of the `from` converter. No default: an in-service converter always controls something on each side, so the mode is supplied explicitly.",
-      "$ref": "../../Operations/common.json#/$defs/VSCDCControlModes"
+      "description": "DC-side control mode of the `from` converter. `null` when the input data gives no mode; then no mode-selected setpoint is required.",
+      "anyOf": [
+        {
+          "$ref": "../../Operations/common.json#/$defs/VSCDCControlModes"
+        },
+        {
+          "type": "null"
+        }
+      ]
     },
     "ac_control_from": {
-      "description": "AC-side control mode of the `from` converter. No default: an in-service converter always controls something on each side, so the mode is supplied explicitly.",
-      "$ref": "../../Operations/common.json#/$defs/VSCACControlModes"
+      "description": "AC-side control mode of the `from` converter. `null` when the input data gives no mode; then no mode-selected setpoint is required.",
+      "anyOf": [
+        {
+          "$ref": "../../Operations/common.json#/$defs/VSCACControlModes"
+        },
+        {
+          "type": "null"
+        }
+      ]
     },
     "active_power_setpoint_from": {
       "description": "Active-power order of the `from` bus converter, used when `dc_control_from` is `DC_POWER`; `null` otherwise. Positive means the converter supplies power to the AC network; negative means it withdraws power from it. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
@@ -160,9 +176,11 @@
       "x-unit": "kV/MW"
     },
     "reactive_power_setpoint_to": {
-      "description": "Reactive power setpoint of the `to` converter, injected into the `to` bus. Used when `ac_control_to` is `AC_REACTIVE_POWER`; ignored otherwise. The solved reactive power is an output. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
-      "default": 0.0,
-      "type": "number",
+      "description": "Reactive power setpoint of the `to` converter, injected into the `to` bus. Required when `ac_control_to` is `AC_REACTIVE_POWER`; `null` otherwise. The solved reactive power is an output. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
+      "type": [
+        "number",
+        "null"
+      ],
       "x-unit-discriminator": "power_units",
       "x-units": {
         "NATURAL_UNITS": "MVAr",
@@ -171,12 +189,26 @@
       "x-quantity": "ReactivePower"
     },
     "dc_control_to": {
-      "description": "DC-side control mode of the `to` converter. No default: an in-service converter always controls something on each side, so the mode is supplied explicitly.",
-      "$ref": "../../Operations/common.json#/$defs/VSCDCControlModes"
+      "description": "DC-side control mode of the `to` converter. `null` when the input data gives no mode; then no mode-selected setpoint is required.",
+      "anyOf": [
+        {
+          "$ref": "../../Operations/common.json#/$defs/VSCDCControlModes"
+        },
+        {
+          "type": "null"
+        }
+      ]
     },
     "ac_control_to": {
-      "description": "AC-side control mode of the `to` converter. No default: an in-service converter always controls something on each side, so the mode is supplied explicitly.",
-      "$ref": "../../Operations/common.json#/$defs/VSCACControlModes"
+      "description": "AC-side control mode of the `to` converter. `null` when the input data gives no mode; then no mode-selected setpoint is required.",
+      "anyOf": [
+        {
+          "$ref": "../../Operations/common.json#/$defs/VSCACControlModes"
+        },
+        {
+          "type": "null"
+        }
+      ]
     },
     "active_power_setpoint_to": {
       "description": "Active-power order of the `to` bus converter, used when `dc_control_to` is `DC_POWER`; `null` otherwise. Positive means the converter supplies power to the AC network; negative means it withdraws power from it. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
@@ -332,7 +364,11 @@
     "arc",
     "rating",
     "base_power",
-    "power_units"
+    "power_units",
+    "dc_control_from",
+    "ac_control_from",
+    "dc_control_to",
+    "ac_control_to"
   ],
   "title": "TwoTerminalVSCLine",
   "type": "object",
@@ -409,6 +445,28 @@
     {
       "if": {
         "properties": {
+          "ac_control_from": {
+            "const": "AC_REACTIVE_POWER"
+          }
+        },
+        "required": [
+          "ac_control_from"
+        ]
+      },
+      "then": {
+        "required": [
+          "reactive_power_setpoint_from"
+        ],
+        "properties": {
+          "reactive_power_setpoint_from": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
           "dc_control_to": {
             "const": "DC_POWER"
           }
@@ -470,6 +528,28 @@
         ],
         "properties": {
           "power_factor_setpoint_to": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "ac_control_to": {
+            "const": "AC_REACTIVE_POWER"
+          }
+        },
+        "required": [
+          "ac_control_to"
+        ]
+      },
+      "then": {
+        "required": [
+          "reactive_power_setpoint_to"
+        ],
+        "properties": {
+          "reactive_power_setpoint_to": {
             "type": "number"
           }
         }

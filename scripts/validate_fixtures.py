@@ -149,6 +149,18 @@ COMPONENT = {
     "synchronous_condenser_regulated_bus_name": (
         "Operations/StaticInjection/SynchronousCondenser.json", None, False,
     ),
+    "synchronous_condenser_fixed_null_setpoint": (
+        "Operations/StaticInjection/SynchronousCondenser.json", None, False,
+    ),
+    "synchronous_condenser_reactive_plant": (
+        "Operations/StaticInjection/SynchronousCondenser.json", None, True,
+    ),
+    "switched_shunt_fixed": (
+        "Operations/StaticInjection/SwitchedShuntCompensator.json", None, True,
+    ),
+    "switched_shunt_fixed_null_susceptance": (
+        "Operations/StaticInjection/SwitchedShuntCompensator.json", None, False,
+    ),
     "transformer_circuit_remote_regulated": (
         "Operations/Branch/TransformerCircuit.json", None, True,
     ),

@@ -14,8 +14,8 @@
       "description": "Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).",
       "type": "boolean"
     },
-    "active_power_setpoint": {
-      "description": "Scheduled active power transfer from the `from` bus to the `to` bus. The solved from and to flows and the loss are outputs. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
+    "power_transfer_setpoint": {
+      "description": "Scheduled power transfer from the `from` bus to the `to` bus. The solved from and to flows and the loss are outputs. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
       "type": "number",
       "x-unit-discriminator": "power_units",
       "x-units": {
@@ -106,7 +106,7 @@
     "id",
     "name",
     "available",
-    "active_power_setpoint",
+    "power_transfer_setpoint",
     "rating",
     "arc",
     "reactive_power_limits_from",

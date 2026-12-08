@@ -72,12 +72,26 @@
       "$ref": "../../Core/common.json#/$defs/CurrentLossCurve"
     },
     "dc_control": {
-      "description": "DC-side control mode of the converter. No default: an in-service converter always controls something on each side, so the mode is supplied explicitly.",
-      "$ref": "../../Operations/common.json#/$defs/VSCDCControlModes"
+      "description": "DC-side control mode of the converter. `null` when the input data gives no mode; then no mode-selected setpoint is required.",
+      "anyOf": [
+        {
+          "$ref": "../../Operations/common.json#/$defs/VSCDCControlModes"
+        },
+        {
+          "type": "null"
+        }
+      ]
     },
     "ac_control": {
-      "description": "AC-side control mode of the converter. No default: an in-service converter always controls something on each side, so the mode is supplied explicitly.",
-      "$ref": "../../Operations/common.json#/$defs/VSCACControlModes"
+      "description": "AC-side control mode of the converter. `null` when the input data gives no mode; then no mode-selected setpoint is required.",
+      "anyOf": [
+        {
+          "$ref": "../../Operations/common.json#/$defs/VSCACControlModes"
+        },
+        {
+          "type": "null"
+        }
+      ]
     },
     "active_power_setpoint": {
       "description": "Active-power order of the converter, used when `dc_control` is `DC_POWER`; `null` otherwise. Positive means the converter supplies power to the AC network; negative means it withdraws power from it. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
@@ -107,9 +121,11 @@
       "x-unit": "kV"
     },
     "reactive_power_setpoint": {
-      "description": "Reactive power setpoint of the converter, injected into the AC bus. Used when `ac_control` is `AC_REACTIVE_POWER`; ignored otherwise. The solved reactive power is an output. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
-      "default": 0.0,
-      "type": "number",
+      "description": "Reactive power setpoint of the converter, injected into the AC bus. Required when `ac_control` is `AC_REACTIVE_POWER`; `null` otherwise. The solved reactive power is an output. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
+      "type": [
+        "number",
+        "null"
+      ],
       "x-unit-discriminator": "power_units",
       "x-units": {
         "NATURAL_UNITS": "MVAr",
@@ -181,7 +197,9 @@
     "rating",
     "base_power",
     "power_units",
-    "active_power_limits"
+    "active_power_limits",
+    "dc_control",
+    "ac_control"
   ],
   "title": "InterconnectingConverter",
   "type": "object",
@@ -250,6 +268,28 @@
         ],
         "properties": {
           "power_factor_setpoint": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "ac_control": {
+            "const": "AC_REACTIVE_POWER"
+          }
+        },
+        "required": [
+          "ac_control"
+        ]
+      },
+      "then": {
+        "required": [
+          "reactive_power_setpoint"
+        ],
+        "properties": {
+          "reactive_power_setpoint": {
             "type": "number"
           }
         }

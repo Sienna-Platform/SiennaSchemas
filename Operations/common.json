@@ -42,8 +42,8 @@
       "title": "FACTSControlDeviceControlMode",
       "type": "string"
     },
-    "SwitchedAdmittanceControlMode": {
-      "description": "Control mode of a switched shunt admittance (PSS/E MODSW). `UNDEFINED` leaves the mode unspecified; `FIXED` holds the admittance constant. `DISCRETE_VOLTAGE` and `CONTINUOUS_VOLTAGE` regulate voltage in steps or continuously and use `voltage_limits`. `DISCRETE_REACTIVE_PLANT`, `DISCRETE_REACTIVE_VSC`, `DISCRETE_ADMITTANCE_REMOTE` and `DISCRETE_REACTIVE_FACTS` regulate a plant's, a voltage-source-converter terminal's, a remote bus's, or a FACTS device's reactive quantity in steps and use `reactive_power_range_limits`.",
+    "SwitchedShuntCompensatorControlMode": {
+      "description": "Control mode of a switched shunt compensator (PSS/E MODSW). `UNDEFINED` leaves the mode unspecified; `FIXED` holds the admittance constant. `DISCRETE_VOLTAGE` and `CONTINUOUS_VOLTAGE` regulate voltage in steps or continuously and use `voltage_limits`. `DISCRETE_REACTIVE_PLANT`, `DISCRETE_REACTIVE_VSC`, `DISCRETE_ADMITTANCE_REMOTE` and `DISCRETE_REACTIVE_FACTS` regulate a plant's, a voltage-source-converter terminal's, a remote bus's, or a FACTS device's reactive quantity in steps and use `reactive_power_range_limits`.",
       "enum": [
         "UNDEFINED",
         "FIXED",
@@ -54,7 +54,20 @@
         "DISCRETE_ADMITTANCE_REMOTE",
         "DISCRETE_REACTIVE_FACTS"
       ],
-      "title": "SwitchedAdmittanceControlMode",
+      "title": "SwitchedShuntCompensatorControlMode",
+      "type": "string"
+    },
+    "SynchronousCondenserControlMode": {
+      "description": "Control mode of a synchronous condenser. `UNDEFINED` leaves the mode unspecified; `FIXED` holds the reactive power at `reactive_power_setpoint`. `VOLTAGE` holds the voltage magnitude of the regulated bus at the `voltage_setpoint` of that bus. `REACTIVE_PLANT`, `REACTIVE_VSC` and `REACTIVE_FACTS` regulate a plant's, a voltage-source-converter terminal's, or a FACTS device's reactive quantity at the regulated bus and use `reactive_power_range_limits`.",
+      "enum": [
+        "UNDEFINED",
+        "FIXED",
+        "VOLTAGE",
+        "REACTIVE_PLANT",
+        "REACTIVE_VSC",
+        "REACTIVE_FACTS"
+      ],
+      "title": "SynchronousCondenserControlMode",
       "type": "string"
     },
     "CombinedCycleConfiguration": {

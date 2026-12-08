@@ -27,9 +27,11 @@
       ]
     },
     "active_power_setpoint": {
-      "description": "Active power dispatch setpoint. At a `REF` bus, or for a unit that shares the slack, the solve can change the delivered active power, which is an output. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
-      "default": 0.0,
-      "type": "number",
+      "description": "Active power dispatch setpoint. At a `REF` bus, or for a unit that shares the slack, the solve can change the delivered active power, which is an output. `null` when the source gives no setpoint. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
+      "type": [
+        "number",
+        "null"
+      ],
       "x-unit-discriminator": "power_units",
       "x-units": {
         "NATURAL_UNITS": "MW",
@@ -38,9 +40,11 @@
       "x-quantity": "ActivePower"
     },
     "reactive_power_setpoint": {
-      "description": "Fixed reactive power injection, used under PQ control. At a regulating device, the bus `voltage_setpoint` is the target and the delivered reactive power is an output. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
-      "default": 0.0,
-      "type": "number",
+      "description": "Fixed reactive power injection, used under PQ control. At a regulating device, the bus `voltage_setpoint` is the target and the delivered reactive power is an output. `null` when the source gives no setpoint. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
+      "type": [
+        "number",
+        "null"
+      ],
       "x-unit-discriminator": "power_units",
       "x-units": {
         "NATURAL_UNITS": "MVAr",
@@ -104,7 +108,7 @@
       "x-quantity": "Reactance"
     },
     "voltage_magnitude": {
-      "description": "Internal voltage. Units: pu.",
+      "description": "Magnitude of the source voltage behind the Thevenin impedance (`r`, `x`), as a multiple of `base_voltage`. Units: pu.",
       "default": 1.0,
       "type": "number",
       "x-unit": "pu",
@@ -112,7 +116,7 @@
       "x-unit-base": "base_voltage"
     },
     "voltage_angle": {
-      "description": "Internal angle. Units: rad.",
+      "description": "Angle of the source voltage behind the Thevenin impedance (`r`, `x`). Units: rad.",
       "default": 0.0,
       "type": "number",
       "x-unit": "rad"
@@ -211,7 +215,9 @@
     "available",
     "bus",
     "operation_cost",
-    "power_units"
+    "power_units",
+    "active_power_setpoint",
+    "reactive_power_setpoint"
   ],
   "title": "EnergySource",
   "type": "object"
