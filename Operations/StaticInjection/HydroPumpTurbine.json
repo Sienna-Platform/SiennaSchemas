@@ -179,12 +179,12 @@
       "x-quantity": "ActivePower"
     },
     "efficiency": {
-      "description": "Turbine/Pump efficiency [0, 1.0]. Units: 1.",
+      "description": "Turbine/Pump efficiency (0, 1.0]. Both must be greater than zero. Units: 1.",
       "default": {
         "turbine": 1.0,
         "pump": 1.0
       },
-      "$ref": "../../Core/common.json#/$defs/TurbinePump",
+      "$ref": "../../Core/common.json#/$defs/TurbinePumpEfficiency",
       "x-unit": "1",
       "x-quantity": "Fraction"
     },

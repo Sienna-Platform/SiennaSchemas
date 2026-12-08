@@ -1666,6 +1666,27 @@
       "title": "TurbinePump",
       "type": "object"
     },
+    "TurbinePumpEfficiency": {
+      "description": "A pair of efficiencies, one for the turbine (generating) mode and one for the pump (charging) mode of a pumped hydro unit. Each is a fraction in (0, 1.0]: a zero efficiency is rejected.",
+      "properties": {
+        "turbine": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "pump": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "turbine",
+        "pump"
+      ],
+      "title": "TurbinePumpEfficiency",
+      "type": "object"
+    },
     "UnitSystem": {
       "description": "Unit basis a stored value is expressed in. COMPONENT_BASE: per-unit against a base the component records itself. NATURAL_UNITS: the quantity's own physical unit. No system-wide option: a value per-unitized against a shared base records that base on the component and rides as COMPONENT_BASE. Used in three scopes, each read against its own record rather than a document-wide table: a component's own `power_units` (against that component's `base_power`), a cost payload's own `power_units` (e.g. `CostCurve`, against the owning component's `base_power`), and a time series association's own `unit_system` (governing only that one series).",
       "enum": [

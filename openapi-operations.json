@@ -401,6 +401,9 @@
       "TurbinePump": {
         "$ref": "Core/common.json#/$defs/TurbinePump"
       },
+      "TurbinePumpEfficiency": {
+        "$ref": "Core/common.json#/$defs/TurbinePumpEfficiency"
+      },
       "UnitSystem": {
         "$ref": "Core/common.json#/$defs/UnitSystem"
       },
