@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "A switched shunt compensator, with discrete steps to adjust its admittance.\n\nMost often used in power flow studies. `susceptance_setting` is the as-set susceptance; the blocks give the available steps through `steps_per_block`, `conductance_per_step` and `susceptance_per_step`. There is no fixed base admittance: a PSS/E SWITCHED SHUNT record carries only BINIT and the per-block increments.",
+  "description": "A switched shunt compensator, with discrete steps to adjust its admittance.\n\nMost often used in power flow studies. `susceptance_setting` is the switched-in susceptance; the blocks give the available steps through `steps_per_block`, `conductance_per_step` and `susceptance_per_step`. There is no fixed base admittance: a PSS/E SWITCHED SHUNT record carries only BINIT and the per-block increments.",
   "properties": {
     "id": {
       "description": "Unique integer identifier for this component.",
@@ -24,7 +24,7 @@
       "$ref": "../../Core/common.json#/$defs/ShuntAdmittanceUnitBasis"
     },
     "steps_engaged": {
-      "description": "Vector with the as-set number of steps engaged (switched in) for each adjustable shunt block; it gives the start position only when `susceptance_setting` is null. For example, `steps_engaged[2]` is the number of steps in service at block 2, and cannot exceed `steps_per_block[2]`. The solved steps are an output.",
+      "description": "Vector with the number of steps engaged (switched in) for each adjustable shunt block; it gives the start position only when `susceptance_setting` is null. For example, `steps_engaged[2]` is the number of steps in service at block 2, and cannot exceed `steps_per_block[2]`. The solved steps are an output.",
       "type": "array",
       "items": {
         "type": "integer"
@@ -64,7 +64,7 @@
       "x-quantity": "Susceptance"
     },
     "susceptance_setting": {
-      "description": "As-set switched shunt susceptance (PSS/E BINIT). In `FIXED` mode it is the locked value and must not be null; in the control modes it is the start position. `null` only when the input data gives no as-set value; the start position is then the sum over blocks of `steps_engaged[i]` * `susceptance_per_step[i]`, and the conductance is the same sum over `conductance_per_step`. The solved susceptance is an output. Units: per admittance_units — NATURAL_UNITS: S, COMPONENT_MVAR: MVAr .",
+      "description": "Switched-in shunt susceptance (PSS/E BINIT). In `FIXED` mode it is the locked value and must not be null; in the control modes it is the start position. `null` only when the input data gives no value; the start position is then the sum over blocks of `steps_engaged[i]` * `susceptance_per_step[i]`, and the conductance is the same sum over `conductance_per_step`. The solved susceptance is an output. Units: per admittance_units — NATURAL_UNITS: S, COMPONENT_MVAR: MVAr .",
       "type": [
         "number",
         "null"

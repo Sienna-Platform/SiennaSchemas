@@ -19,7 +19,7 @@
       "type": "integer"
     },
     "active_power": {
-      "description": "Snapshot active power demand. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
+      "description": "Active power demand at the operating point that the data describes, for example a power flow case. An operational simulation uses the `max_active_power` time series instead. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
       "type": "number",
       "x-unit-discriminator": "power_units",
       "x-units": {
@@ -29,7 +29,7 @@
       "x-quantity": "ActivePower"
     },
     "reactive_power": {
-      "description": "Snapshot reactive power demand. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
+      "description": "Reactive power demand at the operating point that the data describes, for example a power flow case. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
       "type": "number",
       "x-unit-discriminator": "power_units",
       "x-units": {

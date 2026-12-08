@@ -15,14 +15,14 @@
       "type": "integer"
     },
     "tap_ratio": {
-      "description": "Normalized tap ratio as set, varying between 0 and 2, with 1 centered at the nominal voltage. When `control_objective` moves the tap, this is the start position; the solved position is an output. Units: 1.",
+      "description": "Normalized tap ratio, varying between 0 and 2, with 1 centered at the nominal voltage. When `control_objective` moves the tap, this is the start position; the solved position is an output. Units: 1.",
       "default": 1.0,
       "type": "number",
       "x-unit": "1",
       "x-quantity": "Dimensionless"
     },
     "phase_shift": {
-      "description": "Phase shift across this circuit as set. When `control_objective` moves the phase angle, this is the start position; the solved phase shift is an output. Units: rad.",
+      "description": "Phase shift across this circuit. When `control_objective` moves the phase angle, this is the start position; the solved phase shift is an output. Units: rad.",
       "default": 0.0,
       "type": "number",
       "x-unit": "rad"

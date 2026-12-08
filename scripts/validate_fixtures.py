@@ -303,7 +303,7 @@ def check_dynamics(validator, failures):
 
     def static_row(doc):
         return {"available": True, "bus": 1, "active_power_setpoint": 50.0, "reactive_power_setpoint": 0.0, "rating": 60.0,
-                "prime_mover_type": "PVe", "power_factor": 1.0,
+                "prime_mover_type": "PVe", "power_factor_setpoint": 1.0,
                 "operation_cost": {"cost_type": "RENEWABLE", "variable_operation_cost": static(doc)[
                     "operation_cost"]["variable_operation_cost"]},
                 "base_power": 100.0, "power_units": "NATURAL_UNITS"}

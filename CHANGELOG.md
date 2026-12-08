@@ -75,8 +75,10 @@ This project is pre-1.0; any release may change schemas incompatibly.
     `reactive_power_from`/`_to` are `reactive_power_setpoint_from`/`_to`, now nullable and
     required when the AC control mode of that side is `AC_REACTIVE_POWER`.
   - `InterconnectingConverter.dc_power_setpoint` is `active_power_setpoint`.
+  - `RenewableDispatch.power_factor` and `RenewableNonDispatch.power_factor` are
+    `power_factor_setpoint`.
   - `TransformerCircuit.tap` is `tap_ratio`, `alpha` is `phase_shift`, and
-    `phase_angle_limits` is `phase_shift_limits`. `tap_ratio` and `phase_shift` are the as-set
+    `phase_angle_limits` is `phase_shift_limits`. `tap_ratio` and `phase_shift` are the input
     values; under a control objective they are the start position.
   - `ExponentialLoad.alpha` and `beta` are `active_power_voltage_exponent` and
     `reactive_power_voltage_exponent`.
