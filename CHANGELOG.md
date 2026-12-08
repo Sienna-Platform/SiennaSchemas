@@ -11,6 +11,10 @@ This project is pre-1.0; any release may change schemas incompatibly.
 
 - `HydroPowerPlant.unit_group_map`
 
+### Removed
+
+- **Breaking:** `HybridSystem`. `HybridPowerPlant` replaces it; see Changed.
+
 ### Changed
 
 - Descriptions state what a field holds, not how a model uses it. The `available`, investment
@@ -25,6 +29,15 @@ This project is pre-1.0; any release may change schemas incompatibly.
   in (0, 1.0]. A zero efficiency or one above 1.0 no longer validates.
   `HydroPumpTurbine.efficiency` is now a `TurbinePumpEfficiency`, a new shared type that carries
   the bounds; other `TurbinePump` fields are unchanged.
+- **Breaking:** `HybridPowerPlant` replaces `HybridSystem`. It is a plant supplemental
+  attribute, like `RenewablePowerPlant`, and goes in `SystemDocument.supplemental_attributes`.
+  Its members are full components on their own buses, each linked by a `PlantAssociation` row
+  with `group_index` 1. The plant has one point of common coupling, at its required `bus`.
+  It keeps the interconnection data: `interconnection_impedance`, `interconnection_rating`,
+  the input, output and reactive power limits, `interconnection_efficiency`, and an optional
+  `operation_cost`. The member fields (`thermal_unit`, `electric_load`, `storage`,
+  `renewable_unit`), the setpoints, `status`, `remote_regulated_bus` and `dynamic_injector`
+  are removed; each member carries its own.
 
 ## [0.5.0] - 2026-11-13
 

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "HybridPowerPlant",
-  "description": "Attribute to represent a hybrid power plant: thermal units, loads, storage, and renewable units behind one grid interconnection. Each member unit is recorded as a PlantAssociation row with group_index = the PCC that the unit is behind. The interconnection fields describe the plant's connection to the grid at `bus`.",
+  "description": "Attribute to represent a hybrid power plant: thermal units, loads, storage, and renewable units behind one grid interconnection. The plant has exactly one point of common coupling (PCC), at `bus`. Each member unit is recorded as a PlantAssociation row with group_index = 1. The interconnection fields describe the plant's connection to the grid at `bus`.",
   "type": "object",
   "properties": {
     "id": {
@@ -12,7 +12,7 @@
       "description": "Name of the hybrid power plant"
     },
     "bus": {
-      "description": "ID of the bus at the grid interconnection of the plant.",
+      "description": "ID of the bus at the point of interconnection of the plant with the grid. The interconnection fields apply at this bus.",
       "type": "integer"
     },
     "base_power": {
@@ -29,17 +29,14 @@
       "$ref": "../../Core/common.json#/$defs/MarketBidCost"
     },
     "interconnection_impedance": {
-      "description": "Impedance between the plant and the grid interconnection. Per-unit on `base_power`. Units: pu.",
+      "description": "Impedance between the plant and the interconnection `bus`. Per-unit on `base_power`. Units: pu.",
       "$ref": "../../Core/common.json#/$defs/ComplexNumber",
       "x-unit": "pu",
       "x-quantity": "Reactance"
     },
     "interconnection_rating": {
-      "description": "Maximum rating of the plant's interconnection with the transmission network. Set to `null` if not applicable. Units: per power_units — NATURAL_UNITS: MVA, COMPONENT_BASE: pu .",
-      "type": [
-        "number",
-        "null"
-      ],
+      "description": "Maximum rating of the plant's interconnection with the transmission network at `bus`. Omit if not applicable. Units: per power_units — NATURAL_UNITS: MVA, COMPONENT_BASE: pu .",
+      "type": "number",
       "x-unit-discriminator": "power_units",
       "x-units": {
         "NATURAL_UNITS": "MVA",
@@ -78,7 +75,7 @@
       "x-quantity": "ReactivePower"
     },
     "interconnection_efficiency": {
-      "description": "Efficiency [0, 1.0] at the grid interconnection to model losses `in` and `out` of the common DC-side conversion. Omit if not applicable.",
+      "description": "Efficiency [0, 1.0] at the grid interconnection to model losses of the active power that flows `in` to and `out` of the plant at `bus`. Omit if not applicable.",
       "$ref": "../../Core/common.json#/$defs/InOut"
     }
   },

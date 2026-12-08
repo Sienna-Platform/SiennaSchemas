@@ -72,3 +72,5 @@ vocabulary or components that do not exist yet.
   the `Units:` description sentences carry units to generated code meanwhile.
 - SiennaGridDB tables for `GenericArcImpedance` and `TransmissionInterface` (schemas exist;
   no DB tables yet).
+- `HybridPowerPlant` in SiennaGridDB's `plant_attribute_types` (`schema/insert_config.json`);
+  until then the `plants` table does not accept it.
