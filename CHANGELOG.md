@@ -30,6 +30,10 @@ This project is pre-1.0; any release may change schemas incompatibly.
 - Documented that numeric time-series feature values use JSON token spelling
   to distinguish integers from floats. Updated fixture validation to check
   the expected Python types of time-series feature values.
+- **Breaking:** `HydroTurbine.efficiency` and both modes of `HydroPumpTurbine.efficiency` must be
+  in (0, 1.0]. A zero efficiency or one above 1.0 no longer validates.
+  `HydroPumpTurbine.efficiency` is now a `TurbinePumpEfficiency`, a new shared type that carries
+  the bounds; other `TurbinePump` fields are unchanged.
 
 ## [0.5.0] - 2026-11-13
 
