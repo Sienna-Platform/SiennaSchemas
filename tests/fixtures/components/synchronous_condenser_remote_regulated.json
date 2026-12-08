@@ -2,7 +2,7 @@
   "id": 7,
   "name": "condenser_regulating_high_side",
   "bus": 3,
-  "remote_regulated_bus": 4,
+  "regulated_bus": 4,
   "available": true,
   "reactive_power_setpoint": 12.0,
   "rating": 50.0,

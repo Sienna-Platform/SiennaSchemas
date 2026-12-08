@@ -23,7 +23,7 @@
       "default": "VOLTAGE",
       "$ref": "../../Operations/common.json#/$defs/SynchronousCondenserControlMode"
     },
-    "remote_regulated_bus": {
+    "regulated_bus": {
       "description": "ID of the bus this condenser regulates: under `VOLTAGE`, the bus whose voltage it holds at the `voltage_setpoint` of that bus; under the reactive modes, the bus of the device whose reactive quantity it regulates. null means the bus this condenser is connected to. A value equal to `bus` is invalid.",
       "default": null,
       "type": [
@@ -61,7 +61,7 @@
       "x-quantity": "ApparentPower"
     },
     "reactive_power_limits": {
-      "description": "Minimum and maximum reactive power limits. Set to `null` if not applicable. in psy5 a required param with an option to be nothing. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
+      "description": "Minimum and maximum reactive power limits. Omit if not applicable. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
       "$ref": "../../Core/common.json#/$defs/MinMax",
       "x-unit-discriminator": "power_units",
       "x-units": {

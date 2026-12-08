@@ -52,7 +52,7 @@
         "STATCOM"
       ]
     },
-    "remote_regulated_bus": {
+    "regulated_bus": {
       "description": "ID of the bus whose voltage this device regulates, to the `voltage_setpoint` of that bus (PSS/E FCREG); null regulates the sending end bus. A value equal to `bus` is invalid.",
       "default": null,
       "type": [

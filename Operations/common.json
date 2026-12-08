@@ -2,24 +2,26 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Shared enum definitions used only by Operations-domain components (never Investments or Dynamics). Domain-agnostic shared types remain in Core/common.json.",
   "$defs": {
-    "VSCACControlModes": {
-      "description": "AC-side control mode of a voltage-source-converter (VSC) terminal. AC_REACTIVE_POWER: converter holds its reactive power injection at its reactive power setpoint. AC_POWER_FACTOR: converter holds the power factor of its AC injection at its power factor setpoint. AC_VOLTAGE: converter holds the voltage magnitude of its regulated AC bus at the `voltage_setpoint` of that bus.",
+    "VSCACControlMode": {
+      "description": "AC-side control mode of a voltage-source-converter (VSC) terminal. UNDEFINED: the input data gives no mode, and no mode-selected setpoint is required. AC_REACTIVE_POWER: converter holds its reactive power injection at its reactive power setpoint. AC_POWER_FACTOR: converter holds the power factor of its AC injection at its power factor setpoint. AC_VOLTAGE: converter holds the voltage magnitude of its regulated AC bus at the `voltage_setpoint` of that bus.",
       "enum": [
+        "UNDEFINED",
         "AC_REACTIVE_POWER",
         "AC_POWER_FACTOR",
         "AC_VOLTAGE"
       ],
-      "title": "VSCACControlModes",
+      "title": "VSCACControlMode",
       "type": "string"
     },
-    "VSCDCControlModes": {
-      "description": "DC-side control mode of a voltage-source-converter (VSC) terminal. DC_POWER: converter controls active power transferred to the DC side. DC_VOLTAGE: converter controls the DC-side voltage. DC_VOLTAGE_DROOP: P-Vdc droop, V_dc = dc_setpoint - droop_gain * P_c.",
+    "VSCDCControlMode": {
+      "description": "DC-side control mode of a voltage-source-converter (VSC) terminal. UNDEFINED: the input data gives no mode, and no mode-selected setpoint is required. DC_POWER: converter controls active power transferred to the DC side. DC_VOLTAGE: converter controls the DC-side voltage. DC_VOLTAGE_DROOP: P-Vdc droop, V_dc = dc_setpoint - droop_gain * P_c.",
       "enum": [
+        "UNDEFINED",
         "DC_POWER",
         "DC_VOLTAGE",
         "DC_VOLTAGE_DROOP"
       ],
-      "title": "VSCDCControlModes",
+      "title": "VSCDCControlMode",
       "type": "string"
     },
     "LCCControlMode": {

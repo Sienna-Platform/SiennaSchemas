@@ -2,7 +2,7 @@
   "id": 8,
   "name": "condenser_regulating_own_bus",
   "bus": 3,
-  "remote_regulated_bus": null,
+  "regulated_bus": null,
   "available": true,
   "reactive_power_setpoint": 12.0,
   "rating": 50.0,

@@ -2,7 +2,7 @@
   "id": 11,
   "name": "condenser_sharing_plant_reactive",
   "bus": 3,
-  "remote_regulated_bus": 4,
+  "regulated_bus": 4,
   "available": true,
   "control_mode": "REACTIVE_PLANT",
   "reactive_power_setpoint": null,

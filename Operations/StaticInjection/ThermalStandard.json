@@ -27,7 +27,7 @@
       "description": "ID of the bus that this component is connected to.",
       "type": "integer"
     },
-    "remote_regulated_bus": {
+    "regulated_bus": {
       "description": "ID of the bus whose voltage this device regulates, to the `voltage_setpoint` of that bus, while the device regulates voltage; null regulates the bus this device is connected to. A value equal to `bus` is invalid.",
       "default": null,
       "type": [
@@ -82,7 +82,7 @@
       "x-quantity": "ActivePower"
     },
     "reactive_power_limits": {
-      "description": "Minimum and maximum reactive power limits. Set to `null` if not applicable. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
+      "description": "Minimum and maximum reactive power limits. Omit if not applicable. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
       "$ref": "../../Core/common.json#/$defs/MinMax",
       "x-unit-discriminator": "power_units",
       "x-units": {
@@ -164,7 +164,7 @@
       ]
     },
     "switching_times": {
-      "description": "Time it takes the unit to switch ONLINE (`up`) or OFFLINE (`down`) after a start or shut-down is initiated. Set to `null` if not modeled. Units: min.",
+      "description": "Time it takes the unit to switch ONLINE (`up`) or OFFLINE (`down`) after a start or shut-down is initiated. Omit if not modeled. Units: min.",
       "$ref": "../../Core/common.json#/$defs/UpDown",
       "x-unit": "min"
     }

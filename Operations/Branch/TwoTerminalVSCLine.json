@@ -49,26 +49,12 @@
       "x-quantity": "ReactivePower"
     },
     "dc_control_from": {
-      "description": "DC-side control mode of the `from` converter. `null` when the input data gives no mode; then no mode-selected setpoint is required.",
-      "anyOf": [
-        {
-          "$ref": "../../Operations/common.json#/$defs/VSCDCControlModes"
-        },
-        {
-          "type": "null"
-        }
-      ]
+      "description": "DC-side control mode of the `from` converter. `UNDEFINED` when the input data gives no mode; then no mode-selected setpoint is required.",
+      "$ref": "../../Operations/common.json#/$defs/VSCDCControlMode"
     },
     "ac_control_from": {
-      "description": "AC-side control mode of the `from` converter. `null` when the input data gives no mode; then no mode-selected setpoint is required.",
-      "anyOf": [
-        {
-          "$ref": "../../Operations/common.json#/$defs/VSCACControlModes"
-        },
-        {
-          "type": "null"
-        }
-      ]
+      "description": "AC-side control mode of the `from` converter. `UNDEFINED` when the input data gives no mode; then no mode-selected setpoint is required.",
+      "$ref": "../../Operations/common.json#/$defs/VSCACControlMode"
     },
     "active_power_setpoint_from": {
       "description": "Active-power order of the `from` bus converter, used when `dc_control_from` is `DC_POWER`; `null` otherwise. Positive means the converter supplies power to the AC network; negative means it withdraws power from it. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
@@ -189,26 +175,12 @@
       "x-quantity": "ReactivePower"
     },
     "dc_control_to": {
-      "description": "DC-side control mode of the `to` converter. `null` when the input data gives no mode; then no mode-selected setpoint is required.",
-      "anyOf": [
-        {
-          "$ref": "../../Operations/common.json#/$defs/VSCDCControlModes"
-        },
-        {
-          "type": "null"
-        }
-      ]
+      "description": "DC-side control mode of the `to` converter. `UNDEFINED` when the input data gives no mode; then no mode-selected setpoint is required.",
+      "$ref": "../../Operations/common.json#/$defs/VSCDCControlMode"
     },
     "ac_control_to": {
-      "description": "AC-side control mode of the `to` converter. `null` when the input data gives no mode; then no mode-selected setpoint is required.",
-      "anyOf": [
-        {
-          "$ref": "../../Operations/common.json#/$defs/VSCACControlModes"
-        },
-        {
-          "type": "null"
-        }
-      ]
+      "description": "AC-side control mode of the `to` converter. `UNDEFINED` when the input data gives no mode; then no mode-selected setpoint is required.",
+      "$ref": "../../Operations/common.json#/$defs/VSCACControlMode"
     },
     "active_power_setpoint_to": {
       "description": "Active-power order of the `to` bus converter, used when `dc_control_to` is `DC_POWER`; `null` otherwise. Positive means the converter supplies power to the AC network; negative means it withdraws power from it. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
@@ -331,7 +303,7 @@
       "type": "number",
       "x-unit": "kV"
     },
-    "remote_regulated_bus_from": {
+    "regulated_bus_from": {
       "description": "ID of the AC bus whose voltage the `from` converter regulates when `ac_control_from` is `AC_VOLTAGE`, to the `voltage_setpoint` of that bus; null regulates the `from` terminal bus. A value equal to the `from` terminal bus is invalid.",
       "default": null,
       "type": [
@@ -339,7 +311,7 @@
         "null"
       ]
     },
-    "remote_regulated_bus_to": {
+    "regulated_bus_to": {
       "description": "ID of the AC bus whose voltage the `to` converter regulates when `ac_control_to` is `AC_VOLTAGE`, to the `voltage_setpoint` of that bus; null regulates the `to` terminal bus. A value equal to the `to` terminal bus is invalid.",
       "default": null,
       "type": [

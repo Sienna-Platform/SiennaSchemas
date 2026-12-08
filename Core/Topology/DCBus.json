@@ -11,7 +11,7 @@
       "type": "boolean"
     },
     "base_voltage": {
-      "description": "The base voltage. in psy5 a required param with an option to be nothing. Units: kV.",
+      "description": "The base voltage. Units: kV.",
       "type": "number",
       "x-unit": "kV"
     },
@@ -32,7 +32,7 @@
       "type": "number"
     },
     "voltage_limits": {
-      "description": "Limits on the voltage variation as multiples of `base_voltage`. in psy5 a required param with an option to be nothing. Units: pu.",
+      "description": "Limits on the voltage variation as multiples of `base_voltage`. Units: pu.",
       "$ref": "../common.json#/$defs/MinMax",
       "x-unit": "pu",
       "x-quantity": "Voltage",

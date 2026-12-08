@@ -197,11 +197,11 @@
       "VoltageDroopControl": {
         "$ref": "Operations/SupplementalAttributes/VoltageDroopControl.json"
       },
-      "VSCACControlModes": {
-        "$ref": "Operations/common.json#/$defs/VSCACControlModes"
+      "VSCACControlMode": {
+        "$ref": "Operations/common.json#/$defs/VSCACControlMode"
       },
-      "VSCDCControlModes": {
-        "$ref": "Operations/common.json#/$defs/VSCDCControlModes"
+      "VSCDCControlMode": {
+        "$ref": "Operations/common.json#/$defs/VSCDCControlMode"
       },
       "LCCControlMode": {
         "$ref": "Operations/common.json#/$defs/LCCControlMode"
