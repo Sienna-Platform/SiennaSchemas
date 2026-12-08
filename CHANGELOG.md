@@ -41,6 +41,7 @@ This project is pre-1.0; any release may change schemas incompatibly.
   the area interchange.
 - **Breaking:** `InterconnectingConverter.dc_voltage_setpoint`. The DC voltage target is the
   `voltage_setpoint` of the converter's `dc_bus`.
+- **Breaking:** `HybridSystem`. `HybridPowerPlant` replaces it; see Changed.
 
 ### Changed
 
@@ -64,7 +65,7 @@ This project is pre-1.0; any release may change schemas incompatibly.
 - **Breaking:** `active_power` and `reactive_power` are renamed `active_power_setpoint` and
   `reactive_power_setpoint` on `ThermalStandard`, `ThermalMultiStart`, `HydroDispatch`,
   `HydroTurbine`, `HydroPumpTurbine`, `RenewableDispatch`, `RenewableNonDispatch`,
-  `EnergyReservoirStorage`, `HybridSystem` and `EnergySource`.
+  `EnergyReservoirStorage` and `EnergySource`.
   `SynchronousCondenser.reactive_power` is renamed `reactive_power_setpoint`. The setpoints are
   required and nullable: `null` means that the source gives no setpoint. The `EnergySource`
   setpoints have no `0.0` default.
@@ -111,7 +112,7 @@ This project is pre-1.0; any release may change schemas incompatibly.
   them. A document that sets a value for an unselected setpoint no longer validates.
 - **Breaking:** `remote_regulated_bus` is `regulated_bus` on `ThermalStandard`,
   `ThermalMultiStart`, `HydroDispatch`, `HydroTurbine`, `HydroPumpTurbine`,
-  `RenewableDispatch`, `EnergyReservoirStorage`, `HybridSystem`, `EnergySource`,
+  `RenewableDispatch`, `EnergyReservoirStorage`, `EnergySource`,
   `SynchronousCondenser`, `FACTSControlDevice`, `SwitchedShuntCompensator` and
   `InterconnectingConverter`.
   `TwoTerminalVSCLine.remote_regulated_bus_from`/`_to` are `regulated_bus_from`/`_to`. The
@@ -119,6 +120,15 @@ This project is pre-1.0; any release may change schemas incompatibly.
   regulates the device's own bus, and a value equal to that bus is invalid.
 - **Breaking:** `EnergySource.reactive_power_limits` has no default. Omit it when the data
   gives no limits, the same as on the other devices.
+- **Breaking:** `HybridPowerPlant` replaces `HybridSystem`. It is a plant supplemental
+  attribute, like `RenewablePowerPlant`, and goes in `SystemDocument.supplemental_attributes`.
+  Its members are full components on their own buses, each linked by a `PlantAssociation` row
+  with `group_index` 1. The plant has one point of common coupling, at its required `bus`.
+  It keeps the interconnection data: `interconnection_impedance`, `interconnection_rating`,
+  the input, output and reactive power limits, `interconnection_efficiency`, and an optional
+  `operation_cost`. The member fields (`thermal_unit`, `electric_load`, `storage`,
+  `renewable_unit`), the setpoints, `status`, `remote_regulated_bus` and `dynamic_injector`
+  are removed; each member carries its own.
 - Optional fields that do not accept `null` say "Omit if not applicable" instead of "Set to
   `null` if not applicable".
 
