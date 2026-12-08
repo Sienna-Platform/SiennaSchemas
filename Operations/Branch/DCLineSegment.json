@@ -55,6 +55,6 @@
     "l",
     "c"
   ],
-  "title": "TModelHVDCLine",
+  "title": "DCLineSegment",
   "type": "object"
 }

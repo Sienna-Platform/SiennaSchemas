@@ -3,7 +3,7 @@
   "number": 102,
   "name": "unregulated_bus",
   "available": true,
-  "bustype": "PQ",
+  "bus_type": "PQ",
   "voltage_setpoint": null,
   "base_voltage": 230.0
 }

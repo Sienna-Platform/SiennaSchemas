@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "A High Voltage Voltage-Source Converter DC line, which must be connected to an ACBus on each end. This model is appropriate for operational simulations with a linearized DC power flow approximation with losses using a voltage-current model. For modeling a DC network, see TModelHVDCLine. Impedance, voltage, and voltage-droop fields are natural units only: there is no conventional DC base voltage from which to per-unitize them.",
+  "description": "A High Voltage Voltage-Source Converter DC line, which must be connected to an ACBus on each end. This model is appropriate for operational simulations with a linearized DC power flow approximation with losses using a voltage-current model. For modeling a DC network, see DCLineSegment. Impedance, voltage, and voltage-droop fields are natural units only: there is no conventional DC base voltage from which to per-unitize them.",
   "properties": {
     "id": {
       "description": "Unique integer identifier for this component.",
@@ -28,12 +28,12 @@
       },
       "x-quantity": "ApparentPower"
     },
-    "g": {
-      "description": "Series conductance of the DC line. Units: S.",
+    "r": {
+      "description": "Series resistance of the DC line. Units: ohm.",
       "default": 0.0,
       "type": "number",
-      "x-unit": "S",
-      "x-quantity": "Conductance"
+      "x-unit": "ohm",
+      "x-quantity": "Resistance"
     },
     "reactive_power_setpoint_from": {
       "description": "Reactive power setpoint of the `from` converter, injected into the `from` bus. Used when `ac_control_from` is `AC_REACTIVE_POWER`; ignored otherwise. The solved reactive power is an output. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
@@ -54,7 +54,7 @@
       "description": "AC-side control mode of the `from` converter. No default: an in-service converter always controls something on each side, so the mode is supplied explicitly.",
       "$ref": "../../Operations/common.json#/$defs/VSCACControlModes"
     },
-    "dc_power_setpoint_from": {
+    "active_power_setpoint_from": {
       "description": "Active-power order of the `from` bus converter, used when `dc_control_from` is `DC_POWER`; `null` otherwise. Positive means the converter supplies power to the AC network; negative means it withdraws power from it. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
       "type": [
         "number",
@@ -178,7 +178,7 @@
       "description": "AC-side control mode of the `to` converter. No default: an in-service converter always controls something on each side, so the mode is supplied explicitly.",
       "$ref": "../../Operations/common.json#/$defs/VSCACControlModes"
     },
-    "dc_power_setpoint_to": {
+    "active_power_setpoint_to": {
       "description": "Active-power order of the `to` bus converter, used when `dc_control_to` is `DC_POWER`; `null` otherwise. Positive means the converter supplies power to the AC network; negative means it withdraws power from it. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
       "type": [
         "number",
@@ -350,10 +350,10 @@
       },
       "then": {
         "required": [
-          "dc_power_setpoint_from"
+          "active_power_setpoint_from"
         ],
         "properties": {
-          "dc_power_setpoint_from": {
+          "active_power_setpoint_from": {
             "type": "number"
           }
         }
@@ -419,10 +419,10 @@
       },
       "then": {
         "required": [
-          "dc_power_setpoint_to"
+          "active_power_setpoint_to"
         ],
         "properties": {
-          "dc_power_setpoint_to": {
+          "active_power_setpoint_to": {
             "type": "number"
           }
         }

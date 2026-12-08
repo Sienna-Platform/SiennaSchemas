@@ -79,7 +79,7 @@
       "description": "AC-side control mode of the converter. No default: an in-service converter always controls something on each side, so the mode is supplied explicitly.",
       "$ref": "../../Operations/common.json#/$defs/VSCACControlModes"
     },
-    "dc_power_setpoint": {
+    "active_power_setpoint": {
       "description": "Active-power order of the converter, used when `dc_control` is `DC_POWER`; `null` otherwise. Positive means the converter supplies power to the AC network; negative means it withdraws power from it. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
       "type": [
         "number",
@@ -199,10 +199,10 @@
       },
       "then": {
         "required": [
-          "dc_power_setpoint"
+          "active_power_setpoint"
         ],
         "properties": {
-          "dc_power_setpoint": {
+          "active_power_setpoint": {
             "type": "number"
           }
         }

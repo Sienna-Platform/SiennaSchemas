@@ -18,7 +18,7 @@
       "description": "Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`). This field should not be confused with the ISOLATED enum value.",
       "type": "boolean"
     },
-    "bustype": {
+    "bus_type": {
       "description": "Power flow classification of this bus. It does not by itself say which bus voltage is held; the regulating devices and the bus `voltage_setpoint` say that.",
       "$ref": "../common.json#/$defs/ACBusType"
     },

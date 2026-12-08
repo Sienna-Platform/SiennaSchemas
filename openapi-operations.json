@@ -41,9 +41,6 @@
       "FACTSControlDevice": {
         "$ref": "Operations/StaticInjection/FACTSControlDevice.json"
       },
-      "FixedAdmittance": {
-        "$ref": "Operations/StaticInjection/FixedAdmittance.json"
-      },
       "FixedForcedOutage": {
         "$ref": "Operations/SupplementalAttributes/FixedForcedOutage.json"
       },
@@ -134,23 +131,14 @@
       "ShiftablePowerLoad": {
         "$ref": "Operations/StaticInjection/ShiftablePowerLoad.json"
       },
-      "Source": {
-        "$ref": "Operations/StaticInjection/Source.json"
-      },
       "StandardLoad": {
         "$ref": "Operations/StaticInjection/StandardLoad.json"
       },
       "Substation": {
         "$ref": "Operations/SupplementalAttributes/Substation.json"
       },
-      "SwitchedAdmittance": {
-        "$ref": "Operations/StaticInjection/SwitchedAdmittance.json"
-      },
       "SynchronousCondenser": {
         "$ref": "Operations/StaticInjection/SynchronousCondenser.json"
-      },
-      "TModelHVDCLine": {
-        "$ref": "Operations/Branch/TModelHVDCLine.json"
       },
       "ThermalMultiStart": {
         "$ref": "Operations/StaticInjection/ThermalMultiStart.json"
@@ -418,6 +406,18 @@
       },
       "TwoDimensionalFunctionPoint": {
         "$ref": "Core/common.json#/$defs/TwoDimensionalFunctionPoint"
+      },
+      "EnergySource": {
+        "$ref": "Operations/StaticInjection/EnergySource.json"
+      },
+      "DCLineSegment": {
+        "$ref": "Operations/Branch/DCLineSegment.json"
+      },
+      "FixedShuntCompensator": {
+        "$ref": "Operations/StaticInjection/FixedShuntCompensator.json"
+      },
+      "SwitchedShuntCompensator": {
+        "$ref": "Operations/StaticInjection/SwitchedShuntCompensator.json"
       }
     }
   }

@@ -77,11 +77,11 @@
       "x-quantity": "ReactivePower"
     },
     "parameter_units": {
-      "description": "Unit basis for this source's impedance fields (R_th, X_th).",
+      "description": "Unit basis for this source's impedance fields (r, x).",
       "default": "COMPONENT_BASE",
       "$ref": "../../Core/common.json#/$defs/ImpedanceUnitBasis"
     },
-    "R_th": {
+    "r": {
       "description": "Source Thevenin resistance. Units: per parameter_units — NATURAL_UNITS: ohm, COMPONENT_BASE: pu .",
       "default": 0.0,
       "type": "number",
@@ -92,7 +92,7 @@
       },
       "x-quantity": "Resistance"
     },
-    "X_th": {
+    "x": {
       "description": "Source Thevenin reactance. Units: per parameter_units — NATURAL_UNITS: ohm, COMPONENT_BASE: pu .",
       "default": 0.0,
       "type": "number",
@@ -103,7 +103,7 @@
       },
       "x-quantity": "Reactance"
     },
-    "internal_voltage": {
+    "voltage_magnitude": {
       "description": "Internal voltage. Units: pu.",
       "default": 1.0,
       "type": "number",
@@ -111,7 +111,7 @@
       "x-quantity": "Voltage",
       "x-unit-base": "base_voltage"
     },
-    "internal_angle": {
+    "voltage_angle": {
       "description": "Internal angle. Units: rad.",
       "default": 0.0,
       "type": "number",
@@ -213,6 +213,6 @@
     "operation_cost",
     "power_units"
   ],
-  "title": "Source",
+  "title": "EnergySource",
   "type": "object"
 }

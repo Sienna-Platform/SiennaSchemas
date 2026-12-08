@@ -33,11 +33,11 @@
       "type": "string"
     },
     "FACTSControlDeviceControlMode": {
-      "description": "Operating mode of a FACTS control device. `OOS` (out-of-service): both series and shunt links are open. `NML` (normal): both series and shunt links are operating. `BYP` (bypass): the series link is bypassed (acts as a zero-impedance line) and the shunt link operates as a STATCOM (reactive-only).",
+      "description": "Operating mode of a FACTS control device. `OUT_OF_SERVICE`: both series and shunt links are open. `NORMAL`: both series and shunt links are operating. `BYPASSED`: the series link is bypassed (acts as a zero-impedance line) and the shunt link operates as a STATCOM (reactive-only).",
       "enum": [
-        "OOS",
-        "NML",
-        "BYP"
+        "OUT_OF_SERVICE",
+        "NORMAL",
+        "BYPASSED"
       ],
       "title": "FACTSControlDeviceControlMode",
       "type": "string"
