@@ -18,8 +18,8 @@
       "description": "ID of the bus that this component is connected to.",
       "type": "integer"
     },
-    "active_power": {
-      "description": "Initial active power set point of the unit. For power flow, this is the steady state operating point of the system. For production cost modeling, this may or may not be used as the initial starting point for the solver, depending on the solver used. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
+    "active_power_setpoint": {
+      "description": "Active power dispatch setpoint. At a `REF` bus, or for a unit that shares the slack, the solve can change the delivered active power, which is an output. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
       "type": "number",
       "x-unit-discriminator": "power_units",
       "x-units": {
@@ -28,8 +28,8 @@
       },
       "x-quantity": "ActivePower"
     },
-    "reactive_power": {
-      "description": "Initial reactive power set point of the unit, used in some production cost modeling simulations. To set the reactive power in a load flow, use `power_factor`. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
+    "reactive_power_setpoint": {
+      "description": "Reactive power setpoint of the unit. Under PQ control the reactive power comes from `power_factor` and the active power, not from this field. At a regulating device, the bus `voltage_setpoint` is the target and the delivered reactive power is an output. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
       "type": "number",
       "x-unit-discriminator": "power_units",
       "x-units": {
@@ -53,7 +53,7 @@
       "$ref": "../../Core/common.json#/$defs/PrimeMovers"
     },
     "power_factor": {
-      "description": "Power factor [0, 1] set-point, used in some production cost modeling and in load flow if the unit is connected to a `PQ` bus. Units: 1.",
+      "description": "Power factor setpoint of the unit, in [0, 1]. Under PQ control it sets the reactive power from the active power. Units: 1.",
       "type": "number",
       "x-unit": "1",
       "x-quantity": "PowerFactor"
@@ -80,8 +80,8 @@
     "name",
     "available",
     "bus",
-    "active_power",
-    "reactive_power",
+    "active_power_setpoint",
+    "reactive_power_setpoint",
     "rating",
     "prime_mover_type",
     "power_factor",

@@ -26,8 +26,8 @@
         "null"
       ]
     },
-    "reactive_power": {
-      "description": "Initial reactive power set point of the unit. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
+    "reactive_power_setpoint": {
+      "description": "Fixed reactive power injection, used under PQ control. At a regulating device, the bus `voltage_setpoint` is the target and the delivered reactive power is an output. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
       "type": "number",
       "x-unit-discriminator": "power_units",
       "x-units": {
@@ -89,7 +89,7 @@
     "name",
     "bus",
     "available",
-    "reactive_power",
+    "reactive_power_setpoint",
     "rating",
     "base_power",
     "power_units"

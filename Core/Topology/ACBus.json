@@ -22,20 +22,8 @@
       "description": "Power flow classification of this bus. It does not by itself say which bus voltage is held; the regulating devices and the bus `voltage_setpoint` say that.",
       "$ref": "../common.json#/$defs/ACBusType"
     },
-    "angle": {
-      "description": "Solved voltage angle from the last power flow, or the start value for the next solve. Units: rad.",
-      "type": "number",
-      "x-unit": "rad"
-    },
-    "magnitude": {
-      "description": "Solved voltage magnitude from the last power flow, or the start value for the next solve, as a multiple of `base_voltage`. This is a result, not a control target; the target is `voltage_setpoint`. Units: pu.",
-      "type": "number",
-      "x-unit": "pu",
-      "x-quantity": "Voltage",
-      "x-unit-base": "base_voltage"
-    },
     "voltage_setpoint": {
-      "description": "Scheduled voltage magnitude for this bus, as a multiple of `base_voltage`. It is the target of every device that regulates this bus, at the bus or from a remote terminal. The devices that regulate this bus hold it at this value unless a droop or a reactive power limit prevents it. `null` when no device regulates this bus. Units: pu.",
+      "description": "Voltage magnitude target for this bus, as a multiple of `base_voltage`. It is the only voltage input of the bus. It is held at `PV` and `REF` buses and at every bus that a device regulates, at the bus or from a remote terminal. A droop or a reactive power limit can prevent the regulating devices from holding it. `null` at a `PQ` bus that no device regulates. The solved voltage magnitude and angle are outputs, not fields of this record. Units: pu.",
       "type": [
         "number",
         "null"

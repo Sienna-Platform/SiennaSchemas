@@ -2,8 +2,6 @@
   "id": 1,
   "name": "LINE-1",
   "available": true,
-  "active_power_flow": 10.0,
-  "reactive_power_flow": 5.0,
   "arc": 1,
   "r": 0.01,
   "x": 0.1,

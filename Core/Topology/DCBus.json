@@ -24,7 +24,7 @@
       "type": "integer"
     },
     "magnitude": {
-      "description": "Voltage as a multiple of `base_voltage`. in psy5 a required param with an option to be nothing. Units: pu.",
+      "description": "DC operating voltage, as a multiple of `base_voltage`. Units: pu.",
       "type": "number",
       "x-unit": "pu",
       "x-quantity": "Voltage",

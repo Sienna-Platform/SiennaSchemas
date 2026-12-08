@@ -19,7 +19,7 @@
       "type": "integer"
     },
     "active_power": {
-      "description": "Active power coefficient, P0. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
+      "description": "Active power coefficient P0, the active power demand at 1 pu voltage. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
       "type": "number",
       "x-unit-discriminator": "power_units",
       "x-units": {
@@ -29,7 +29,7 @@
       "x-quantity": "ActivePower"
     },
     "reactive_power": {
-      "description": "Reactive power coefficient, Q0. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
+      "description": "Reactive power coefficient Q0, the reactive power demand at 1 pu voltage. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
       "type": "number",
       "x-unit-discriminator": "power_units",
       "x-units": {

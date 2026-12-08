@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "A switched admittance, with discrete steps to adjust the admittance.\n\nMost often used in power flow studies, iterating over the steps to see impacts of admittance on the results. Total admittance is `number_engaged` * `Y_increase`, unless `solved_admittance` is set, in which case that value is the effective admittance. There is no fixed base admittance: a PSS/E SWITCHED SHUNT record carries only BINIT and the per-block increments.",
+  "description": "A switched admittance, with discrete steps to adjust the admittance.\n\nMost often used in power flow studies. `admittance_setting` is the as-set admittance; the blocks give the available steps through `number_of_steps` and `Y_increase`. There is no fixed base admittance: a PSS/E SWITCHED SHUNT record carries only BINIT and the per-block increments.",
   "properties": {
     "id": {
       "description": "Unique integer identifier for this component.",
@@ -24,7 +24,7 @@
       "$ref": "../../Core/common.json#/$defs/ShuntAdmittanceUnitBasis"
     },
     "number_engaged": {
-      "description": "Vector with the number of steps currently engaged (switched in) for each adjustable shunt block. For example, `number_engaged[2]` is the number of steps in service at block 2, and cannot exceed `number_of_steps[2]`.",
+      "description": "Vector with the as-set number of steps engaged (switched in) for each adjustable shunt block; under control it is the start position. For example, `number_engaged[2]` is the number of steps in service at block 2, and cannot exceed `number_of_steps[2]`. The solved steps are an output.",
       "type": "array",
       "items": {
         "type": "integer"
@@ -50,8 +50,8 @@
       },
       "x-quantity": "Susceptance"
     },
-    "solved_admittance": {
-      "description": "Solved-case switched shunt admittance (PSS/E BINIT); when present it is the shunt's effective admittance, used in place of `number_engaged` * `Y_increase`. Units: per admittance_units — NATURAL_UNITS: S, COMPONENT_MVAR: MVAr .",
+    "admittance_setting": {
+      "description": "As-set switched shunt admittance (PSS/E BINIT). In `FIXED` mode it is the locked value; in the control modes it is the start position. `null` only when the source gives no as-set value; the start position is then `number_engaged` * `Y_increase`. The solved admittance is an output. Units: per admittance_units — NATURAL_UNITS: S, COMPONENT_MVAR: MVAr .",
       "type": [
         "number",
         "null"
@@ -100,7 +100,8 @@
     "id",
     "name",
     "available",
-    "bus"
+    "bus",
+    "admittance_setting"
   ],
   "title": "SwitchedAdmittance",
   "type": "object",
