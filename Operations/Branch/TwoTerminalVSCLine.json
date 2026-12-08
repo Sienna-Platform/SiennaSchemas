@@ -28,12 +28,12 @@
       },
       "x-quantity": "ApparentPower"
     },
-    "r": {
-      "description": "Series resistance of the DC line. Units: ohm.",
+    "g": {
+      "description": "Series conductance of the DC line. Units: S.",
       "default": 0.0,
       "type": "number",
-      "x-unit": "ohm",
-      "x-quantity": "Resistance"
+      "x-unit": "S",
+      "x-quantity": "Conductance"
     },
     "reactive_power_setpoint_from": {
       "description": "Reactive power setpoint of the `from` converter, injected into the `from` bus. Used when `ac_control_from` is `AC_REACTIVE_POWER`; ignored otherwise. The solved reactive power is an output. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
