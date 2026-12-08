@@ -38,7 +38,7 @@
       "x-quantity": "Fraction"
     },
     "reactive_power_setpoint": {
-      "description": "Fixed reactive power injection, used under PQ control. At a regulating device, the bus `voltage_setpoint` is the target and the delivered reactive power is an output. `null` when the source gives no setpoint. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
+      "description": "Reactive power injection held when `control_mode` is `FIXED`, where it must not be null. Under `VOLTAGE` and the reactive modes the delivered reactive power is an output. `null` when the input data gives no setpoint. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
       "type": [
         "number",
         "null"
