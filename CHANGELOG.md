@@ -7,6 +7,10 @@ This project is pre-1.0; any release may change schemas incompatibly.
 
 ## [Unreleased]
 
+### Added
+
+- `HydroPowerPlant.unit_group_map`
+
 ### Changed
 
 - Documented that numeric time-series feature values use JSON token spelling
