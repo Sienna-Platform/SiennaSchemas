@@ -58,7 +58,7 @@ value. Use it when `"pu"` is on a device/local base rather than the system
 base — for example a bus voltage in per-unit of its own `base_voltage`.
 
 ```json
-"magnitude":    { "type": "number", "x-unit": "pu", "x-unit-base": "base_voltage" },
+"voltage_setpoint": { "type": "number", "x-unit": "pu", "x-unit-base": "base_voltage" },
 "base_voltage": { "type": "number", "x-unit": "kV" }
 ```
 
@@ -137,7 +137,7 @@ every ambiguous unit on the property means that quantity — or a **unit ->
 quantity object**, for a property whose branches genuinely disagree:
 
 ```json
-"magnitude":   { "type": "number", "x-unit": "pu", "x-quantity": "Voltage" },
+"voltage_setpoint": { "type": "number", "x-unit": "pu", "x-quantity": "Voltage" },
 
 "active_power": {
   "type": "number",
