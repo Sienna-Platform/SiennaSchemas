@@ -164,6 +164,9 @@ COMPONENT = {
     "hydro_power_plant_bad_unit_group": (
         "Operations/SupplementalAttributes/HydroPowerPlant.json", None, False,
     ),
+    "hydro_power_plant_bad_unit_group_key": (
+        "Operations/SupplementalAttributes/HydroPowerPlant.json", None, False,
+    ),
 }
 
 

@@ -26,6 +26,9 @@
       "title": "HydroPowerPlantUnitGroupMap",
       "description": "Unit groups of a hydro power plant. A unit group is a set of identical units that share their reservoirs. Keys are group numbers and values are unit ids. The array order is the commitment priority, used only when the formulation enforces a commitment order.",
       "type": "object",
+      "propertyNames": {
+        "pattern": "^[0-9]+$"
+      },
       "additionalProperties": {
         "type": "array",
         "items": {
