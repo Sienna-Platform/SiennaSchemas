@@ -12,7 +12,7 @@
       "description": "Name of the hydro power plant"
     },
     "unit_group_map": {
-      "description": "Mapping of unit groups to their units. Keys are group numbers, values are unit ids, and the array order is the commitment priority order.",
+      "description": "Mapping of unit groups to their units. A unit group is a set of identical units that share their reservoirs. Keys are group numbers and values are unit ids. The array order is the commitment priority, used only when the formulation enforces a commitment order.",
       "$ref": "#/$defs/HydroPowerPlantUnitGroupMap",
       "default": {}
     }
@@ -24,7 +24,7 @@
   "$defs": {
     "HydroPowerPlantUnitGroupMap": {
       "title": "HydroPowerPlantUnitGroupMap",
-      "description": "Unit groups of a hydro power plant. Keys are group numbers, values are unit ids, and the array order is the commitment priority order.",
+      "description": "Unit groups of a hydro power plant. A unit group is a set of identical units that share their reservoirs. Keys are group numbers and values are unit ids. The array order is the commitment priority, used only when the formulation enforces a commitment order.",
       "type": "object",
       "additionalProperties": {
         "type": "array",
