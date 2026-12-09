@@ -158,6 +158,15 @@ COMPONENT = {
     "transformer_circuit_orientation_without_bus": (
         "Operations/Branch/TransformerCircuit.json", None, False,
     ),
+    "hydro_power_plant_with_unit_group": (
+        "Operations/SupplementalAttributes/HydroPowerPlant.json", None, True,
+    ),
+    "hydro_power_plant_bad_unit_group": (
+        "Operations/SupplementalAttributes/HydroPowerPlant.json", None, False,
+    ),
+    "hydro_power_plant_bad_unit_group_key": (
+        "Operations/SupplementalAttributes/HydroPowerPlant.json", None, False,
+    ),
 }
 
 

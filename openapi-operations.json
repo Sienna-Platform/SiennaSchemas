@@ -65,6 +65,9 @@
       "HydroPowerPlant": {
         "$ref": "Operations/SupplementalAttributes/HydroPowerPlant.json"
       },
+      "HydroPowerPlantUnitGroupMap": {
+        "$ref": "Operations/SupplementalAttributes/HydroPowerPlant.json#/$defs/HydroPowerPlantUnitGroupMap"
+      },
       "HydroPumpTurbine": {
         "$ref": "Operations/StaticInjection/HydroPumpTurbine.json"
       },
