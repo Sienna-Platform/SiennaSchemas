@@ -73,24 +73,24 @@
       "$ref": "../../Operations/common.json#/$defs/TransformerRegulationOrientation"
     },
     "tap_ratio_limits": {
-      "description": "Tap-ratio actuator band (PSS/E RMA/RMI) when `control_objective` moves the tap; `null` otherwise. Under the tap-moving objectives it may be omitted and then defaults to 0.9 to 1.1, PSS/E's own RMI/RMA defaults, which is why it is the one band the conditional blocks do not require. Units: 1.",
+      "description": "Tap-ratio actuator band (PSS/E RMA/RMI) when `control_objective` moves the tap; omitted otherwise. Under the tap-moving objectives it may be omitted and then defaults to 0.9 to 1.1, PSS/E's own RMI/RMA defaults, which is why it is the one band the conditional blocks do not require. Units: 1.",
       "$ref": "../../Core/common.json#/$defs/MinMax",
       "x-unit": "1",
       "x-quantity": "Dimensionless"
     },
     "phase_shift_limits": {
-      "description": "Phase-shift actuator band (PSS/E RMA/RMI when the objective moves the angle). `null` unless `control_objective` selects it. Units: rad.",
+      "description": "Phase-shift actuator band (PSS/E RMA/RMI when the objective moves the angle). Omit unless `control_objective` selects it. Units: rad.",
       "$ref": "../../Core/common.json#/$defs/MinMax",
       "x-unit": "rad"
     },
     "controlled_voltage_limits": {
-      "description": "Regulated-voltage target band (PSS/E VMA/VMI), per unit of the regulated bus's base voltage. `null` unless `control_objective` selects it. Units: pu.",
+      "description": "Regulated-voltage target band (PSS/E VMA/VMI), per unit of the regulated bus's base voltage. Omit unless `control_objective` selects it. Units: pu.",
       "$ref": "../../Core/common.json#/$defs/MinMax",
       "x-unit": "pu",
       "x-quantity": "Voltage"
     },
     "controlled_reactive_power_flow_limits": {
-      "description": "Regulated reactive-power-flow target band (PSS/E VMA/VMI). `null` unless `control_objective` selects it. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
+      "description": "Regulated reactive-power-flow target band (PSS/E VMA/VMI). Omit unless `control_objective` selects it. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
       "$ref": "../../Core/common.json#/$defs/MinMax",
       "x-unit-discriminator": "power_units",
       "x-units": {
@@ -100,7 +100,7 @@
       "x-quantity": "ReactivePower"
     },
     "controlled_active_power_flow_limits": {
-      "description": "Regulated active-power-flow target band (PSS/E VMA/VMI). `null` unless `control_objective` selects it. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
+      "description": "Regulated active-power-flow target band (PSS/E VMA/VMI). Omit unless `control_objective` selects it. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
       "$ref": "../../Core/common.json#/$defs/MinMax",
       "x-unit-discriminator": "power_units",
       "x-units": {

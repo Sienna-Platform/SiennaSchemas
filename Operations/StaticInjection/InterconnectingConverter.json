@@ -92,16 +92,8 @@
       },
       "x-quantity": "ActivePower"
     },
-    "dc_voltage_setpoint": {
-      "description": "DC-side voltage target of the converter, used when `dc_control` is `DC_VOLTAGE` or `DC_VOLTAGE_DROOP`; `null` otherwise. Units: kV.",
-      "type": [
-        "number",
-        "null"
-      ],
-      "x-unit": "kV"
-    },
     "rated_dc_voltage": {
-      "description": "Rated DC voltage of the converter, the base for `dc_voltage_setpoint` and `voltage_limits`; 0.0 means unspecified. Units: kV.",
+      "description": "Rated DC voltage of the converter; 0.0 means unspecified. Units: kV.",
       "default": 0.0,
       "type": "number",
       "x-unit": "kV"
@@ -137,7 +129,7 @@
       "x-unit": "kV"
     },
     "dc_voltage_droop": {
-      "description": "DC-voltage droop gain on the converter, used when `dc_control` is `DC_VOLTAGE_DROOP`: `V_dc = dc_voltage_setpoint - dc_voltage_droop * P_c`, with `V_dc` in kV and `P_c` in MW regardless of `power_units`. A value of 0.0 disables droop. Units: kV/MW.",
+      "description": "DC-voltage droop gain on the converter, used when `dc_control` is `DC_VOLTAGE_DROOP`: `V_dc = V_set - dc_voltage_droop * P_c`, where `V_set` is the `voltage_setpoint` of `dc_bus`, with `V_dc` and `V_set` in kV and `P_c` in MW regardless of `power_units`. A value of 0.0 disables droop. Units: kV/MW.",
       "default": 0.0,
       "type": "number",
       "x-unit": "kV/MW"
@@ -207,31 +199,6 @@
         ],
         "properties": {
           "active_power_setpoint": {
-            "type": "number"
-          }
-        }
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "dc_control": {
-            "enum": [
-              "DC_VOLTAGE",
-              "DC_VOLTAGE_DROOP"
-            ]
-          }
-        },
-        "required": [
-          "dc_control"
-        ]
-      },
-      "then": {
-        "required": [
-          "dc_voltage_setpoint"
-        ],
-        "properties": {
-          "dc_voltage_setpoint": {
             "type": "number"
           }
         }

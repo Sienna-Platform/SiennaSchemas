@@ -20,7 +20,7 @@
     },
     "control_mode": {
       "description": "Synchronous condenser control mode. `FIXED` uses `reactive_power_setpoint`, `VOLTAGE` uses the `voltage_setpoint` of the regulated bus, and the reactive modes use `reactive_power_range_limits`; `UNDEFINED` uses none of them.",
-      "default": "VOLTAGE",
+      "default": "UNDEFINED",
       "$ref": "../../Operations/common.json#/$defs/SynchronousCondenserControlMode"
     },
     "regulated_bus": {
@@ -32,7 +32,7 @@
       ]
     },
     "reactive_power_range_limits": {
-      "description": "Regulated reactive-power band as a fraction of the regulated device's reactive power range, the plant, converter or FACTS device at the regulated bus; 0.2 to 0.8 means 20 to 80 percent of that device's Qmin-to-Qmax span. `null` unless `control_mode` selects it. Units: 1.",
+      "description": "Regulated reactive-power band as a fraction of the regulated device's reactive power range, the plant, converter or FACTS device at the regulated bus; 0.2 to 0.8 means 20 to 80 percent of that device's Qmin-to-Qmax span. Omit unless `control_mode` selects it. Units: 1.",
       "$ref": "../../Core/common.json#/$defs/MinMax",
       "x-unit": "1",
       "x-quantity": "Fraction"

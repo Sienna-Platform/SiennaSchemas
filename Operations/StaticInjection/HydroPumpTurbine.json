@@ -27,7 +27,7 @@
       ]
     },
     "active_power_setpoint": {
-      "description": "Active power dispatch setpoint of the turbine unit. At a `REF` bus, or for a unit that shares the slack, the solve can change the delivered active power, which is an output. `null` when the source gives no setpoint. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
+      "description": "Active power dispatch setpoint of the turbine unit. `null` when the source gives no setpoint. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
       "type": [
         "number",
         "null"

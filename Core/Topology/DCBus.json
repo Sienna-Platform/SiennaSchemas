@@ -32,21 +32,17 @@
       "type": "number"
     },
     "voltage_limits": {
-      "description": "Limits on the voltage variation as multiples of `base_voltage`. Units: pu.",
+      "description": "Minimum and maximum DC voltage of this bus. Units: kV.",
       "$ref": "../common.json#/$defs/MinMax",
-      "x-unit": "pu",
-      "x-quantity": "Voltage",
-      "x-unit-base": "base_voltage"
+      "x-unit": "kV"
     },
     "voltage_setpoint": {
-      "description": "DC voltage target for this bus, as a multiple of `base_voltage`: the voltage that the devices regulating this bus hold. `null` when no device regulates the DC voltage of this bus. The solved DC voltage is an output, not a field of this record. Units: pu.",
+      "description": "DC voltage target for this bus: the voltage that the devices regulating this bus hold. `null` when no device regulates the DC voltage of this bus. The solved DC voltage is an output, not a field of this record. Units: kV.",
       "type": [
         "number",
         "null"
       ],
-      "x-unit": "pu",
-      "x-quantity": "Voltage",
-      "x-unit-base": "base_voltage"
+      "x-unit": "kV"
     }
   },
   "required": [

@@ -1,0 +1,8 @@
+{
+  "id": 13,
+  "name": "switched_shunt_default_mode_without_setting",
+  "available": true,
+  "bus": 3,
+  "susceptance_setting": null,
+  "base_power": 100.0
+}

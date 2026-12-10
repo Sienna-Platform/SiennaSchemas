@@ -23,7 +23,7 @@
       "$ref": "../common.json#/$defs/ACBusType"
     },
     "voltage_setpoint": {
-      "description": "Voltage magnitude target for this bus, as a multiple of `base_voltage`. It is the only voltage input of the bus. The devices that regulate this bus to a setpoint, at the bus or from a remote terminal, target this value. At `REF` and `PV` buses those devices usually hold it. A bus can also carry a setpoint that is never enforced: under droop control, such as an available `VoltageDroopControl`, the regulating devices follow their reactive power and voltage characteristic instead, and a reactive power limit can also stop them from reaching it. Switched shunts and transformers regulate within their own voltage bands and do not use this field. `null` when no device regulates this bus to a setpoint. The solved voltage magnitude and angle are outputs, not fields of this record. Units: pu.",
+      "description": "Voltage magnitude target for this bus, as a multiple of `base_voltage`. It is the only voltage input of the bus. The devices that regulate this bus to a setpoint, at the bus or from a remote terminal, target this value. Switched shunts and transformers regulate within their own voltage bands and do not use this field. `null` when no device regulates this bus to a setpoint. The solved voltage magnitude and angle are outputs, not fields of this record. Units: pu.",
       "type": [
         "number",
         "null"

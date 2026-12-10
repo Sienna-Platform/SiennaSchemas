@@ -38,7 +38,7 @@ on the recorded base rather than a fixed factor). Branch impedance is one of two
 discriminated storage options in the downstream registry: GridDB stores each branch
 parameter in either per-unit or natural units and records which per row via
 `transmission_lines.parameter_units` (`COMPONENT_BASE` → `pu`; `NATURAL_UNITS` → `ohm`/`S`).
-HVDC components (`DCLineSegment`, `TwoTerminalLCCLine`, `TwoTerminalVSCLine`,
+HVDC components (`DCBus`, `DCLineSegment`, `TwoTerminalLCCLine`, `TwoTerminalVSCLine`,
 `InterconnectingConverter`) are excluded: their impedance, voltage, and voltage-droop
 fields are natural units only, because no conventional DC base voltage exists to
 per-unitize them against.

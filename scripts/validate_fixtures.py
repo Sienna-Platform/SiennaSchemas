@@ -161,6 +161,9 @@ COMPONENT = {
     "switched_shunt_fixed_null_susceptance": (
         "Operations/StaticInjection/SwitchedShuntCompensator.json", None, False,
     ),
+    "switched_shunt_default_mode_null_susceptance": (
+        "Operations/StaticInjection/SwitchedShuntCompensator.json", None, False,
+    ),
     "transformer_circuit_remote_regulated": (
         "Operations/Branch/TransformerCircuit.json", None, True,
     ),
