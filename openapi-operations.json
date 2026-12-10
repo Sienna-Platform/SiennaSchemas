@@ -62,8 +62,8 @@
       "GeometricDistributionForcedOutage": {
         "$ref": "Operations/SupplementalAttributes/GeometricDistributionForcedOutage.json"
       },
-      "HybridSystem": {
-        "$ref": "Operations/StaticInjection/HybridSystem.json"
+      "HybridPowerPlant": {
+        "$ref": "Operations/SupplementalAttributes/HybridPowerPlant.json"
       },
       "HydroDispatch": {
         "$ref": "Operations/StaticInjection/HydroDispatch.json"

@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HybridPowerPlant",
+  "description": "Attribute to represent a hybrid power plant: thermal units, loads, storage, and renewable units behind one grid interconnection. The plant has exactly one point of common coupling (PCC), at `bus`. Each member unit is recorded as a PlantAssociation row with group_index = 1. The interconnection fields describe the plant's connection to the grid at `bus`.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "integer"
+    },
+    "name": {
+      "type": "string",
+      "description": "Name of the hybrid power plant"
+    },
+    "bus": {
+      "description": "ID of the bus at the point of interconnection of the plant with the grid. The interconnection fields apply at this bus.",
+      "type": "integer"
+    },
+    "base_power": {
+      "description": "Base power of the plant for per unitization, which is commonly the same as `interconnection_rating`. Units: MVA.",
+      "type": "number",
+      "x-unit": "MVA"
+    },
+    "power_units": {
+      "description": "Unit basis for this plant's power-family fields (active/reactive/apparent power, ratings, limits). COMPONENT_BASE: per unit on this plant's own base_power. NATURAL_UNITS: the field's physical unit.",
+      "$ref": "../../Core/common.json#/$defs/UnitSystem"
+    },
+    "operation_cost": {
+      "description": "`MarketBidCost` of the plant when it bids as one resource at the interconnection. Omit when each member unit bids on its own.",
+      "$ref": "../../Core/common.json#/$defs/MarketBidCost"
+    },
+    "interconnection_impedance": {
+      "description": "Impedance between the plant and the interconnection `bus`. Per-unit on `base_power`. Units: pu.",
+      "$ref": "../../Core/common.json#/$defs/ComplexNumber",
+      "x-unit": "pu",
+      "x-quantity": "Reactance"
+    },
+    "interconnection_rating": {
+      "description": "Maximum rating of the plant's interconnection with the transmission network at `bus`. Omit if not applicable. Units: per power_units — NATURAL_UNITS: MVA, COMPONENT_BASE: pu .",
+      "type": "number",
+      "x-unit-discriminator": "power_units",
+      "x-units": {
+        "NATURAL_UNITS": "MVA",
+        "COMPONENT_BASE": "pu"
+      },
+      "x-quantity": "ApparentPower"
+    },
+    "input_active_power_limits": {
+      "description": "Minimum and maximum stable active power that the plant takes from the grid at the interconnection. Omit if not applicable. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
+      "$ref": "../../Core/common.json#/$defs/MinMax",
+      "x-unit-discriminator": "power_units",
+      "x-units": {
+        "NATURAL_UNITS": "MW",
+        "COMPONENT_BASE": "pu"
+      },
+      "x-quantity": "ActivePower"
+    },
+    "output_active_power_limits": {
+      "description": "Minimum and maximum stable active power that the plant gives to the grid at the interconnection. Omit if not applicable. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
+      "$ref": "../../Core/common.json#/$defs/MinMax",
+      "x-unit-discriminator": "power_units",
+      "x-units": {
+        "NATURAL_UNITS": "MW",
+        "COMPONENT_BASE": "pu"
+      },
+      "x-quantity": "ActivePower"
+    },
+    "reactive_power_limits": {
+      "description": "Minimum and maximum reactive power at the interconnection. Omit if not applicable. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
+      "$ref": "../../Core/common.json#/$defs/MinMax",
+      "x-unit-discriminator": "power_units",
+      "x-units": {
+        "NATURAL_UNITS": "MVAr",
+        "COMPONENT_BASE": "pu"
+      },
+      "x-quantity": "ReactivePower"
+    },
+    "interconnection_efficiency": {
+      "description": "Efficiency [0, 1.0] at the grid interconnection to model losses of the active power that flows `in` to and `out` of the plant at `bus`. Omit if not applicable.",
+      "$ref": "../../Core/common.json#/$defs/InOut"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "bus",
+    "base_power",
+    "power_units"
+  ]
+}
