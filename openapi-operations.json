@@ -26,6 +26,9 @@
       "CombinedCycleFractional": {
         "$ref": "Operations/SupplementalAttributes/CombinedCycleFractional.json"
       },
+      "DCLineSegment": {
+        "$ref": "Operations/Branch/DCLineSegment.json"
+      },
       "DiscreteControlledACBranch": {
         "$ref": "Operations/Branch/DiscreteControlledACBranch.json"
       },
@@ -35,14 +38,17 @@
       "EnergyReservoirStorage": {
         "$ref": "Operations/StaticInjection/EnergyReservoirStorage.json"
       },
+      "EnergySource": {
+        "$ref": "Operations/StaticInjection/EnergySource.json"
+      },
       "ExponentialLoad": {
         "$ref": "Operations/StaticInjection/ExponentialLoad.json"
       },
       "FACTSControlDevice": {
         "$ref": "Operations/StaticInjection/FACTSControlDevice.json"
       },
-      "FixedAdmittance": {
-        "$ref": "Operations/StaticInjection/FixedAdmittance.json"
+      "FixedShuntCompensator": {
+        "$ref": "Operations/StaticInjection/FixedShuntCompensator.json"
       },
       "FixedForcedOutage": {
         "$ref": "Operations/SupplementalAttributes/FixedForcedOutage.json"
@@ -134,23 +140,17 @@
       "ShiftablePowerLoad": {
         "$ref": "Operations/StaticInjection/ShiftablePowerLoad.json"
       },
-      "Source": {
-        "$ref": "Operations/StaticInjection/Source.json"
-      },
       "StandardLoad": {
         "$ref": "Operations/StaticInjection/StandardLoad.json"
       },
       "Substation": {
         "$ref": "Operations/SupplementalAttributes/Substation.json"
       },
-      "SwitchedAdmittance": {
-        "$ref": "Operations/StaticInjection/SwitchedAdmittance.json"
+      "SwitchedShuntCompensator": {
+        "$ref": "Operations/StaticInjection/SwitchedShuntCompensator.json"
       },
       "SynchronousCondenser": {
         "$ref": "Operations/StaticInjection/SynchronousCondenser.json"
-      },
-      "TModelHVDCLine": {
-        "$ref": "Operations/Branch/TModelHVDCLine.json"
       },
       "ThermalMultiStart": {
         "$ref": "Operations/StaticInjection/ThermalMultiStart.json"
@@ -197,11 +197,11 @@
       "VoltageDroopControl": {
         "$ref": "Operations/SupplementalAttributes/VoltageDroopControl.json"
       },
-      "VSCACControlModes": {
-        "$ref": "Operations/common.json#/$defs/VSCACControlModes"
+      "VSCACControlMode": {
+        "$ref": "Operations/common.json#/$defs/VSCACControlMode"
       },
-      "VSCDCControlModes": {
-        "$ref": "Operations/common.json#/$defs/VSCDCControlModes"
+      "VSCDCControlMode": {
+        "$ref": "Operations/common.json#/$defs/VSCDCControlMode"
       },
       "LCCControlMode": {
         "$ref": "Operations/common.json#/$defs/LCCControlMode"
@@ -212,8 +212,11 @@
       "FACTSControlDeviceControlMode": {
         "$ref": "Operations/common.json#/$defs/FACTSControlDeviceControlMode"
       },
-      "SwitchedAdmittanceControlMode": {
-        "$ref": "Operations/common.json#/$defs/SwitchedAdmittanceControlMode"
+      "SwitchedShuntCompensatorControlMode": {
+        "$ref": "Operations/common.json#/$defs/SwitchedShuntCompensatorControlMode"
+      },
+      "SynchronousCondenserControlMode": {
+        "$ref": "Operations/common.json#/$defs/SynchronousCondenserControlMode"
       },
       "ReserveDirection": {
         "$ref": "Operations/common.json#/$defs/ReserveDirection"

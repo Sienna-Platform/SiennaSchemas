@@ -11,7 +11,7 @@
       "type": "boolean"
     },
     "base_voltage": {
-      "description": "The base voltage. in psy5 a required param with an option to be nothing. Units: kV.",
+      "description": "The base voltage. Units: kV.",
       "type": "number",
       "x-unit": "kV"
     },
@@ -23,13 +23,6 @@
       "description": "ID of the load zone containing the DC bus.",
       "type": "integer"
     },
-    "magnitude": {
-      "description": "DC operating voltage, as a multiple of `base_voltage`. Units: pu.",
-      "type": "number",
-      "x-unit": "pu",
-      "x-quantity": "Voltage",
-      "x-unit-base": "base_voltage"
-    },
     "name": {
       "description": "Name of the component. Components of the same type (e.g., `PowerLoad`) must have unique names, but components of different types (e.g., `PowerLoad` and `ACBus`) can have the same name.",
       "type": "string"
@@ -39,11 +32,17 @@
       "type": "number"
     },
     "voltage_limits": {
-      "description": "Limits on the voltage variation as multiples of `base_voltage`. in psy5 a required param with an option to be nothing. Units: pu.",
+      "description": "Minimum and maximum DC voltage of this bus. Units: kV.",
       "$ref": "../common.json#/$defs/MinMax",
-      "x-unit": "pu",
-      "x-quantity": "Voltage",
-      "x-unit-base": "base_voltage"
+      "x-unit": "kV"
+    },
+    "voltage_setpoint": {
+      "description": "DC voltage target for this bus: the voltage that the devices regulating this bus hold. `null` when no device regulates the DC voltage of this bus. The solved DC voltage is an output, not a field of this record. Units: kV.",
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-unit": "kV"
     }
   },
   "required": [

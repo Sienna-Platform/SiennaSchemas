@@ -3,7 +3,7 @@
   "number": 101,
   "name": "droop_regulated_bus",
   "available": true,
-  "bustype": "PQ",
+  "bus_type": "PQ",
   "voltage_setpoint": 1.02,
   "base_voltage": 230.0
 }

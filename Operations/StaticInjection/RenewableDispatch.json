@@ -18,7 +18,7 @@
       "description": "ID of the bus that this component is connected to.",
       "type": "integer"
     },
-    "remote_regulated_bus": {
+    "regulated_bus": {
       "description": "ID of the bus whose voltage this device regulates, to the `voltage_setpoint` of that bus, while the device regulates voltage; null regulates the bus this device is connected to. A value equal to `bus` is invalid.",
       "default": null,
       "type": [
@@ -27,8 +27,11 @@
       ]
     },
     "active_power_setpoint": {
-      "description": "Active power dispatch setpoint. At a `REF` bus, or for a unit that shares the slack, the solve can change the delivered active power, which is an output. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
-      "type": "number",
+      "description": "Active power dispatch setpoint. `null` when the source gives no setpoint. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
+      "type": [
+        "number",
+        "null"
+      ],
       "x-unit-discriminator": "power_units",
       "x-units": {
         "NATURAL_UNITS": "MW",
@@ -37,8 +40,11 @@
       "x-quantity": "ActivePower"
     },
     "reactive_power_setpoint": {
-      "description": "Reactive power setpoint of the unit. Under PQ control the reactive power comes from `power_factor` and the active power, not from this field. At a regulating device, the bus `voltage_setpoint` is the target and the delivered reactive power is an output. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
-      "type": "number",
+      "description": "Reactive power setpoint of the unit. `null` when the source gives no setpoint. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
+      "type": [
+        "number",
+        "null"
+      ],
       "x-unit-discriminator": "power_units",
       "x-units": {
         "NATURAL_UNITS": "MVAr",
@@ -61,7 +67,7 @@
       "$ref": "../../Core/common.json#/$defs/PrimeMovers"
     },
     "reactive_power_limits": {
-      "description": "Minimum and maximum reactive power limits, used in some production cost model simulations and in power flow if the unit is connected to a `PV` bus. Set to `null` if not applicable. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
+      "description": "Minimum and maximum reactive power limits. Omit if not applicable. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
       "$ref": "../../Core/common.json#/$defs/MinMax",
       "x-unit-discriminator": "power_units",
       "x-units": {
@@ -70,8 +76,8 @@
       },
       "x-quantity": "ReactivePower"
     },
-    "power_factor": {
-      "description": "Power factor setpoint of the unit, in [0, 1]. Under PQ control it sets the reactive power from the active power. Units: 1.",
+    "power_factor_setpoint": {
+      "description": "Power factor setpoint of the unit, in [0, 1]. Units: 1.",
       "type": "number",
       "x-unit": "1",
       "x-quantity": "PowerFactor"
@@ -128,7 +134,7 @@
     "reactive_power_setpoint",
     "rating",
     "prime_mover_type",
-    "power_factor",
+    "power_factor_setpoint",
     "operation_cost",
     "base_power",
     "power_units"

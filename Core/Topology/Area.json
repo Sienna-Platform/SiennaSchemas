@@ -51,6 +51,14 @@
       },
       "x-quantity": "ActivePower"
     },
+    "interchange_slack_bus": {
+      "description": "ID of the AC bus whose generators absorb the active power mismatch between the area's net interchange and `scheduled_net_interchange` (PSS/E ISW). `null` when the area names no such bus.",
+      "default": null,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
     "out_of_area_load_ids": {
       "description": "IDs of the loads that belong to this area but connect to a bus in another area (PSS/E off-area loads). When area interchange control includes these loads (PSS/E AREAIN=2), their demand counts in the net interchange of this area, not of the area of their bus.",
       "type": "array",

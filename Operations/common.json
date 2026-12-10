@@ -2,24 +2,26 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Shared enum definitions used only by Operations-domain components (never Investments or Dynamics). Domain-agnostic shared types remain in Core/common.json.",
   "$defs": {
-    "VSCACControlModes": {
-      "description": "AC-side control mode of a voltage-source-converter (VSC) terminal. AC_REACTIVE_POWER: converter holds its reactive power injection at its reactive power setpoint. AC_POWER_FACTOR: converter holds the power factor of its AC injection at its power factor setpoint. AC_VOLTAGE: converter holds the voltage magnitude of its regulated AC bus at the `voltage_setpoint` of that bus.",
+    "VSCACControlMode": {
+      "description": "AC-side control mode of a voltage-source-converter (VSC) terminal. UNDEFINED: the input data gives no mode, and no mode-selected setpoint is required. AC_REACTIVE_POWER: converter holds its reactive power injection at its reactive power setpoint. AC_POWER_FACTOR: converter holds the power factor of its AC injection at its power factor setpoint. AC_VOLTAGE: converter holds the voltage magnitude of its regulated AC bus at the `voltage_setpoint` of that bus.",
       "enum": [
+        "UNDEFINED",
         "AC_REACTIVE_POWER",
         "AC_POWER_FACTOR",
         "AC_VOLTAGE"
       ],
-      "title": "VSCACControlModes",
+      "title": "VSCACControlMode",
       "type": "string"
     },
-    "VSCDCControlModes": {
-      "description": "DC-side control mode of a voltage-source-converter (VSC) terminal. DC_POWER: converter controls active power transferred to the DC side. DC_VOLTAGE: converter controls the DC-side voltage. DC_VOLTAGE_DROOP: P-Vdc droop, V_dc = dc_setpoint - droop_gain * P_c.",
+    "VSCDCControlMode": {
+      "description": "DC-side control mode of a voltage-source-converter (VSC) terminal. UNDEFINED: the input data gives no mode, and no mode-selected setpoint is required. DC_POWER: converter controls active power transferred to the DC side. DC_VOLTAGE: converter controls the DC-side voltage. DC_VOLTAGE_DROOP: P-Vdc droop, V_dc = dc_setpoint - droop_gain * P_c.",
       "enum": [
+        "UNDEFINED",
         "DC_POWER",
         "DC_VOLTAGE",
         "DC_VOLTAGE_DROOP"
       ],
-      "title": "VSCDCControlModes",
+      "title": "VSCDCControlMode",
       "type": "string"
     },
     "LCCControlMode": {
@@ -33,17 +35,17 @@
       "type": "string"
     },
     "FACTSControlDeviceControlMode": {
-      "description": "Operating mode of a FACTS control device. `OOS` (out-of-service): both series and shunt links are open. `NML` (normal): both series and shunt links are operating. `BYP` (bypass): the series link is bypassed (acts as a zero-impedance line) and the shunt link operates as a STATCOM (reactive-only).",
+      "description": "Operating mode of a FACTS control device. `OUT_OF_SERVICE`: both series and shunt links are open. `NORMAL`: both series and shunt links are operating. `BYPASSED`: the series link is bypassed (acts as a zero-impedance line) and the shunt link operates as a STATCOM (reactive-only).",
       "enum": [
-        "OOS",
-        "NML",
-        "BYP"
+        "OUT_OF_SERVICE",
+        "NORMAL",
+        "BYPASSED"
       ],
       "title": "FACTSControlDeviceControlMode",
       "type": "string"
     },
-    "SwitchedAdmittanceControlMode": {
-      "description": "Control mode of a switched shunt admittance (PSS/E MODSW). `UNDEFINED` leaves the mode unspecified; `FIXED` holds the admittance constant. `DISCRETE_VOLTAGE` and `CONTINUOUS_VOLTAGE` regulate voltage in steps or continuously and use `voltage_limits`. `DISCRETE_REACTIVE_PLANT`, `DISCRETE_REACTIVE_VSC`, `DISCRETE_ADMITTANCE_REMOTE` and `DISCRETE_REACTIVE_FACTS` regulate a plant's, a voltage-source-converter terminal's, a remote bus's, or a FACTS device's reactive quantity in steps and use `reactive_power_range_limits`.",
+    "SwitchedShuntCompensatorControlMode": {
+      "description": "Control mode of a switched shunt compensator (PSS/E MODSW). `UNDEFINED` leaves the mode unspecified; `FIXED` holds the admittance constant. `DISCRETE_VOLTAGE` and `CONTINUOUS_VOLTAGE` regulate voltage in steps or continuously and use `voltage_limits`. `DISCRETE_REACTIVE_PLANT`, `DISCRETE_REACTIVE_VSC`, `DISCRETE_ADMITTANCE_REMOTE` and `DISCRETE_REACTIVE_FACTS` regulate a plant's, a voltage-source-converter terminal's, a remote bus's, or a FACTS device's reactive quantity in steps and use `reactive_power_range_limits`.",
       "enum": [
         "UNDEFINED",
         "FIXED",
@@ -54,7 +56,20 @@
         "DISCRETE_ADMITTANCE_REMOTE",
         "DISCRETE_REACTIVE_FACTS"
       ],
-      "title": "SwitchedAdmittanceControlMode",
+      "title": "SwitchedShuntCompensatorControlMode",
+      "type": "string"
+    },
+    "SynchronousCondenserControlMode": {
+      "description": "Control mode of a synchronous condenser. `UNDEFINED` leaves the mode unspecified; `FIXED` holds the reactive power at `reactive_power_setpoint`. `VOLTAGE` holds the voltage magnitude of the regulated bus at the `voltage_setpoint` of that bus. `REACTIVE_PLANT`, `REACTIVE_VSC` and `REACTIVE_FACTS` regulate a plant's, a voltage-source-converter terminal's, or a FACTS device's reactive quantity at the regulated bus and use `reactive_power_range_limits`.",
+      "enum": [
+        "UNDEFINED",
+        "FIXED",
+        "VOLTAGE",
+        "REACTIVE_PLANT",
+        "REACTIVE_VSC",
+        "REACTIVE_FACTS"
+      ],
+      "title": "SynchronousCondenserControlMode",
       "type": "string"
     },
     "CombinedCycleConfiguration": {

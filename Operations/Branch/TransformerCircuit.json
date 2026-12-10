@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "The data defining one modeled arc of a transformer.\n\nA `TwoWindingTransformer` has one circuit; a `ThreeWindingTransformer` has three, each connecting a terminal bus to the star bus. Circuit `available` is the single source of truth for availability; the owning transformer derives its availability from its circuits. `r`/`x` are the circuit impedance (for a two-winding transformer, the series impedance; for a three-winding transformer, the star-leg equivalent), in pu (device base) on `base_power` referenced to `base_voltage_primary`. Tap-changer / phase-shifter control is described by the flat control fields: `control_objective = UNDEFINED` means the circuit has no control block. Each objective selects exactly one actuator band (`tap_ratio_limits` or `phase_angle_limits`) and one target band (`controlled_voltage_limits`, `controlled_reactive_power_flow_limits` or `controlled_active_power_flow_limits`); every other band is `null`. For a `TwoWindingTransformer`, the single circuit's `base_power` is the transformer's device base.",
+  "description": "The data defining one modeled arc of a transformer.\n\nA `TwoWindingTransformer` has one circuit; a `ThreeWindingTransformer` has three, each connecting a terminal bus to the star bus. Circuit `available` is the single source of truth for availability; the owning transformer derives its availability from its circuits. `r`/`x` are the circuit impedance (for a two-winding transformer, the series impedance; for a three-winding transformer, the star-leg equivalent), in pu (device base) on `base_power` referenced to `base_voltage_primary`. Tap-changer / phase-shifter control is described by the flat control fields: `control_objective = UNDEFINED` means the circuit has no control block. Each objective selects exactly one actuator band (`tap_ratio_limits` or `phase_shift_limits`) and one target band (`controlled_voltage_limits`, `controlled_reactive_power_flow_limits` or `controlled_active_power_flow_limits`); every other band is `null`. For a `TwoWindingTransformer`, the single circuit's `base_power` is the transformer's device base.",
   "properties": {
     "id": {
       "description": "Unique integer identifier for this component.",
@@ -14,15 +14,15 @@
       "description": "An `Arc` defining this circuit `from` a terminal bus `to` the transformer's other terminal or star bus.",
       "type": "integer"
     },
-    "tap": {
-      "description": "Normalized tap ratio as set, varying between 0 and 2, with 1 centered at the nominal voltage. When `control_objective` moves the tap, this is the start position; the solved position is an output. Units: 1.",
+    "tap_ratio": {
+      "description": "Normalized tap ratio, varying between 0 and 2, with 1 centered at the nominal voltage. When `control_objective` moves the tap, this is the start position; the solved position is an output. Units: 1.",
       "default": 1.0,
       "type": "number",
       "x-unit": "1",
       "x-quantity": "Dimensionless"
     },
-    "alpha": {
-      "description": "Phase shift across this circuit as set. When `control_objective` moves the phase angle, this is the start position; the solved phase shift is an output. Units: rad.",
+    "phase_shift": {
+      "description": "Phase shift across this circuit. When `control_objective` moves the phase angle, this is the start position; the solved phase shift is an output. Units: rad.",
       "default": 0.0,
       "type": "number",
       "x-unit": "rad"
@@ -73,24 +73,24 @@
       "$ref": "../../Operations/common.json#/$defs/TransformerRegulationOrientation"
     },
     "tap_ratio_limits": {
-      "description": "Tap-ratio actuator band (PSS/E RMA/RMI) when `control_objective` moves the tap; `null` otherwise. Under the tap-moving objectives it may be omitted and then defaults to 0.9 to 1.1, PSS/E's own RMI/RMA defaults, which is why it is the one band the conditional blocks do not require. Units: 1.",
+      "description": "Tap-ratio actuator band (PSS/E RMA/RMI) when `control_objective` moves the tap; omitted otherwise. Under the tap-moving objectives it may be omitted and then defaults to 0.9 to 1.1, PSS/E's own RMI/RMA defaults, which is why it is the one band the conditional blocks do not require. Units: 1.",
       "$ref": "../../Core/common.json#/$defs/MinMax",
       "x-unit": "1",
       "x-quantity": "Dimensionless"
     },
-    "phase_angle_limits": {
-      "description": "Phase-shift actuator band (PSS/E RMA/RMI when the objective moves the angle). `null` unless `control_objective` selects it. Units: rad.",
+    "phase_shift_limits": {
+      "description": "Phase-shift actuator band (PSS/E RMA/RMI when the objective moves the angle). Omit unless `control_objective` selects it. Units: rad.",
       "$ref": "../../Core/common.json#/$defs/MinMax",
       "x-unit": "rad"
     },
     "controlled_voltage_limits": {
-      "description": "Regulated-voltage target band (PSS/E VMA/VMI), per unit of the regulated bus's base voltage. `null` unless `control_objective` selects it. Units: pu.",
+      "description": "Regulated-voltage target band (PSS/E VMA/VMI), per unit of the regulated bus's base voltage. Omit unless `control_objective` selects it. Units: pu.",
       "$ref": "../../Core/common.json#/$defs/MinMax",
       "x-unit": "pu",
       "x-quantity": "Voltage"
     },
     "controlled_reactive_power_flow_limits": {
-      "description": "Regulated reactive-power-flow target band (PSS/E VMA/VMI). `null` unless `control_objective` selects it. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
+      "description": "Regulated reactive-power-flow target band (PSS/E VMA/VMI). Omit unless `control_objective` selects it. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
       "$ref": "../../Core/common.json#/$defs/MinMax",
       "x-unit-discriminator": "power_units",
       "x-units": {
@@ -100,7 +100,7 @@
       "x-quantity": "ReactivePower"
     },
     "controlled_active_power_flow_limits": {
-      "description": "Regulated active-power-flow target band (PSS/E VMA/VMI). `null` unless `control_objective` selects it. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
+      "description": "Regulated active-power-flow target band (PSS/E VMA/VMI). Omit unless `control_objective` selects it. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
       "$ref": "../../Core/common.json#/$defs/MinMax",
       "x-unit-discriminator": "power_units",
       "x-units": {
@@ -316,11 +316,11 @@
       },
       "then": {
         "required": [
-          "phase_angle_limits",
+          "phase_shift_limits",
           "controlled_active_power_flow_limits"
         ],
         "properties": {
-          "phase_angle_limits": {
+          "phase_shift_limits": {
             "type": "object"
           },
           "controlled_active_power_flow_limits": {

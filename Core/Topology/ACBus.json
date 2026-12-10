@@ -18,12 +18,12 @@
       "description": "Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`). This field should not be confused with the ISOLATED enum value.",
       "type": "boolean"
     },
-    "bustype": {
+    "bus_type": {
       "description": "Power flow classification of this bus. It does not by itself say which bus voltage is held; the regulating devices and the bus `voltage_setpoint` say that.",
       "$ref": "../common.json#/$defs/ACBusType"
     },
     "voltage_setpoint": {
-      "description": "Voltage magnitude target for this bus, as a multiple of `base_voltage`. It is the only voltage input of the bus. It is held at `PV` and `REF` buses and at every bus that a device regulates, at the bus or from a remote terminal. A droop or a reactive power limit can prevent the regulating devices from holding it. `null` at a `PQ` bus that no device regulates. The solved voltage magnitude and angle are outputs, not fields of this record. Units: pu.",
+      "description": "Voltage magnitude target for this bus, as a multiple of `base_voltage`. It is the only voltage input of the bus. The devices that regulate this bus to a setpoint, at the bus or from a remote terminal, target this value. Switched shunts and transformers regulate within their own voltage bands and do not use this field. `null` when no device regulates this bus to a setpoint. The solved voltage magnitude and angle are outputs, not fields of this record. Units: pu.",
       "type": [
         "number",
         "null"

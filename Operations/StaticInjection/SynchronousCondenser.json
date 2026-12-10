@@ -18,17 +18,31 @@
       "description": "ID of the bus that this component is connected to.",
       "type": "integer"
     },
-    "remote_regulated_bus": {
-      "description": "ID of the bus whose voltage this device regulates, to the `voltage_setpoint` of that bus, while the device regulates voltage; null regulates the bus this device is connected to. A value equal to `bus` is invalid.",
+    "control_mode": {
+      "description": "Synchronous condenser control mode. `FIXED` uses `reactive_power_setpoint`, `VOLTAGE` uses the `voltage_setpoint` of the regulated bus, and the reactive modes use `reactive_power_range_limits`; `UNDEFINED` uses none of them.",
+      "default": "UNDEFINED",
+      "$ref": "../../Operations/common.json#/$defs/SynchronousCondenserControlMode"
+    },
+    "regulated_bus": {
+      "description": "ID of the bus this condenser regulates: under `VOLTAGE`, the bus whose voltage it holds at the `voltage_setpoint` of that bus; under the reactive modes, the bus of the device whose reactive quantity it regulates. null means the bus this condenser is connected to. A value equal to `bus` is invalid.",
       "default": null,
       "type": [
         "integer",
         "null"
       ]
     },
+    "reactive_power_range_limits": {
+      "description": "Regulated reactive-power band as a fraction of the regulated device's reactive power range, the plant, converter or FACTS device at the regulated bus; 0.2 to 0.8 means 20 to 80 percent of that device's Qmin-to-Qmax span. Omit unless `control_mode` selects it. Units: 1.",
+      "$ref": "../../Core/common.json#/$defs/MinMax",
+      "x-unit": "1",
+      "x-quantity": "Fraction"
+    },
     "reactive_power_setpoint": {
-      "description": "Fixed reactive power injection, used under PQ control. At a regulating device, the bus `voltage_setpoint` is the target and the delivered reactive power is an output. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
-      "type": "number",
+      "description": "Reactive power injection held when `control_mode` is `FIXED`, where it must not be null. Under `VOLTAGE` and the reactive modes the delivered reactive power is an output. `null` when the input data gives no setpoint. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
+      "type": [
+        "number",
+        "null"
+      ],
       "x-unit-discriminator": "power_units",
       "x-units": {
         "NATURAL_UNITS": "MVAr",
@@ -47,7 +61,7 @@
       "x-quantity": "ApparentPower"
     },
     "reactive_power_limits": {
-      "description": "Minimum and maximum reactive power limits. Set to `null` if not applicable. in psy5 a required param with an option to be nothing. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
+      "description": "Minimum and maximum reactive power limits. Omit if not applicable. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
       "$ref": "../../Core/common.json#/$defs/MinMax",
       "x-unit-discriminator": "power_units",
       "x-units": {
@@ -95,5 +109,52 @@
     "power_units"
   ],
   "title": "SynchronousCondenser",
-  "type": "object"
+  "type": "object",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "control_mode": {
+            "const": "FIXED"
+          }
+        },
+        "required": [
+          "control_mode"
+        ]
+      },
+      "then": {
+        "properties": {
+          "reactive_power_setpoint": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "control_mode": {
+            "enum": [
+              "REACTIVE_PLANT",
+              "REACTIVE_VSC",
+              "REACTIVE_FACTS"
+            ]
+          }
+        },
+        "required": [
+          "control_mode"
+        ]
+      },
+      "then": {
+        "required": [
+          "reactive_power_range_limits"
+        ],
+        "properties": {
+          "reactive_power_range_limits": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  ]
 }

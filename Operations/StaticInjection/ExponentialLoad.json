@@ -38,11 +38,11 @@
       },
       "x-quantity": "ReactivePower"
     },
-    "alpha": {
+    "active_power_voltage_exponent": {
       "description": "Exponent relating voltage dependency for active power. 0 = constant power only, 1 = constant current only, and 2 = constant impedance only.",
       "type": "number"
     },
-    "beta": {
+    "reactive_power_voltage_exponent": {
       "description": "Exponent relating voltage dependency for reactive power. 0 = constant power only, 1 = constant current only, and 2 = constant impedance only.",
       "type": "number"
     },
@@ -95,8 +95,8 @@
     "bus",
     "active_power",
     "reactive_power",
-    "alpha",
-    "beta",
+    "active_power_voltage_exponent",
+    "reactive_power_voltage_exponent",
     "base_power",
     "power_units",
     "max_active_power",

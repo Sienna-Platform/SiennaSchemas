@@ -38,7 +38,7 @@ on the recorded base rather than a fixed factor). Branch impedance is one of two
 discriminated storage options in the downstream registry: GridDB stores each branch
 parameter in either per-unit or natural units and records which per row via
 `transmission_lines.parameter_units` (`COMPONENT_BASE` → `pu`; `NATURAL_UNITS` → `ohm`/`S`).
-HVDC components (`TModelHVDCLine`, `TwoTerminalLCCLine`, `TwoTerminalVSCLine`,
+HVDC components (`DCBus`, `DCLineSegment`, `TwoTerminalLCCLine`, `TwoTerminalVSCLine`,
 `InterconnectingConverter`) are excluded: their impedance, voltage, and voltage-droop
 fields are natural units only, because no conventional DC base voltage exists to
 per-unitize them against.
@@ -58,7 +58,7 @@ value. Use it when `"pu"` is on a device/local base rather than the system
 base — for example a bus voltage in per-unit of its own `base_voltage`.
 
 ```json
-"magnitude":    { "type": "number", "x-unit": "pu", "x-unit-base": "base_voltage" },
+"voltage_setpoint": { "type": "number", "x-unit": "pu", "x-unit-base": "base_voltage" },
 "base_voltage": { "type": "number", "x-unit": "kV" }
 ```
 
@@ -137,7 +137,7 @@ every ambiguous unit on the property means that quantity — or a **unit ->
 quantity object**, for a property whose branches genuinely disagree:
 
 ```json
-"magnitude":   { "type": "number", "x-unit": "pu", "x-quantity": "Voltage" },
+"voltage_setpoint": { "type": "number", "x-unit": "pu", "x-quantity": "Voltage" },
 
 "active_power": {
   "type": "number",

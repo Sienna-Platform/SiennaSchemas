@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "A High Voltage Voltage-Source Converter DC line, which must be connected to an ACBus on each end. This model is appropriate for operational simulations with a linearized DC power flow approximation with losses using a voltage-current model. For modeling a DC network, see TModelHVDCLine. Impedance, voltage, and voltage-droop fields are natural units only: there is no conventional DC base voltage from which to per-unitize them.",
+  "description": "A High Voltage Voltage-Source Converter DC line, which must be connected to an ACBus on each end. This model is appropriate for operational simulations with a linearized DC power flow approximation with losses using a voltage-current model. For modeling a DC network, see DCLineSegment. Impedance, voltage, and voltage-droop fields are natural units only: there is no conventional DC base voltage from which to per-unitize them.",
   "properties": {
     "id": {
       "description": "Unique integer identifier for this component.",
@@ -36,9 +36,11 @@
       "x-quantity": "Conductance"
     },
     "reactive_power_setpoint_from": {
-      "description": "Reactive power setpoint of the `from` converter, injected into the `from` bus. Used when `ac_control_from` is `AC_REACTIVE_POWER`; ignored otherwise. The solved reactive power is an output. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
-      "default": 0.0,
-      "type": "number",
+      "description": "Reactive power setpoint of the `from` converter, injected into the `from` bus. Required when `ac_control_from` is `AC_REACTIVE_POWER`; `null` otherwise. The solved reactive power is an output. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
+      "type": [
+        "number",
+        "null"
+      ],
       "x-unit-discriminator": "power_units",
       "x-units": {
         "NATURAL_UNITS": "MVAr",
@@ -47,14 +49,14 @@
       "x-quantity": "ReactivePower"
     },
     "dc_control_from": {
-      "description": "DC-side control mode of the `from` converter. No default: an in-service converter always controls something on each side, so the mode is supplied explicitly.",
-      "$ref": "../../Operations/common.json#/$defs/VSCDCControlModes"
+      "description": "DC-side control mode of the `from` converter. `UNDEFINED` when the input data gives no mode; then no mode-selected setpoint is required.",
+      "$ref": "../../Operations/common.json#/$defs/VSCDCControlMode"
     },
     "ac_control_from": {
-      "description": "AC-side control mode of the `from` converter. No default: an in-service converter always controls something on each side, so the mode is supplied explicitly.",
-      "$ref": "../../Operations/common.json#/$defs/VSCACControlModes"
+      "description": "AC-side control mode of the `from` converter. `UNDEFINED` when the input data gives no mode; then no mode-selected setpoint is required.",
+      "$ref": "../../Operations/common.json#/$defs/VSCACControlMode"
     },
-    "dc_power_setpoint_from": {
+    "active_power_setpoint_from": {
       "description": "Active-power order of the `from` bus converter, used when `dc_control_from` is `DC_POWER`; `null` otherwise. Positive means the converter supplies power to the AC network; negative means it withdraws power from it. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
       "type": [
         "number",
@@ -160,9 +162,11 @@
       "x-unit": "kV/MW"
     },
     "reactive_power_setpoint_to": {
-      "description": "Reactive power setpoint of the `to` converter, injected into the `to` bus. Used when `ac_control_to` is `AC_REACTIVE_POWER`; ignored otherwise. The solved reactive power is an output. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
-      "default": 0.0,
-      "type": "number",
+      "description": "Reactive power setpoint of the `to` converter, injected into the `to` bus. Required when `ac_control_to` is `AC_REACTIVE_POWER`; `null` otherwise. The solved reactive power is an output. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
+      "type": [
+        "number",
+        "null"
+      ],
       "x-unit-discriminator": "power_units",
       "x-units": {
         "NATURAL_UNITS": "MVAr",
@@ -171,14 +175,14 @@
       "x-quantity": "ReactivePower"
     },
     "dc_control_to": {
-      "description": "DC-side control mode of the `to` converter. No default: an in-service converter always controls something on each side, so the mode is supplied explicitly.",
-      "$ref": "../../Operations/common.json#/$defs/VSCDCControlModes"
+      "description": "DC-side control mode of the `to` converter. `UNDEFINED` when the input data gives no mode; then no mode-selected setpoint is required.",
+      "$ref": "../../Operations/common.json#/$defs/VSCDCControlMode"
     },
     "ac_control_to": {
-      "description": "AC-side control mode of the `to` converter. No default: an in-service converter always controls something on each side, so the mode is supplied explicitly.",
-      "$ref": "../../Operations/common.json#/$defs/VSCACControlModes"
+      "description": "AC-side control mode of the `to` converter. `UNDEFINED` when the input data gives no mode; then no mode-selected setpoint is required.",
+      "$ref": "../../Operations/common.json#/$defs/VSCACControlMode"
     },
-    "dc_power_setpoint_to": {
+    "active_power_setpoint_to": {
       "description": "Active-power order of the `to` bus converter, used when `dc_control_to` is `DC_POWER`; `null` otherwise. Positive means the converter supplies power to the AC network; negative means it withdraws power from it. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
       "type": [
         "number",
@@ -299,7 +303,7 @@
       "type": "number",
       "x-unit": "kV"
     },
-    "remote_regulated_bus_from": {
+    "regulated_bus_from": {
       "description": "ID of the AC bus whose voltage the `from` converter regulates when `ac_control_from` is `AC_VOLTAGE`, to the `voltage_setpoint` of that bus; null regulates the `from` terminal bus. A value equal to the `from` terminal bus is invalid.",
       "default": null,
       "type": [
@@ -307,7 +311,7 @@
         "null"
       ]
     },
-    "remote_regulated_bus_to": {
+    "regulated_bus_to": {
       "description": "ID of the AC bus whose voltage the `to` converter regulates when `ac_control_to` is `AC_VOLTAGE`, to the `voltage_setpoint` of that bus; null regulates the `to` terminal bus. A value equal to the `to` terminal bus is invalid.",
       "default": null,
       "type": [
@@ -332,7 +336,11 @@
     "arc",
     "rating",
     "base_power",
-    "power_units"
+    "power_units",
+    "dc_control_from",
+    "ac_control_from",
+    "dc_control_to",
+    "ac_control_to"
   ],
   "title": "TwoTerminalVSCLine",
   "type": "object",
@@ -350,11 +358,18 @@
       },
       "then": {
         "required": [
-          "dc_power_setpoint_from"
+          "active_power_setpoint_from"
         ],
         "properties": {
-          "dc_power_setpoint_from": {
+          "active_power_setpoint_from": {
             "type": "number"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "active_power_setpoint_from": {
+            "type": "null"
           }
         }
       }
@@ -382,6 +397,13 @@
             "type": "number"
           }
         }
+      },
+      "else": {
+        "properties": {
+          "dc_voltage_setpoint_from": {
+            "type": "null"
+          }
+        }
       }
     },
     {
@@ -404,6 +426,42 @@
             "type": "number"
           }
         }
+      },
+      "else": {
+        "properties": {
+          "power_factor_setpoint_from": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "ac_control_from": {
+            "const": "AC_REACTIVE_POWER"
+          }
+        },
+        "required": [
+          "ac_control_from"
+        ]
+      },
+      "then": {
+        "required": [
+          "reactive_power_setpoint_from"
+        ],
+        "properties": {
+          "reactive_power_setpoint_from": {
+            "type": "number"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "reactive_power_setpoint_from": {
+            "type": "null"
+          }
+        }
       }
     },
     {
@@ -419,11 +477,18 @@
       },
       "then": {
         "required": [
-          "dc_power_setpoint_to"
+          "active_power_setpoint_to"
         ],
         "properties": {
-          "dc_power_setpoint_to": {
+          "active_power_setpoint_to": {
             "type": "number"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "active_power_setpoint_to": {
+            "type": "null"
           }
         }
       }
@@ -451,6 +516,13 @@
             "type": "number"
           }
         }
+      },
+      "else": {
+        "properties": {
+          "dc_voltage_setpoint_to": {
+            "type": "null"
+          }
+        }
       }
     },
     {
@@ -471,6 +543,42 @@
         "properties": {
           "power_factor_setpoint_to": {
             "type": "number"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "power_factor_setpoint_to": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "ac_control_to": {
+            "const": "AC_REACTIVE_POWER"
+          }
+        },
+        "required": [
+          "ac_control_to"
+        ]
+      },
+      "then": {
+        "required": [
+          "reactive_power_setpoint_to"
+        ],
+        "properties": {
+          "reactive_power_setpoint_to": {
+            "type": "number"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "reactive_power_setpoint_to": {
+            "type": "null"
           }
         }
       }

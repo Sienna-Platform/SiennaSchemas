@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "A switched admittance, with discrete steps to adjust the admittance.\n\nMost often used in power flow studies. `admittance_setting` is the as-set admittance; the blocks give the available steps through `number_of_steps` and `Y_increase`. There is no fixed base admittance: a PSS/E SWITCHED SHUNT record carries only BINIT and the per-block increments.",
+  "description": "A switched shunt compensator, with discrete steps to adjust its admittance.\n\nMost often used in power flow studies. `susceptance_setting` is the switched-in susceptance; the blocks give the available steps through `steps_per_block`, `conductance_per_step` and `susceptance_per_step`. There is no fixed base admittance: a PSS/E SWITCHED SHUNT record carries only BINIT and the per-block increments.",
   "properties": {
     "id": {
       "description": "Unique integer identifier for this component.",
@@ -23,25 +23,38 @@
       "default": "COMPONENT_MVAR",
       "$ref": "../../Core/common.json#/$defs/ShuntAdmittanceUnitBasis"
     },
-    "number_engaged": {
-      "description": "Vector with the as-set number of steps engaged (switched in) for each adjustable shunt block; under control it is the start position. For example, `number_engaged[2]` is the number of steps in service at block 2, and cannot exceed `number_of_steps[2]`. The solved steps are an output.",
+    "steps_engaged": {
+      "description": "Vector with the number of steps engaged (switched in) for each adjustable shunt block; it gives the start position only when `susceptance_setting` is null. For example, `steps_engaged[2]` is the number of steps in service at block 2, and cannot exceed `steps_per_block[2]`. The solved steps are an output.",
       "type": "array",
       "items": {
         "type": "integer"
       }
     },
-    "number_of_steps": {
-      "description": "Vector with number of steps for each adjustable shunt block. For example, `number_of_steps[2]` are the number of available steps for admittance increment at block 2.",
+    "steps_per_block": {
+      "description": "Vector with number of steps for each adjustable shunt block. For example, `steps_per_block[2]` are the number of available steps for admittance increment at block 2.",
       "type": "array",
       "items": {
         "type": "integer"
       }
     },
-    "Y_increase": {
-      "description": "Vector with admittance increment step for each adjustable shunt block. For example, `Y_increase[2]` is the complex admittance increment for each step at block 2. Units: per admittance_units — NATURAL_UNITS: S, COMPONENT_MVAR: MVAr .",
+    "conductance_per_step": {
+      "description": "Vector with the conductance increment of each step for each adjustable shunt block. For example, `conductance_per_step[2]` is the conductance added by each step at block 2. Units: per admittance_units — NATURAL_UNITS: S, COMPONENT_MVAR: MW .",
       "type": "array",
       "items": {
-        "$ref": "../../Core/common.json#/$defs/ComplexNumber"
+        "type": "number"
+      },
+      "x-unit-discriminator": "admittance_units",
+      "x-units": {
+        "NATURAL_UNITS": "S",
+        "COMPONENT_MVAR": "MW"
+      },
+      "x-quantity": "Conductance"
+    },
+    "susceptance_per_step": {
+      "description": "Vector with the susceptance increment of each step for each adjustable shunt block. For example, `susceptance_per_step[2]` is the susceptance added by each step at block 2. Units: per admittance_units — NATURAL_UNITS: S, COMPONENT_MVAR: MVAr .",
+      "type": "array",
+      "items": {
+        "type": "number"
       },
       "x-unit-discriminator": "admittance_units",
       "x-units": {
@@ -50,8 +63,8 @@
       },
       "x-quantity": "Susceptance"
     },
-    "admittance_setting": {
-      "description": "As-set switched shunt admittance (PSS/E BINIT). In `FIXED` mode it is the locked value; in the control modes it is the start position. `null` only when the source gives no as-set value; the start position is then `number_engaged` * `Y_increase`. The solved admittance is an output. Units: per admittance_units — NATURAL_UNITS: S, COMPONENT_MVAR: MVAr .",
+    "susceptance_setting": {
+      "description": "Switched-in shunt susceptance (PSS/E BINIT). In `FIXED` mode it is the locked value and must not be null; in the control modes it is the start position. `null` only when the input data gives no value; the start position is then the sum over blocks of `steps_engaged[i]` * `susceptance_per_step[i]`, and the conductance is the same sum over `conductance_per_step`. The solved susceptance is an output. Units: per admittance_units — NATURAL_UNITS: S, COMPONENT_MVAR: MVAr .",
       "type": [
         "number",
         "null"
@@ -63,14 +76,19 @@
       },
       "x-quantity": "Susceptance"
     },
+    "base_power": {
+      "description": "System base power that converts the shunt admittance fields to per unit. Units: MVA.",
+      "type": "number",
+      "x-unit": "MVA"
+    },
     "voltage_limits": {
-      "description": "Regulated-voltage band (PSS/E VSWLO/VSWHI) at the regulated bus, per unit of its base voltage. `null` unless `control_mode` selects it. Units: pu.",
+      "description": "Regulated-voltage band (PSS/E VSWLO/VSWHI) at the regulated bus, per unit of its base voltage. Omit unless `control_mode` selects it. Units: pu.",
       "$ref": "../../Core/common.json#/$defs/MinMax",
       "x-unit": "pu",
       "x-quantity": "Voltage"
     },
     "reactive_power_range_limits": {
-      "description": "Regulated reactive-power band (PSS/E VSWLO/VSWHI) as a fraction of the regulated device's reactive power range, the plant, converter or FACTS shunt at the regulated bus; 0.2 to 0.8 means 20 to 80 percent of that device's Qmin-to-Qmax span. `null` unless `control_mode` selects it. Units: 1.",
+      "description": "Regulated reactive-power band (PSS/E VSWLO/VSWHI) as a fraction of the regulated device's reactive power range, the plant, converter or FACTS shunt at the regulated bus; 0.2 to 0.8 means 20 to 80 percent of that device's Qmin-to-Qmax span. Omit unless `control_mode` selects it. Units: 1.",
       "$ref": "../../Core/common.json#/$defs/MinMax",
       "x-unit": "1",
       "x-quantity": "Fraction"
@@ -78,9 +96,9 @@
     "control_mode": {
       "description": "Switched-shunt control mode (PSS/E MODSW). Voltage modes use `voltage_limits`, reactive modes use `reactive_power_range_limits`; `UNDEFINED` and `FIXED` use neither.",
       "default": "FIXED",
-      "$ref": "../../Operations/common.json#/$defs/SwitchedAdmittanceControlMode"
+      "$ref": "../../Operations/common.json#/$defs/SwitchedShuntCompensatorControlMode"
     },
-    "remote_regulated_bus": {
+    "regulated_bus": {
       "description": "ID of the bus this shunt regulates (PSS/E SWREM in v33, SWREG in v34 and later): under the voltage modes, the bus whose voltage it holds within `voltage_limits`; under the reactive modes, the bus of the device whose reactive quantity it regulates. null means the bus this shunt is connected to. A value equal to `bus` is invalid.",
       "default": null,
       "type": [
@@ -101,11 +119,28 @@
     "name",
     "available",
     "bus",
-    "admittance_setting"
+    "susceptance_setting",
+    "base_power"
   ],
-  "title": "SwitchedAdmittance",
+  "title": "SwitchedShuntCompensator",
   "type": "object",
   "allOf": [
+    {
+      "if": {
+        "properties": {
+          "control_mode": {
+            "const": "FIXED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "susceptance_setting": {
+            "type": "number"
+          }
+        }
+      }
+    },
     {
       "if": {
         "properties": {

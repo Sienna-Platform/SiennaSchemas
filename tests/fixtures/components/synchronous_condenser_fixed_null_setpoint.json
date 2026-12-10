@@ -1,0 +1,11 @@
+{
+  "id": 10,
+  "name": "condenser_fixed_without_setpoint",
+  "bus": 3,
+  "available": true,
+  "control_mode": "FIXED",
+  "reactive_power_setpoint": null,
+  "rating": 50.0,
+  "base_power": 50.0,
+  "power_units": "NATURAL_UNITS"
+}
