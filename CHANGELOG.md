@@ -13,6 +13,11 @@ This project is pre-1.0; any release may change schemas incompatibly.
 
 ### Changed
 
+- Descriptions state what a field holds, not how a model uses it. The `available`, investment
+  unit size, `power_systems_type`, `LoadConformity` and `PowerLoad` descriptions lose their
+  model usage text. Two dynamics descriptions are corrected: `HydroTurbineGov.q_nl` is the
+  no-load water flow, and the `AggregateDistributedGenerationA` voltage reference names no
+  package.
 - Documented that numeric time-series feature values use JSON token spelling
   to distinguish integers from floats. Updated fixture validation to check
   the expected Python types of time-series feature values.

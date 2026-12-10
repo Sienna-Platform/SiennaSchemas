@@ -22,7 +22,7 @@
       }
     },
     "power_systems_type": {
-      "description": "Corresponding type to be used in PCM modeling.",
+      "description": "Name of the operations component type that corresponds to this technology.",
       "type": "string"
     },
     "min_discharge_fraction": {
@@ -52,18 +52,18 @@
       "x-unit": "USD/MWh"
     },
     "unit_size_discharge": {
-      "description": "Used for discrete investment decisions. Size of each unit of discharging capacity being built. Units: MW.",
+      "description": "Size of each unit of discharging capacity being built. Units: MW.",
       "type": "number",
       "default": 0.0,
       "x-unit": "MW"
     },
     "unit_size_charge": {
-      "description": "Used for discrete investment decisions. Unit size of charging capacity. Units: MW.",
+      "description": "Unit size of charging capacity. Units: MW.",
       "type": "number",
       "x-unit": "MW"
     },
     "unit_size_energy": {
-      "description": "Used for discrete investment decisions. Size of each unit of energy capacity being built. Units: MWh.",
+      "description": "Size of each unit of energy capacity being built. Units: MWh.",
       "type": "number",
       "default": 0.0,
       "x-unit": "MWh"
