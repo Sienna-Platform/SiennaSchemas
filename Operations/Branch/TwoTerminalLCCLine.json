@@ -339,6 +339,13 @@
             "type": "number"
           }
         }
+      },
+      "else": {
+        "properties": {
+          "power_transfer_setpoint": {
+            "type": "null"
+          }
+        }
       }
     },
     {
@@ -359,6 +366,13 @@
         "properties": {
           "current_transfer_setpoint": {
             "type": "number"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "current_transfer_setpoint": {
+            "type": "null"
           }
         }
       }

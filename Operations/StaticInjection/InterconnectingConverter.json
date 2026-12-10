@@ -202,6 +202,13 @@
             "type": "number"
           }
         }
+      },
+      "else": {
+        "properties": {
+          "active_power_setpoint": {
+            "type": "null"
+          }
+        }
       }
     },
     {
@@ -251,6 +258,13 @@
         "properties": {
           "reactive_power_setpoint": {
             "type": "number"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "reactive_power_setpoint": {
+            "type": "null"
           }
         }
       }

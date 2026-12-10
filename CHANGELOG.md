@@ -106,6 +106,9 @@ This project is pre-1.0; any release may change schemas incompatibly.
   `AC_POWER_FACTOR` value of `VSCACControlMode` selects the power factor setpoints of
   `TwoTerminalVSCLine` and `InterconnectingConverter`. Under any other mode, these setpoints
   must be `null` or absent.
+- **Breaking:** The mode-selected setpoints of `TwoTerminalLCCLine`, `TwoTerminalVSCLine` and
+  `InterconnectingConverter` must be `null` or absent when the control mode does not select
+  them. A document that sets a value for an unselected setpoint no longer validates.
 - **Breaking:** `remote_regulated_bus` is `regulated_bus` on `ThermalStandard`,
   `ThermalMultiStart`, `HydroDispatch`, `HydroTurbine`, `HydroPumpTurbine`,
   `RenewableDispatch`, `EnergyReservoirStorage`, `HybridSystem`, `EnergySource`,

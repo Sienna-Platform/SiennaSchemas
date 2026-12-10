@@ -365,6 +365,13 @@
             "type": "number"
           }
         }
+      },
+      "else": {
+        "properties": {
+          "active_power_setpoint_from": {
+            "type": "null"
+          }
+        }
       }
     },
     {
@@ -388,6 +395,13 @@
         "properties": {
           "dc_voltage_setpoint_from": {
             "type": "number"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "dc_voltage_setpoint_from": {
+            "type": "null"
           }
         }
       }
@@ -441,6 +455,13 @@
             "type": "number"
           }
         }
+      },
+      "else": {
+        "properties": {
+          "reactive_power_setpoint_from": {
+            "type": "null"
+          }
+        }
       }
     },
     {
@@ -461,6 +482,13 @@
         "properties": {
           "active_power_setpoint_to": {
             "type": "number"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "active_power_setpoint_to": {
+            "type": "null"
           }
         }
       }
@@ -486,6 +514,13 @@
         "properties": {
           "dc_voltage_setpoint_to": {
             "type": "number"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "dc_voltage_setpoint_to": {
+            "type": "null"
           }
         }
       }
@@ -537,6 +572,13 @@
         "properties": {
           "reactive_power_setpoint_to": {
             "type": "number"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "reactive_power_setpoint_to": {
+            "type": "null"
           }
         }
       }
