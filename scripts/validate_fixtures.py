@@ -179,6 +179,15 @@ COMPONENT = {
     "combined_cycle_block_negative_heat_loss": (
         "Operations/SupplementalAttributes/CombinedCycleBlock.json", None, False,
     ),
+    "hydro_power_plant_with_unit_group": (
+        "Operations/SupplementalAttributes/HydroPowerPlant.json", None, True,
+    ),
+    "hydro_power_plant_bad_unit_group": (
+        "Operations/SupplementalAttributes/HydroPowerPlant.json", None, False,
+    ),
+    "hydro_power_plant_bad_unit_group_key": (
+        "Operations/SupplementalAttributes/HydroPowerPlant.json", None, False,
+    ),
 }
 
 

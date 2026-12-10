@@ -15,6 +15,7 @@ This project is pre-1.0; any release may change schemas incompatibly.
   turbine of the block, the extra output from duct firing, in MW, and its fuel curve.
 - The optional `CombinedCycleBlock.hrsg_heat_loss`, default 0, the heat each HRSG loses per
   hour for each committed CT that feeds it.
+- `HydroPowerPlant.unit_group_map`
 
 ### Changed
 
