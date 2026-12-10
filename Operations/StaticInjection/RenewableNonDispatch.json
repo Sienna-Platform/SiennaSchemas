@@ -32,7 +32,7 @@
       "x-quantity": "ActivePower"
     },
     "reactive_power_setpoint": {
-      "description": "Reactive power setpoint of the unit. Under PQ control the reactive power comes from `power_factor_setpoint` and the active power, not from this field. At a regulating device, the bus `voltage_setpoint` is the target and the delivered reactive power is an output. `null` when the source gives no setpoint. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
+      "description": "Reactive power setpoint of the unit. `null` when the source gives no setpoint. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
       "type": [
         "number",
         "null"
@@ -59,7 +59,7 @@
       "$ref": "../../Core/common.json#/$defs/PrimeMovers"
     },
     "power_factor_setpoint": {
-      "description": "Power factor setpoint of the unit, in [0, 1]. Under PQ control it sets the reactive power from the active power. Units: 1.",
+      "description": "Power factor setpoint of the unit, in [0, 1]. Units: 1.",
       "type": "number",
       "x-unit": "1",
       "x-quantity": "PowerFactor"

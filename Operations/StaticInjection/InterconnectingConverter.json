@@ -257,6 +257,13 @@
             "type": "number"
           }
         }
+      },
+      "else": {
+        "properties": {
+          "power_factor_setpoint": {
+            "type": "null"
+          }
+        }
       }
     },
     {

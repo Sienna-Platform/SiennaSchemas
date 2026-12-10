@@ -412,6 +412,13 @@
             "type": "number"
           }
         }
+      },
+      "else": {
+        "properties": {
+          "power_factor_setpoint_from": {
+            "type": "null"
+          }
+        }
       }
     },
     {
@@ -501,6 +508,13 @@
         "properties": {
           "power_factor_setpoint_to": {
             "type": "number"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "power_factor_setpoint_to": {
+            "type": "null"
           }
         }
       }

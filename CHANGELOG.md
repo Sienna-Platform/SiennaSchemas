@@ -15,8 +15,6 @@ This project is pre-1.0; any release may change schemas incompatibly.
   `VOLTAGE`), and `SynchronousCondenser.reactive_power_range_limits`. `FIXED` requires a
   non-null `reactive_power_setpoint`. The reactive modes require `reactive_power_range_limits`.
   `VOLTAGE` holds the `voltage_setpoint` of the regulated bus.
-- `AC_POWER_FACTOR` in `VSCACControlMode`. The power factor setpoints of `TwoTerminalVSCLine`
-  and `InterconnectingConverter` apply in this mode, not in `AC_REACTIVE_POWER`.
 - `InterconnectingConverter.reactive_power_setpoint` (nullable), required when `ac_control` is
   `AC_REACTIVE_POWER`.
 - `DISCONNECTOR` and `LOAD_BREAK_SWITCH` in `DiscreteControlledACBranch.discrete_branch_type`.
@@ -97,6 +95,10 @@ This project is pre-1.0; any release may change schemas incompatibly.
   and then no mode-selected setpoint is required.
 - **Breaking:** `VSCACControlModes` is `VSCACControlMode` and `VSCDCControlModes` is
   `VSCDCControlMode`, singular like the other control-mode enums.
+- **Breaking:** `AC_REACTIVE_POWER` no longer means a fixed power factor. The new
+  `AC_POWER_FACTOR` value of `VSCACControlMode` selects the power factor setpoints of
+  `TwoTerminalVSCLine` and `InterconnectingConverter`. Under any other mode, these setpoints
+  must be `null` or absent.
 - **Breaking:** `remote_regulated_bus` is `regulated_bus` on `ThermalStandard`,
   `ThermalMultiStart`, `HydroDispatch`, `HydroTurbine`, `HydroPumpTurbine`,
   `RenewableDispatch`, `EnergyReservoirStorage`, `HybridSystem`, `EnergySource`,
