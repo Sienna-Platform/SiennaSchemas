@@ -11,7 +11,7 @@
       "type": "string"
     },
     "available": {
-      "description": "Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`). Unavailable components are excluded during simulations.",
+      "description": "Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).",
       "type": "boolean"
     },
     "status": {
@@ -35,8 +35,8 @@
         "null"
       ]
     },
-    "active_power": {
-      "description": "Initial active power set point of the unit. For power flow, this is the steady state operating point of the system. For production cost modeling, this may or may not be used as the initial starting point for the solver, depending on the solver used. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
+    "active_power_setpoint": {
+      "description": "Active power dispatch setpoint. At a `REF` bus, or for a unit that shares the slack, the solve can change the delivered active power, which is an output. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
       "type": "number",
       "x-unit-discriminator": "power_units",
       "x-units": {
@@ -45,8 +45,8 @@
       },
       "x-quantity": "ActivePower"
     },
-    "reactive_power": {
-      "description": "Initial reactive power set point of the unit. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
+    "reactive_power_setpoint": {
+      "description": "Fixed reactive power injection, used under PQ control. At a regulating device, the bus `voltage_setpoint` is the target and the delivered reactive power is an output. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
       "type": "number",
       "x-unit-discriminator": "power_units",
       "x-units": {
@@ -186,8 +186,8 @@
     "available",
     "status",
     "bus",
-    "active_power",
-    "reactive_power",
+    "active_power_setpoint",
+    "reactive_power_setpoint",
     "rating",
     "prime_mover_type",
     "fuel",

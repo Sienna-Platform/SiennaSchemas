@@ -11,7 +11,7 @@
       "type": "integer"
     },
     "available": {
-      "description": "Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`). Unavailable components are excluded during simulations.",
+      "description": "Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).",
       "type": "boolean"
     },
     "bus": {
@@ -31,12 +31,6 @@
         "COMPONENT_BASE": "pu"
       },
       "x-quantity": "ApparentPower"
-    },
-    "reactive_power_required": {
-      "description": "Total reactive power required to hold voltage at sending bus, as a fraction in the range 0-1. Units: 1.",
-      "type": "number",
-      "x-unit": "1",
-      "x-quantity": "Fraction"
     },
     "max_reactive_power": {
       "description": "Independent maximum reactive power ceiling; the device reactive limit is min(the current/susceptance law on max_shunt_current, this value). Non-binding at the 9999.0 default. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
@@ -89,7 +83,6 @@
     "available",
     "bus",
     "max_shunt_current",
-    "reactive_power_required",
     "base_power",
     "power_units"
   ],

@@ -11,22 +11,12 @@
       "type": "string"
     },
     "available": {
-      "description": "Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`). Unavailable components are excluded during simulations.",
+      "description": "Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).",
       "type": "boolean"
     },
     "arc": {
       "description": "An Arc defining this line `from` a rectifier bus `to` an inverter bus. The rectifier bus must be specified in the `from` bus and inverter bus in the `to` bus.",
       "type": "integer"
-    },
-    "active_power_flow": {
-      "description": "Initial condition of active power flow on the line. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
-      "type": "number",
-      "x-unit-discriminator": "power_units",
-      "x-units": {
-        "NATURAL_UNITS": "MW",
-        "COMPONENT_BASE": "pu"
-      },
-      "x-quantity": "ActivePower"
     },
     "r": {
       "description": "Series resistance of the DC line. Units: ohm.",
@@ -144,7 +134,7 @@
       "x-quantity": "Dimensionless"
     },
     "rectifier_tap_setting": {
-      "description": "Rectifier transformer tap setting. Units: 1.",
+      "description": "Rectifier transformer tap as set. A solve uses it as the start position; the solved tap is an output. Units: 1.",
       "default": 1.0,
       "type": "number",
       "x-unit": "1",
@@ -167,12 +157,6 @@
       "x-unit": "1",
       "x-quantity": "Dimensionless"
     },
-    "rectifier_delay_angle": {
-      "description": "Rectifier firing delay angle (alpha). Units: rad.",
-      "default": 0.0,
-      "type": "number",
-      "x-unit": "rad"
-    },
     "rectifier_capacitor_reactance": {
       "description": "Commutating rectifier capacitor reactance magnitude per bridge. Units: ohm.",
       "default": 0.0,
@@ -188,7 +172,7 @@
       "x-quantity": "Dimensionless"
     },
     "inverter_tap_setting": {
-      "description": "Inverter transformer tap setting. Units: 1.",
+      "description": "Inverter transformer tap as set. A solve uses it as the start position; the solved tap is an output. Units: 1.",
       "default": 1.0,
       "type": "number",
       "x-unit": "1",
@@ -210,12 +194,6 @@
       "type": "number",
       "x-unit": "1",
       "x-quantity": "Dimensionless"
-    },
-    "inverter_extinction_angle": {
-      "description": "Inverter extinction angle (gamma). Units: rad.",
-      "default": 0.0,
-      "type": "number",
-      "x-unit": "rad"
     },
     "inverter_capacitor_reactance": {
       "description": "Commutating inverter capacitor reactance magnitude per bridge. Units: ohm.",
@@ -322,7 +300,6 @@
     "name",
     "available",
     "arc",
-    "active_power_flow",
     "rating",
     "r",
     "scheduled_dc_voltage",

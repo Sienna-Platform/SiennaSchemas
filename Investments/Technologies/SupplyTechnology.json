@@ -15,7 +15,7 @@
       "type": "boolean"
     },
     "power_systems_type": {
-      "description": "Corresponding type to be used in PCM modeling.",
+      "description": "Name of the operations component type that corresponds to this technology.",
       "type": "string"
     },
     "region": {
@@ -65,7 +65,7 @@
       "x-unit": "USD/MWh"
     },
     "unit_size": {
-      "description": "Used for discrete investment decisions. Size of each unit being built. Units: MW.",
+      "description": "Size of each unit being built. Units: MW.",
       "type": "number",
       "default": 0.0,
       "x-unit": "MW"

@@ -2,8 +2,6 @@
   "id": 1,
   "name": "ANCOA-CS1",
   "available": true,
-  "active_power_flow": 0.0,
-  "reactive_power_flow": 0.0,
   "arc": 1,
   "r": 0.0,
   "x": -0.0125,

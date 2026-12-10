@@ -11,13 +11,8 @@
       "type": "string"
     },
     "available": {
-      "description": "Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`). Unavailable components are excluded during simulations.",
+      "description": "Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).",
       "type": "boolean"
-    },
-    "active_power_flow": {
-      "description": "Initial condition of active power flow on the line. Units: MW.",
-      "type": "number",
-      "x-unit": "MW"
     },
     "arc": {
       "description": "An `Arc` defining this line `from` a bus `to` another bus.",
@@ -54,7 +49,6 @@
     "id",
     "name",
     "available",
-    "active_power_flow",
     "arc",
     "r",
     "base_current",

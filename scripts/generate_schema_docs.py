@@ -681,7 +681,7 @@ UNITS_WORKED_EXAMPLE_TYPE = "ThermalStandard"
 UNITS_WORKED_EXAMPLE = """\
 ## Worked example: reading a `ThermalStandard` blob
 
-Take one component, `ThermalStandard`, and its power-family fields: `active_power`,
+Take one component, `ThermalStandard`, and its power-family fields: `active_power_setpoint`,
 `rating`, `active_power_limits`, `ramp_limits`, plus the fixed-unit `base_power` and
 `time_limits`. Below is the same generator recorded twice — once with `power_units:
 NATURAL_UNITS`, once with `power_units: COMPONENT_BASE` — at the same physical operating
@@ -697,7 +697,7 @@ required fields.)
   "name": "GEN-1",
   "power_units": "NATURAL_UNITS",
   "base_power": 100.0,
-  "active_power": 100.0,
+  "active_power_setpoint": 100.0,
   "rating": 150.0,
   "active_power_limits": { "min": 20.0, "max": 150.0 },
   "ramp_limits": { "up": 50.0, "down": 50.0 },
@@ -713,7 +713,7 @@ required fields.)
   "name": "GEN-1",
   "power_units": "COMPONENT_BASE",
   "base_power": 100.0,
-  "active_power": 1.0,
+  "active_power_setpoint": 1.0,
   "rating": 1.5,
   "active_power_limits": { "min": 0.2, "max": 1.5 },
   "ramp_limits": { "up": 0.5, "down": 0.5 },
