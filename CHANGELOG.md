@@ -11,6 +11,7 @@ This project is pre-1.0; any release may change schemas incompatibly.
 
 - `EnergyInputType` (`FUEL`, `HEAT`) and the optional `EnergyInputCurve.energy_input_type`,
   default `FUEL`, which says what the curve's input is.
+- `HydroPowerPlant.unit_group_map`
 
 ### Changed
 

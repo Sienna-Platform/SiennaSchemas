@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "HydroPowerPlant",
-  "description": "Attribute to represent hydro power plants. Shared penstocks between units are recorded as PlantAssociation rows with role='penstock'.",
+  "description": "Attribute to represent hydro power plants. Shared penstocks between units are recorded as PlantAssociation rows with role='penstock'. Unit groups are recorded in the unit_group_map property instead, because their order carries meaning that association rows cannot.",
   "type": "object",
   "properties": {
     "id": {
@@ -10,10 +10,31 @@
     "name": {
       "type": "string",
       "description": "Name of the hydro power plant"
+    },
+    "unit_group_map": {
+      "description": "Mapping of unit groups to their units. A unit group is a set of identical units that share their reservoirs. Keys are group numbers and values are unit ids. The array order is the commitment priority, used only when the formulation enforces a commitment order.",
+      "$ref": "#/$defs/HydroPowerPlantUnitGroupMap",
+      "default": {}
     }
   },
   "required": [
     "id",
     "name"
-  ]
+  ],
+  "$defs": {
+    "HydroPowerPlantUnitGroupMap": {
+      "title": "HydroPowerPlantUnitGroupMap",
+      "description": "Unit groups of a hydro power plant. A unit group is a set of identical units that share their reservoirs. Keys are group numbers and values are unit ids. The array order is the commitment priority, used only when the formulation enforces a commitment order.",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[0-9]+$"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "integer"
+        }
+      }
+    }
+  }
 }
