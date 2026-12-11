@@ -27,5 +27,6 @@
       "constant_term": 0,
       "proportional_term": 0
     }
-  }
+  },
+  "energy_input_cost_units": "MMBTU"
 }
