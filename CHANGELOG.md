@@ -9,6 +9,12 @@ This project is pre-1.0; any release may change schemas incompatibly.
 
 ### Added
 
+- `EnergyInputType` (`FUEL`, `HEAT`) and the optional `EnergyInputCurve.energy_input_type`,
+  default `FUEL`, which says what the curve's input is.
+- `DuctFiring` and the optional `CombinedCycleBlock.duct_firing`, default empty: per steam
+  turbine of the block, the extra output from duct firing, in MW, and its fuel curve.
+- The optional `CombinedCycleBlock.hrsg_heat_loss`, default 0, the heat each HRSG loses per
+  hour for each committed CT that feeds it.
 - `LogicalGenerationUnit`, a market-facing unit that the operator dispatches and commits as one
   resource, such as one configuration of a combined cycle plant. It carries the
   `ThermalMultiStart` fields without `dynamic_injector` and `remote_regulated_bus`. Links to physical units and
@@ -17,6 +23,15 @@ This project is pre-1.0; any release may change schemas incompatibly.
 
 ### Changed
 
+- **Breaking:** `FuelCurve` is now `EnergyInputCurve`, so one curve can describe fuel a device
+  burns or heat it receives, such as a steam turbine fed by a heat recovery steam generator.
+  Its `variable_cost_type` tag is `ENERGY_INPUT` (was `FUEL`), and its properties are
+  `energy_input_cost`, `energy_input_cost_time_series`, `energy_input_units` and
+  `startup_energy_input_offtake` (were `fuel_cost`, `fuel_cost_time_series`, `fuel_units` and
+  `startup_fuel_offtake`). `FuelUnit` is now `EnergyInputUnit`. Documents with the old tag or
+  properties do not read; regenerate them.
+- Documented that each CT in a `CombinedCycleAssociation` feeds a single HRSG; a CA can
+  still receive from several.
 - Documented that numeric time-series feature values use JSON token spelling
   to distinguish integers from floats. Updated fixture validation to check
   the expected Python types of time-series feature values.

@@ -68,6 +68,31 @@
       "title": "CombinedCycleConfiguration",
       "type": "string"
     },
+    "DuctFiring": {
+      "description": "Duct firing of one steam turbine of a combined cycle block: the extra output the turbine makes from fuel burned in the duct burners of the HRSGs that feed it, and that fuel's cost. A model representation of how duct fuel reaches the steam turbine, not of how the HRSGs physically receive the burner heat.",
+      "properties": {
+        "unit_id": {
+          "type": "integer",
+          "description": "ID of the steam turbine (CA) unit of the block this duct firing belongs to."
+        },
+        "active_power_limits": {
+          "description": "Minimum and maximum extra output of the steam turbine from duct firing. Units: MW.",
+          "$ref": "../Core/common.json#/$defs/MinMax",
+          "x-unit": "MW"
+        },
+        "energy_input_curve": {
+          "description": "Duct fuel against the extra output, with the fuel price. Its `energy_input_type` is `FUEL`.",
+          "$ref": "../Core/common.json#/$defs/EnergyInputCurve"
+        }
+      },
+      "required": [
+        "unit_id",
+        "active_power_limits",
+        "energy_input_curve"
+      ],
+      "title": "DuctFiring",
+      "type": "object"
+    },
     "ReserveDirection": {
       "description": "Direction a reserve product is procured in. `UP` increases generation or reduces load when demand exceeds its expected level; `DOWN` decreases generation or increases load when demand falls below it; `SYMMETRIC` procures the same quantity in both directions. Upstream this distinction is a type parameter on the reserve; here it is flattened into a property.",
       "enum": [
