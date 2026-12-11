@@ -165,7 +165,7 @@
           "$ref": "#/$defs/EnergyInputType"
         },
         "energy_input_units": {
-          "description": "The energy quantity the curve's y axis counts (per hour) and `energy_input_cost` is priced per. No default: an unstated unit is ambiguous.",
+          "description": "The energy quantity the curve's y axis counts (per hour). `energy_input_cost_units` says what the price is per. No default: an unstated unit is ambiguous.",
           "$ref": "#/$defs/EnergyInputUnit"
         },
         "power_units": {
