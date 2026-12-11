@@ -139,21 +139,25 @@
       "type": "string"
     },
     "EnergyInputCurve": {
-      "description": "Variable operation cost of a device expressed in the energy it takes in, in the quantity `energy_input_units` names, together with the price that converts that energy to currency. `energy_input_type` says what the input is: `FUEL` the device burns, or `HEAT` it receives, such as a steam turbine fed by a heat recovery steam generator. Wraps a `ValueCurve` in input-output, incremental, or average-rate form, whose y axis is energy input per hour; exactly one of `energy_input_cost` and `energy_input_cost_time_series` supplies the price.",
+      "description": "Variable operation cost of a device expressed in the energy it takes in, in the quantity `energy_input_units` names, together with the price that converts that energy to currency, in USD per `energy_input_cost_units`. `energy_input_type` says what the input is: `FUEL` the device burns, or `HEAT` it receives, such as a steam turbine fed by a heat recovery steam generator. Wraps a `ValueCurve` in input-output, incremental, or average-rate form, whose y axis is energy input per hour; exactly one of `energy_input_cost` and `energy_input_cost_time_series` supplies the price.",
       "properties": {
         "energy_input_cost": {
           "type": [
             "number",
             "null"
           ],
-          "description": "Fixed energy input cost in USD per one `energy_input_units` of input, or null when energy_input_cost_time_series names a time-varying one. Exactly one of the two is set; producers and consumers enforce it."
+          "description": "Fixed energy input cost in USD per one `energy_input_cost_units` of input, or null when energy_input_cost_time_series names a time-varying one. Exactly one of the two is set; producers and consumers enforce it."
         },
         "energy_input_cost_time_series": {
           "type": [
             "integer",
             "null"
           ],
-          "description": "Store-minted id of the energy input cost time series association, or null when energy_input_cost carries a fixed value. Exactly one of the two is set."
+          "description": "Store-minted id of the energy input cost time series association, in USD per one `energy_input_cost_units`, or null when energy_input_cost carries a fixed value. Exactly one of the two is set."
+        },
+        "energy_input_cost_units": {
+          "description": "The energy quantity `energy_input_cost` and its time series are priced per, in USD per one of these. It may differ from `energy_input_units`, for a heat rate in MMBTU priced per GJ. No default: an unstated unit is ambiguous.",
+          "$ref": "#/$defs/EnergyInputUnit"
         },
         "energy_input_type": {
           "default": "FUEL",
@@ -187,6 +191,7 @@
         "value_curve",
         "power_units",
         "energy_input_units",
+        "energy_input_cost_units",
         "vom_cost",
         "variable_cost_type"
       ],

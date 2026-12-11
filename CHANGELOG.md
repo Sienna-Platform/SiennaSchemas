@@ -11,6 +11,8 @@ This project is pre-1.0; any release may change schemas incompatibly.
 
 - `EnergyInputType` (`FUEL`, `HEAT`) and the optional `EnergyInputCurve.energy_input_type`,
   default `FUEL`, which says what the curve's input is.
+- `EnergyInputCurve.energy_input_cost_units`, required: the energy unit `energy_input_cost`
+  and its time series are priced per, in USD. It may differ from `energy_input_units`.
 - `HydroPowerPlant.unit_group_map`
 
 ### Changed

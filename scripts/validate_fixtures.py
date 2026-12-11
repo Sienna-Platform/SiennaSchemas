@@ -167,6 +167,12 @@ COMPONENT = {
     "energy_input_curve_unknown_type": (
         "Core/common.json", "/$defs/ProductionVariableCostCurve", False,
     ),
+    "energy_input_curve_price_per_gj": (
+        "Core/common.json", "/$defs/ProductionVariableCostCurve", True,
+    ),
+    "energy_input_curve_no_cost_units": (
+        "Core/common.json", "/$defs/ProductionVariableCostCurve", False,
+    ),
     "energy_input_curve_old_fuel_tag": (
         "Core/common.json", "/$defs/ProductionVariableCostCurve", False,
     ),
