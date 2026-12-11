@@ -35,6 +35,9 @@
       "HourlyMatching": {
         "$ref": "Investments/Requirements/HourlyMatching.json"
       },
+      "HydroTechnology": {
+        "$ref": "Investments/Technologies/HydroTechnology.json"
+      },
       "MaximumCapacityRequirements": {
         "$ref": "Investments/Requirements/MaximumCapacityRequirements.json"
       },
@@ -94,6 +97,9 @@
       },
       "HydroGenerationCost": {
         "$ref": "Core/common.json#/$defs/HydroGenerationCost"
+      },
+      "HydroReservoirCost": {
+        "$ref": "Core/common.json#/$defs/HydroReservoirCost"
       },
       "InOut": {
         "$ref": "Core/common.json#/$defs/InOut"

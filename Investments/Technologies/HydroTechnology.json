@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HydroTechnology",
+  "description": "Candidate hydro generation technology for a region: a turbine (run-of-river or energy budget), a turbine with a reservoir, or a pumped hydro plant, selected by `power_systems_type`. Reservoir and pump quantities are relative to the turbine capacity built.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "description": "ID for individual component.",
+      "type": "integer"
+    },
+    "name": {
+      "description": "Name of the component.",
+      "type": "string"
+    },
+    "available": {
+      "description": "Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).",
+      "type": "boolean"
+    },
+    "power_systems_type": {
+      "description": "Corresponding type to be used in PCM modeling.",
+      "type": "string"
+    },
+    "region": {
+      "description": "Location where the component applies. Can be a zone or node.",
+      "type": "array",
+      "items": {
+        "type": "integer"
+      }
+    },
+    "prime_mover_type": {
+      "description": "Prime mover for generator.",
+      "default": "HY",
+      "$ref": "../../Core/common.json#/$defs/PrimeMovers"
+    },
+    "capital_costs": {
+      "description": "Capital and interconnection cost for investing in a technology: a `CapitalCost` for the turbine alone (capital cost in USD/MW), or a `StorageCapitalCost` when the model also sizes a reservoir (turbine and pump in USD/MW, reservoir energy in USD/MWh).",
+      "anyOf": [
+        {
+          "$ref": "../../Core/common.json#/$defs/CapitalCost"
+        },
+        {
+          "$ref": "../../Core/common.json#/$defs/StorageCapitalCost"
+        }
+      ]
+    },
+    "operation_costs": {
+      "description": "Fixed and variable O&M costs of the turbine. Units: USD/MWh.",
+      "$ref": "../../Core/common.json#/$defs/HydroGenerationCost",
+      "x-unit": "USD/MWh"
+    },
+    "reservoir_costs": {
+      "description": "Spillage cost and reservoir level shortage and surplus costs. Units: USD/MWh.",
+      "$ref": "../../Core/common.json#/$defs/HydroReservoirCost",
+      "x-unit": "USD/MWh"
+    },
+    "unit_size": {
+      "description": "Used for discrete investment decisions. Size of each unit being built. Units: MW.",
+      "type": "number",
+      "default": 0.0,
+      "x-unit": "MW"
+    },
+    "capacity_limits": {
+      "description": "Minimum and maximum allowable installed capacity for a technology, given either as a single bound applied to all capacity or as a mapping from a float key (stringified) to the bound that applies at that key. Units: MW.",
+      "x-unit": "MW",
+      "anyOf": [
+        {
+          "$ref": "../../Core/common.json#/$defs/MinMax"
+        },
+        {
+          "$ref": "../../Core/common.json#/$defs/MinMaxByKey"
+        }
+      ]
+    },
+    "outage_factor": {
+      "description": "Planned and forced outage factors for a technology, each a fraction of total availability (the fraction of hours in a year the technology is unavailable).",
+      "$ref": "../../Core/common.json#/$defs/OutageFactors"
+    },
+    "min_outflow_fraction": {
+      "description": "Minimum generation plus spillage as a fraction of installed turbine capacity. Units: 1.",
+      "type": "number",
+      "default": 0.0,
+      "x-unit": "1",
+      "x-quantity": "Fraction"
+    },
+    "ramp_limits": {
+      "description": "Maximum decrease and increase in output between operation periods. Units: MW/min.",
+      "$ref": "../../Core/common.json#/$defs/UpDown",
+      "x-unit": "MW/min"
+    },
+    "reservoir_duration_limits": {
+      "description": "Minimum and maximum reservoir energy per MW of turbine capacity. Equal bounds give a fixed reservoir size; a range lets the model size the reservoir. Units: min.",
+      "$ref": "../../Core/common.json#/$defs/MinMax",
+      "x-unit": "min"
+    },
+    "reservoir_level_limits": {
+      "description": "Minimum and maximum reservoir level as fractions of the reservoir size. Units: 1.",
+      "$ref": "../../Core/common.json#/$defs/MinMax",
+      "x-unit": "1",
+      "x-quantity": "Fraction"
+    },
+    "initial_reservoir_level": {
+      "description": "Initial reservoir level as a fraction of the reservoir size. Units: 1.",
+      "type": "number",
+      "default": 0.0,
+      "x-unit": "1",
+      "x-quantity": "Fraction"
+    },
+    "pump_capacity_ratio": {
+      "description": "Pump capacity per MW of turbine capacity, used by pumped hydro. Units: 1.",
+      "type": "number",
+      "default": 0.0,
+      "x-unit": "1",
+      "x-quantity": "Dimensionless"
+    },
+    "pump_efficiency": {
+      "description": "Pumping efficiency as a fraction of energy stored per energy consumed, used by pumped hydro. Units: 1.",
+      "type": "number",
+      "default": 1.0,
+      "x-unit": "1",
+      "x-quantity": "Fraction"
+    },
+    "lifetime": {
+      "description": "Maximum number of years a technology can be active once installed. Units: yr.",
+      "type": "integer",
+      "default": 100,
+      "x-unit": "yr"
+    },
+    "financial_data": {
+      "description": "Struct containing relevant financial information for a technology.",
+      "$ref": "../Financials/TechnologyFinancialData.json"
+    }
+  },
+  "required": [
+    "financial_data",
+    "id",
+    "name",
+    "power_systems_type"
+  ]
+}
