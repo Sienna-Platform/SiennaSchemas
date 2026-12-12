@@ -158,6 +158,24 @@ COMPONENT = {
     "transformer_circuit_orientation_without_bus": (
         "Operations/Branch/TransformerCircuit.json", None, False,
     ),
+    "energy_input_curve_fuel_default": (
+        "Core/common.json", "/$defs/ProductionVariableCostCurve", True,
+    ),
+    "energy_input_curve_heat": (
+        "Core/common.json", "/$defs/ProductionVariableCostCurve", True,
+    ),
+    "energy_input_curve_unknown_type": (
+        "Core/common.json", "/$defs/ProductionVariableCostCurve", False,
+    ),
+    "energy_input_curve_price_per_gj": (
+        "Core/common.json", "/$defs/ProductionVariableCostCurve", True,
+    ),
+    "energy_input_curve_no_cost_units": (
+        "Core/common.json", "/$defs/ProductionVariableCostCurve", False,
+    ),
+    "energy_input_curve_old_fuel_tag": (
+        "Core/common.json", "/$defs/ProductionVariableCostCurve", False,
+    ),
     "hydro_power_plant_with_unit_group": (
         "Operations/SupplementalAttributes/HydroPowerPlant.json", None, True,
     ),

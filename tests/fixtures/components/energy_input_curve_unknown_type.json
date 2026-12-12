@@ -1,0 +1,33 @@
+{
+  "variable_cost_type": "ENERGY_INPUT",
+  "power_units": "NATURAL_UNITS",
+  "energy_input_units": "MMBTU",
+  "energy_input_cost_units": "MMBTU",
+  "value_curve": {
+    "curve_type": "INPUT_OUTPUT",
+    "function_data": {
+      "function_type": "LINEAR",
+      "constant_term": 12.5,
+      "proportional_term": 7.2
+    }
+  },
+  "energy_input_cost": 3.5,
+  "energy_input_cost_time_series": null,
+  "startup_energy_input_offtake": {
+    "curve_type": "INPUT_OUTPUT",
+    "function_data": {
+      "function_type": "LINEAR",
+      "constant_term": 0,
+      "proportional_term": 0
+    }
+  },
+  "vom_cost": {
+    "curve_type": "INPUT_OUTPUT",
+    "function_data": {
+      "function_type": "LINEAR",
+      "constant_term": 0,
+      "proportional_term": 0
+    }
+  },
+  "energy_input_type": "STEAM"
+}

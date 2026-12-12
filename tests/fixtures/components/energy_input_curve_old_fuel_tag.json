@@ -1,0 +1,32 @@
+{
+  "variable_cost_type": "FUEL",
+  "power_units": "NATURAL_UNITS",
+  "fuel_units": "MMBTU",
+  "value_curve": {
+    "curve_type": "INPUT_OUTPUT",
+    "function_data": {
+      "function_type": "LINEAR",
+      "constant_term": 12.5,
+      "proportional_term": 7.2
+    }
+  },
+  "fuel_cost": 3.5,
+  "fuel_cost_time_series": null,
+  "startup_fuel_offtake": {
+    "curve_type": "INPUT_OUTPUT",
+    "function_data": {
+      "function_type": "LINEAR",
+      "constant_term": 0,
+      "proportional_term": 0
+    }
+  },
+  "vom_cost": {
+    "curve_type": "INPUT_OUTPUT",
+    "function_data": {
+      "function_type": "LINEAR",
+      "constant_term": 0,
+      "proportional_term": 0
+    }
+  },
+  "energy_input_cost_units": "MMBTU"
+}
