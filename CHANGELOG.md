@@ -13,6 +13,10 @@ This project is pre-1.0; any release may change schemas incompatibly.
   default `FUEL`, which says what the curve's input is.
 - `EnergyInputCurve.energy_input_cost_units`, required: the energy unit `energy_input_cost`
   and its time series are priced per, in USD. It may differ from `energy_input_units`.
+- `DuctFiring` and the optional `CombinedCycleBlock.duct_firing`, default empty: per steam
+  turbine of the block, the extra output from duct firing, in MW, and its fuel curve.
+- The optional `CombinedCycleBlock.hrsg_heat_loss`, default 0, the heat each HRSG loses per
+  hour for each committed CT that feeds it.
 - `HydroPowerPlant.unit_group_map`
 
 ### Changed
@@ -24,6 +28,8 @@ This project is pre-1.0; any release may change schemas incompatibly.
   `startup_energy_input_offtake` (were `fuel_cost`, `fuel_cost_time_series`, `fuel_units` and
   `startup_fuel_offtake`). `FuelUnit` is now `EnergyInputUnit`. Documents with the old tag or
   properties do not read; regenerate them.
+- Documented that each CT in a `CombinedCycleAssociation` feeds a single HRSG; a CA can
+  still receive from several.
 - Documented that numeric time-series feature values use JSON token spelling
   to distinguish integers from floats. Updated fixture validation to check
   the expected Python types of time-series feature values.

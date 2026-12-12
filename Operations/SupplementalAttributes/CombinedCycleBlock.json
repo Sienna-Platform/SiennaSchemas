@@ -18,6 +18,20 @@
       "type": "number",
       "description": "Factor for heat recovery to steam conversion",
       "default": 0.0
+    },
+    "hrsg_heat_loss": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Heat each HRSG of the block loses per hour for each committed CT that feeds it, taken from the recovered heat. Finite and not negative, in the energy input units of the block's unit curves, per hour.",
+      "default": 0.0
+    },
+    "duct_firing": {
+      "type": "array",
+      "description": "Duct firing of the block's steam turbines, at most one entry per steam turbine (CA) unit. Empty means no duct firing.",
+      "items": {
+        "$ref": "../../Operations/common.json#/$defs/DuctFiring"
+      },
+      "default": []
     }
   },
   "required": [

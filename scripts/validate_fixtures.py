@@ -176,6 +176,15 @@ COMPONENT = {
     "energy_input_curve_old_fuel_tag": (
         "Core/common.json", "/$defs/ProductionVariableCostCurve", False,
     ),
+    "combined_cycle_block_duct_firing": (
+        "Operations/SupplementalAttributes/CombinedCycleBlock.json", None, True,
+    ),
+    "combined_cycle_block_duct_firing_no_limits": (
+        "Operations/SupplementalAttributes/CombinedCycleBlock.json", None, False,
+    ),
+    "combined_cycle_block_negative_heat_loss": (
+        "Operations/SupplementalAttributes/CombinedCycleBlock.json", None, False,
+    ),
     "hydro_power_plant_with_unit_group": (
         "Operations/SupplementalAttributes/HydroPowerPlant.json", None, True,
     ),

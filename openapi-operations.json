@@ -209,6 +209,9 @@
       "CombinedCycleConfiguration": {
         "$ref": "Operations/common.json#/$defs/CombinedCycleConfiguration"
       },
+      "DuctFiring": {
+        "$ref": "Operations/common.json#/$defs/DuctFiring"
+      },
       "FACTSControlDeviceControlMode": {
         "$ref": "Operations/common.json#/$defs/FACTSControlDeviceControlMode"
       },
