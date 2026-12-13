@@ -1,8 +1,8 @@
 {
   "variable_cost_type": "ENERGY_INPUT",
   "power_units": "NATURAL_UNITS",
-  "energy_input_units": "MMBTU",
-  "energy_input_cost_units": "MMBTU",
+  "energy_input_units": "MMBtu",
+  "energy_input_cost_units": "USD/MMBtu",
   "value_curve": {
     "curve_type": "INPUT_OUTPUT",
     "function_data": {

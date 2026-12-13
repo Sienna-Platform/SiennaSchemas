@@ -86,9 +86,6 @@
       "EnergyInputType": {
         "$ref": "Core/common.json#/$defs/EnergyInputType"
       },
-      "EnergyInputUnit": {
-        "$ref": "Core/common.json#/$defs/EnergyInputUnit"
-      },
       "GenericOperationCost": {
         "$ref": "Core/common.json#/$defs/GenericOperationCost"
       },

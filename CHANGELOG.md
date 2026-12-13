@@ -12,8 +12,19 @@ This project is pre-1.0; any release may change schemas incompatibly.
 - `HydroPowerPlant.unit_group_map`
 - `EnergyInputType` (`FUEL`, `HEAT`) and the optional `EnergyInputCurve.energy_input_type`,
   default `FUEL`, which says what the curve's input is.
-- `EnergyInputCurve.energy_input_cost_units`, required: the energy unit `energy_input_cost`
-  and its time series are priced per, in USD. It may differ from `energy_input_units`.
+- `EnergyInputCurve.energy_input_cost_units`, required: the unit of `energy_input_cost` and
+  its time series, USD per a unit of the same quantity as `energy_input_units` (`USD/MMBtu`,
+  `USD/GJ` or `USD/L`). It may differ from `energy_input_units`, such as a heat rate in `MMBtu`
+  priced in `USD/GJ`.
+- Fuel by volume: `EnergyInputCurve.energy_input_units` accepts `L`, priced in `USD/L`, for
+  diesel units.
+- Vocabulary: `EnergyInput` (`MMBtu`, `GJ`), `EnergyInputRate` (`MMBtu/h`, `GJ/h`) and
+  `CostPerEnergyInput` (`USD/MMBtu`, `USD/GJ`), and `L`, `L/h` and `USD/L` on `Volume`,
+  `VolumeFlowRate` and `CostPerVolume`.
+- Unit annotations for data that states its own unit: `x-unit-of` makes a string property a
+  unit field whose values are vocabulary units, `x-unit-from` gives a number the unit of a
+  sibling unit field, and an `x-curve-axes` axis can be `{"rate-of": <unit field>}`.
+  `validate_units.py` checks them as rules 14, 15 and 8.
 
 ### Changed
 
@@ -27,8 +38,9 @@ This project is pre-1.0; any release may change schemas incompatibly.
   Its `variable_cost_type` tag is `ENERGY_INPUT` (was `FUEL`), and its properties are
   `energy_input_cost`, `energy_input_cost_time_series`, `energy_input_units` and
   `startup_energy_input_offtake` (were `fuel_cost`, `fuel_cost_time_series`, `fuel_units` and
-  `startup_fuel_offtake`). `FuelUnit` is now `EnergyInputUnit`. Documents with the old tag or
-  properties do not read; regenerate them.
+  `startup_fuel_offtake`). `FuelUnit` is removed: `energy_input_units` is a unit string from
+  the vocabulary, so `MMBTU` is now `MMBtu`. Documents with the old tag, properties or unit
+  spelling do not read; regenerate them.
 - Documented that numeric time-series feature values use JSON token spelling
   to distinguish integers from floats. Updated fixture validation to check
   the expected Python types of time-series feature values.

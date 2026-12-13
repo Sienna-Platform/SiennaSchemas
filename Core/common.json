@@ -139,25 +139,35 @@
       "type": "string"
     },
     "EnergyInputCurve": {
-      "description": "Variable operation cost of a device expressed in the energy it takes in, in the quantity `energy_input_units` names, together with the price that converts that energy to currency, in USD per `energy_input_cost_units`. `energy_input_type` says what the input is: `FUEL` the device burns, or `HEAT` it receives, such as a steam turbine fed by a heat recovery steam generator. Wraps a `ValueCurve` in input-output, incremental, or average-rate form, whose y axis is energy input per hour; exactly one of `energy_input_cost` and `energy_input_cost_time_series` supplies the price.",
+      "description": "Variable operation cost of a device expressed in the energy it takes in, together with the price that converts that energy to currency. `energy_input_type` says what the input is: `FUEL` the device burns, or `HEAT` it receives, such as a steam turbine fed by a heat recovery steam generator. Wraps a `ValueCurve` in input-output, incremental, or average-rate form; exactly one of `energy_input_cost` and `energy_input_cost_time_series` supplies the price. Units: x-axis per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu ; y-axis energy_input_units per hour .",
       "properties": {
         "energy_input_cost": {
           "type": [
             "number",
             "null"
           ],
-          "description": "Fixed energy input cost in USD per one `energy_input_cost_units` of input, or null when energy_input_cost_time_series names a time-varying one. Exactly one of the two is set; producers and consumers enforce it."
+          "description": "Fixed energy input cost, or null when energy_input_cost_time_series names a time-varying one. Exactly one of the two is set; producers and consumers enforce it. Units: per energy_input_cost_units .",
+          "x-unit-from": "energy_input_cost_units"
         },
         "energy_input_cost_time_series": {
           "type": [
             "integer",
             "null"
           ],
-          "description": "Store-minted id of the energy input cost time series association, in USD per one `energy_input_cost_units`, or null when energy_input_cost carries a fixed value. Exactly one of the two is set."
+          "description": "Store-minted id of the energy input cost time series association, in `energy_input_cost_units`, or null when energy_input_cost carries a fixed value. Exactly one of the two is set."
         },
         "energy_input_cost_units": {
-          "description": "The energy quantity `energy_input_cost` and its time series are priced per, in USD per one of these. It may differ from `energy_input_units`, for a heat rate in MMBTU priced per GJ. No default: an unstated unit is ambiguous.",
-          "$ref": "#/$defs/EnergyInputUnit"
+          "description": "Unit of `energy_input_cost` and its time series, from the unit vocabulary: USD per a unit of the same quantity as `energy_input_units`. It may differ from `energy_input_units`, such as a heat rate in MMBtu priced in USD/GJ. No default: an unstated unit is ambiguous.",
+          "type": "string",
+          "enum": [
+            "USD/MMBtu",
+            "USD/GJ",
+            "USD/L"
+          ],
+          "x-unit-of": [
+            "CostPerEnergyInput",
+            "CostPerVolume"
+          ]
         },
         "energy_input_type": {
           "default": "FUEL",
@@ -165,8 +175,17 @@
           "$ref": "#/$defs/EnergyInputType"
         },
         "energy_input_units": {
-          "description": "The energy quantity the curve's y axis counts (per hour). `energy_input_cost_units` says what the price is per. No default: an unstated unit is ambiguous.",
-          "$ref": "#/$defs/EnergyInputUnit"
+          "description": "Unit of the energy input, from the unit vocabulary: heat content (MMBtu, GJ) or fuel volume (L). The curve's y axis is this unit per hour. No default: an unstated unit is ambiguous.",
+          "type": "string",
+          "enum": [
+            "MMBtu",
+            "GJ",
+            "L"
+          ],
+          "x-unit-of": [
+            "EnergyInput",
+            "Volume"
+          ]
         },
         "power_units": {
           "$ref": "#/$defs/UnitSystem"
@@ -196,7 +215,59 @@
         "variable_cost_type"
       ],
       "title": "EnergyInputCurve",
-      "type": "object"
+      "type": "object",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "energy_input_units": {
+                "enum": [
+                  "MMBtu",
+                  "GJ"
+                ]
+              }
+            },
+            "required": [
+              "energy_input_units"
+            ]
+          },
+          "then": {
+            "properties": {
+              "energy_input_cost_units": {
+                "enum": [
+                  "USD/MMBtu",
+                  "USD/GJ"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "energy_input_units": {
+                "const": "L"
+              }
+            },
+            "required": [
+              "energy_input_units"
+            ]
+          },
+          "then": {
+            "properties": {
+              "energy_input_cost_units": {
+                "const": "USD/L"
+              }
+            }
+          }
+        }
+      ],
+      "x-curve-axes": {
+        "x": "ActivePower",
+        "y": {
+          "rate-of": "energy_input_units"
+        }
+      }
     },
     "EnergyInputType": {
       "description": "What an `EnergyInputCurve` takes in: `FUEL` the device burns, or `HEAT` it receives from outside, such as a steam turbine fed by a heat recovery steam generator.",
@@ -205,15 +276,6 @@
         "HEAT"
       ],
       "title": "EnergyInputType",
-      "type": "string"
-    },
-    "EnergyInputUnit": {
-      "description": "Energy quantity an `EnergyInputCurve` is expressed in: `MMBTU` (million British thermal units) or `GJ` (gigajoules) of heat content.",
-      "enum": [
-        "MMBTU",
-        "GJ"
-      ],
-      "title": "EnergyInputUnit",
       "type": "string"
     },
     "EnergyUnit": {

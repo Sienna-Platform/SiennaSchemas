@@ -185,6 +185,15 @@ COMPONENT = {
     "energy_input_curve_old_fuel_tag": (
         "Core/common.json", "/$defs/ProductionVariableCostCurve", False,
     ),
+    "energy_input_curve_liters": (
+        "Core/common.json", "/$defs/ProductionVariableCostCurve", True,
+    ),
+    "energy_input_curve_liters_priced_per_mmbtu": (
+        "Core/common.json", "/$defs/ProductionVariableCostCurve", False,
+    ),
+    "energy_input_curve_old_unit_spelling": (
+        "Core/common.json", "/$defs/ProductionVariableCostCurve", False,
+    ),
 }
 
 

@@ -272,6 +272,8 @@ def render_unit(node):
         alts = " / ".join(render_unit_alt(v) for v in node["x-units"].values())
         discriminator = node.get("x-unit-discriminator", "")
         return f"`{alts} (by {discriminator})`"
+    if "x-unit-from" in node:
+        return f"`per {node['x-unit-from']}`"
     return "—"
 
 

@@ -119,6 +119,50 @@ quantity, each nullable, with the mode selecting which one is populated (see the
 field at a time. `HydroReservoir.level_data_type` is the one remaining exception,
 carried in `DEFERRED_DISCRIMINATORS` until that component is reworked.
 
+### Unit fields: `x-unit-of` and `x-unit-from`
+
+Some data states its own unit, chosen from more than one quantity. An energy input
+curve can count fuel by heat content (`MMBtu`, `GJ`) or by volume (`L`, for diesel).
+A unit-basis tag cannot express this, because the quantity itself changes, and a
+modeling enum may not switch a field's quantity. The data then carries the unit
+itself, as a vocabulary unit string.
+
+- `x-unit-of` makes a string property a **unit field**. Its value is a list of
+  quantity kinds, and every value of the property's `enum` must be a vocabulary unit
+  of one of those kinds. The enum is not a separate list of names: each value is a
+  unit from `Core/units.json`, spelled as the vocabulary spells it.
+- `x-unit-from` on a numeric property names a sibling unit field. The number is in
+  the unit that the field holds.
+- When two unit fields must agree (a price per the same quantity as the input),
+  an `if`/`then` block pairs them, so a document that mixes quantities does not
+  validate.
+
+```json
+"energy_input_units": {
+  "type": "string",
+  "enum": ["MMBtu", "GJ", "L"],
+  "x-unit-of": ["EnergyInput", "Volume"]
+},
+"energy_input_cost_units": {
+  "type": "string",
+  "enum": ["USD/MMBtu", "USD/GJ", "USD/L"],
+  "x-unit-of": ["CostPerEnergyInput", "CostPerVolume"]
+},
+"energy_input_cost": {
+  "type": ["number", "null"],
+  "x-unit-from": "energy_input_cost_units"
+}
+```
+
+A curve axis can also take its unit from a unit field. In `x-curve-axes`, an axis
+value `{"rate-of": "<unit field>"}` means "the unit that field holds, per hour".
+Every unit of the field must then have a per-hour unit in the vocabulary
+(`MMBtu/h`, `GJ/h`, `L/h`).
+
+```json
+"x-curve-axes": {"x": "ActivePower", "y": {"rate-of": "energy_input_units"}}
+```
+
 ### `x-quantity`
 
 A unit does not always say what the number *is*. Five units in the vocabulary
@@ -306,6 +350,16 @@ schema JSON under `Core/`, `Operations/`, `Investments/`, `Dynamics/`
    `x-quantity` is present where sibling inference cannot settle it, names a
    quantity registered for that unit, does not contradict what the sibling
    branches imply, and is absent where the units are already unambiguous.
+
+The unit-field annotations add three checks, numbered as in the script:
+
+- **Rule 8:** every `x-curve-axes` axis names a registered quantity kind, or is
+  `{"rate-of": ...}` with a unit field whose units all have a per-hour unit in the
+  vocabulary.
+- **Rule 14:** every `x-unit-of` names registered quantity kinds, on a string property
+  whose `enum` values are all vocabulary units of those kinds.
+- **Rule 15:** every `x-unit-from` names a sibling unit field, a property with
+  `x-unit-of`.
 
 It runs in CI (`.github/workflows/validate-schemas.yml`) on every push and pull
 request and exits non-zero on any failure.
