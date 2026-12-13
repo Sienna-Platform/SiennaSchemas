@@ -11,22 +11,12 @@
       "type": "string"
     },
     "available": {
-      "description": "Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`). Unavailable components are excluded during simulations.",
+      "description": "Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).",
       "type": "boolean"
     },
     "arc": {
       "description": "An Arc defining this line `from` a bus `to` another bus.",
       "type": "integer"
-    },
-    "active_power_flow": {
-      "description": "Initial condition of active power flowing from the from-bus to the to-bus in DC. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
-      "type": "number",
-      "x-unit-discriminator": "power_units",
-      "x-units": {
-        "NATURAL_UNITS": "MW",
-        "COMPONENT_BASE": "pu"
-      },
-      "x-quantity": "ActivePower"
     },
     "rating": {
       "description": "Transfer rating of the DC line, independent of the converter ratings at each end. Units: per power_units — NATURAL_UNITS: MVA, COMPONENT_BASE: pu .",
@@ -45,14 +35,8 @@
       "x-unit": "S",
       "x-quantity": "Conductance"
     },
-    "dc_current": {
-      "description": "DC current on the converter flowing in the DC line, from `from` bus to `to` bus. Units: kA.",
-      "default": 0.0,
-      "type": "number",
-      "x-unit": "kA"
-    },
-    "reactive_power_from": {
-      "description": "Initial condition of reactive power flowing into the from-bus. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
+    "reactive_power_setpoint_from": {
+      "description": "Reactive power setpoint of the `from` converter, injected into the `from` bus. Used when `ac_control_from` is `AC_REACTIVE_POWER`; ignored otherwise. The solved reactive power is an output. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
       "default": 0.0,
       "type": "number",
       "x-unit-discriminator": "power_units",
@@ -92,7 +76,7 @@
       "x-unit": "kV"
     },
     "power_factor_setpoint_from": {
-      "description": "Power-factor setpoint of the `from` bus converter, used when `ac_control_from` is `AC_REACTIVE_POWER`; `null` otherwise. Units: 1.",
+      "description": "Target power factor of the `from` converter AC injection, required when `ac_control_from` is `AC_POWER_FACTOR`; `null` otherwise. Units: 1.",
       "type": [
         "number",
         "null"
@@ -175,8 +159,8 @@
       "type": "number",
       "x-unit": "kV/MW"
     },
-    "reactive_power_to": {
-      "description": "Initial condition of reactive power flowing into the to-bus. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
+    "reactive_power_setpoint_to": {
+      "description": "Reactive power setpoint of the `to` converter, injected into the `to` bus. Used when `ac_control_to` is `AC_REACTIVE_POWER`; ignored otherwise. The solved reactive power is an output. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
       "default": 0.0,
       "type": "number",
       "x-unit-discriminator": "power_units",
@@ -216,7 +200,7 @@
       "x-unit": "kV"
     },
     "power_factor_setpoint_to": {
-      "description": "Power-factor setpoint of the `to` bus converter, used when `ac_control_to` is `AC_REACTIVE_POWER`; `null` otherwise. Units: 1.",
+      "description": "Target power factor of the `to` converter AC injection, required when `ac_control_to` is `AC_POWER_FACTOR`; `null` otherwise. Units: 1.",
       "type": [
         "number",
         "null"
@@ -346,7 +330,6 @@
     "name",
     "available",
     "arc",
-    "active_power_flow",
     "rating",
     "base_power",
     "power_units"
@@ -405,7 +388,7 @@
       "if": {
         "properties": {
           "ac_control_from": {
-            "const": "AC_REACTIVE_POWER"
+            "const": "AC_POWER_FACTOR"
           }
         },
         "required": [
@@ -474,7 +457,7 @@
       "if": {
         "properties": {
           "ac_control_to": {
-            "const": "AC_REACTIVE_POWER"
+            "const": "AC_POWER_FACTOR"
           }
         },
         "required": [

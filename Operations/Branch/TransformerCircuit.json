@@ -15,14 +15,14 @@
       "type": "integer"
     },
     "tap": {
-      "description": "Normalized tap changer position for voltage control, varying between 0 and 2, with 1 centered at the nominal voltage. Units: 1.",
+      "description": "Normalized tap ratio as set, varying between 0 and 2, with 1 centered at the nominal voltage. When `control_objective` moves the tap, this is the start position; the solved position is an output. Units: 1.",
       "default": 1.0,
       "type": "number",
       "x-unit": "1",
       "x-quantity": "Dimensionless"
     },
     "alpha": {
-      "description": "Initial condition of phase shift across this circuit. Units: rad.",
+      "description": "Phase shift across this circuit as set. When `control_objective` moves the phase angle, this is the start position; the solved phase shift is an output. Units: rad.",
       "default": 0.0,
       "type": "number",
       "x-unit": "rad"
@@ -153,28 +153,6 @@
         "COMPONENT_BASE": "pu"
       },
       "x-quantity": "ActivePower"
-    },
-    "active_power_flow": {
-      "description": "Initial condition of active power flow through this circuit. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
-      "default": 0.0,
-      "type": "number",
-      "x-unit-discriminator": "power_units",
-      "x-units": {
-        "NATURAL_UNITS": "MW",
-        "COMPONENT_BASE": "pu"
-      },
-      "x-quantity": "ActivePower"
-    },
-    "reactive_power_flow": {
-      "description": "Initial condition of reactive power flow through this circuit. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
-      "default": 0.0,
-      "type": "number",
-      "x-unit-discriminator": "power_units",
-      "x-units": {
-        "NATURAL_UNITS": "MVAr",
-        "COMPONENT_BASE": "pu"
-      },
-      "x-quantity": "ReactivePower"
     },
     "base_power": {
       "description": "Base power for per unitization of this circuit. Units: MVA.",

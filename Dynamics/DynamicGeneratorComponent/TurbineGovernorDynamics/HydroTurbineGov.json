@@ -51,7 +51,7 @@
       "type": "number"
     },
     "q_nl": {
-      "description": "No power flow",
+      "description": "No-load water flow.",
       "type": "number"
     },
     "P_ref": {

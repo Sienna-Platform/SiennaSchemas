@@ -182,7 +182,7 @@
       "$ref": "../../Core/common.json#/$defs/MinMax"
     },
     "V_ref": {
-      "description": "User defined voltage reference. If 0, `PowerSimulationsDynamics.jl` initializes to initial terminal voltage",
+      "description": "User-defined voltage reference. If 0, the reference is the initial terminal voltage.",
       "type": "number",
       "default": 1.0
     },

@@ -63,8 +63,8 @@
         "available": true,
         "status": "ONLINE",
         "bus": 1,
-        "active_power": 80.0,
-        "reactive_power": 10.0,
+        "active_power_setpoint": 80.0,
+        "reactive_power_setpoint": 10.0,
         "rating": 100.0,
         "active_power_limits": {
           "min": 10.0,

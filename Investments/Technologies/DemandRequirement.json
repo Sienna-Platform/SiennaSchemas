@@ -16,7 +16,7 @@
       "default": true
     },
     "power_systems_type": {
-      "description": "Corresponding type to be used in PCM modeling.",
+      "description": "Name of the operations component type that corresponds to this technology.",
       "type": "string"
     },
     "conformity": {

@@ -11,7 +11,7 @@
       "type": "string"
     },
     "available": {
-      "description": "Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`). Unavailable components are excluded during simulations.",
+      "description": "Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).",
       "type": "boolean"
     },
     "bus": {
@@ -21,16 +21,6 @@
     "dc_bus": {
       "description": "ID of the bus on the DC side of this converter.",
       "type": "integer"
-    },
-    "active_power": {
-      "description": "Active power on the DC side. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
-      "type": "number",
-      "x-unit-discriminator": "power_units",
-      "x-units": {
-        "NATURAL_UNITS": "MW",
-        "COMPONENT_BASE": "pu"
-      },
-      "x-quantity": "ActivePower"
     },
     "rating": {
       "description": "Maximum output power rating of the converter. Units: per power_units — NATURAL_UNITS: MVA, COMPONENT_BASE: pu .",
@@ -70,12 +60,6 @@
         "COMPONENT_BASE": "pu"
       },
       "x-quantity": "ReactivePower"
-    },
-    "dc_current": {
-      "description": "DC current on the converter. Units: kA.",
-      "default": 0.0,
-      "type": "number",
-      "x-unit": "kA"
     },
     "max_dc_current": {
       "description": "Maximum stable dc current limits. 9999 means no limit. Units: kA.",
@@ -122,8 +106,19 @@
       "type": "number",
       "x-unit": "kV"
     },
+    "reactive_power_setpoint": {
+      "description": "Reactive power setpoint of the converter, injected into the AC bus. Used when `ac_control` is `AC_REACTIVE_POWER`; ignored otherwise. The solved reactive power is an output. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
+      "default": 0.0,
+      "type": "number",
+      "x-unit-discriminator": "power_units",
+      "x-units": {
+        "NATURAL_UNITS": "MVAr",
+        "COMPONENT_BASE": "pu"
+      },
+      "x-quantity": "ReactivePower"
+    },
     "power_factor_setpoint": {
-      "description": "Power-factor setpoint of the converter, used when `ac_control` is `AC_REACTIVE_POWER`; `null` otherwise. Units: 1.",
+      "description": "Target power factor of the converter AC injection, required when `ac_control` is `AC_POWER_FACTOR`; `null` otherwise. Units: 1.",
       "type": [
         "number",
         "null"
@@ -183,7 +178,6 @@
     "available",
     "bus",
     "dc_bus",
-    "active_power",
     "rating",
     "base_power",
     "power_units",
@@ -243,7 +237,7 @@
       "if": {
         "properties": {
           "ac_control": {
-            "const": "AC_REACTIVE_POWER"
+            "const": "AC_POWER_FACTOR"
           }
         },
         "required": [
