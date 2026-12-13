@@ -17,6 +17,10 @@ This project is pre-1.0; any release may change schemas incompatibly.
   turbine of the block, the extra output from duct firing, in MW, and its fuel curve.
 - The optional `CombinedCycleBlock.hrsg_heat_loss`, default 0, the heat each HRSG loses per
   hour for each committed CT that feeds it.
+- `LogicalGenerationUnit`, a market-facing unit that the operator dispatches and commits as one
+  resource, such as one configuration of a combined cycle plant. It carries the
+  `ThermalMultiStart` fields without `dynamic_injector` and `remote_regulated_bus`. Links to physical units and
+  rules that keep logical units from running together are not modeled yet.
 - `HydroPowerPlant.unit_group_map`
 
 ### Changed
