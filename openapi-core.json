@@ -119,6 +119,9 @@
       "LoadZone": {
         "$ref": "Core/Topology/LoadZone.json"
       },
+      "HeatLossCurve": {
+        "$ref": "Core/common.json#/$defs/HeatLossCurve"
+      },
       "LossCurve": {
         "$ref": "Core/common.json#/$defs/LossCurve"
       },

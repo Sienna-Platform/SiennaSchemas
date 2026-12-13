@@ -13,18 +13,27 @@ This project is pre-1.0; any release may change schemas incompatibly.
 - `EnergyInputType` (`FUEL`, `HEAT`) and the optional `EnergyInputCurve.energy_input_type`,
   default `FUEL`, which says what the curve's input is.
 - `EnergyInputCurve.energy_input_cost_units`, required: the unit of `energy_input_cost` and
-  its time series, USD per a unit of the same quantity as `energy_input_units` (`USD/MMBtu`,
-  `USD/GJ` or `USD/L`). It may differ from `energy_input_units`, such as a heat rate in `MMBtu`
-  priced in `USD/GJ`.
-- Fuel by volume: `EnergyInputCurve.energy_input_units` accepts `L`, priced in `USD/L`, for
-  diesel units.
+  its time series, a vocabulary unit of `CostPerEnergyInput` or `CostPerVolume`. It may differ
+  from `energy_input_units`, such as a heat rate in `MMBtu` priced in `USD/GJ`.
+- Fuel by volume: `EnergyInputCurve.energy_input_units` accepts `Volume` units such as `L`,
+  priced in a `CostPerVolume` unit such as `USD/L`, for diesel units.
 - Vocabulary: `EnergyInput` (`MMBtu`, `GJ`), `EnergyInputRate` (`MMBtu/h`, `GJ/h`) and
   `CostPerEnergyInput` (`USD/MMBtu`, `USD/GJ`), and `L`, `L/h` and `USD/L` on `Volume`,
   `VolumeFlowRate` and `CostPerVolume`.
 - Unit annotations for data that states its own unit: `x-unit-of` makes a string property a
-  unit field whose values are vocabulary units, `x-unit-from` gives a number the unit of a
-  sibling unit field, and an `x-curve-axes` axis can be `{"rate-of": <unit field>}`.
-  `validate_units.py` checks them as rules 14, 15 and 8.
+  unit field whose values are the vocabulary units of its quantity kinds, with no `enum`,
+  `x-unit-from` gives a number the unit of a sibling unit field, and an `x-curve-axes` axis
+  can be `{"rate-of": <unit field>}`. `validate_units.py` checks them as rules 14, 15 and 8.
+- `LogicalGenerationUnit`, a market-facing unit that the operator dispatches and commits as one
+  resource, such as one configuration of a combined cycle plant. It carries the
+  `ThermalMultiStart` fields without `dynamic_injector`. Links to physical units and
+  rules that keep logical units from running together are not modeled yet.
+- `DuctFiring` and the optional `CombinedCycleBlock.duct_firing`, default empty: per steam
+  turbine of the block, the extra output from duct firing, in MW, and its fuel curve.
+- `HeatLossCurve`: heat loss as a function of power output, the heat counterpart of
+  `LossCurve`. The x axis follows `power_units`; the y axis is `energy_input_units` per hour.
+- The optional `CombinedCycleBlock.hrsg_heat_loss`, a `HeatLossCurve`: the heat each HRSG
+  loses as a function of the output of each committed CT that feeds it. Absent means no loss.
 
 ### Changed
 
@@ -43,6 +52,8 @@ This project is pre-1.0; any release may change schemas incompatibly.
 - **Breaking:** `EnergyInputCurve.energy_input_cost` is required and holds the price either way:
   a number, or a `ScalarTimeSeriesReference` (`{"association_id": <id>}`) to a time series.
   `fuel_cost_time_series` is removed, and a curve with no price no longer validates.
+- Documented that each CT in a `CombinedCycleAssociation` feeds a single HRSG; a CA can
+  still receive from several.
 - Documented that numeric time-series feature values use JSON token spelling
   to distinguish integers from floats. Updated fixture validation to check
   the expected Python types of time-series feature values.

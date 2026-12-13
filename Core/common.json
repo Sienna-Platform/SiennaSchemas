@@ -154,13 +154,8 @@
           "x-unit-from": "energy_input_cost_units"
         },
         "energy_input_cost_units": {
-          "description": "Unit of `energy_input_cost`, fixed or time series, from the unit vocabulary: USD per a unit of the same quantity as `energy_input_units`. It may differ from `energy_input_units`, such as a heat rate in MMBtu priced in USD/GJ. No default: an unstated unit is ambiguous.",
+          "description": "Unit of `energy_input_cost`, fixed or time series: a unit from the unit vocabulary of a cost per energy input or a cost per volume, per a unit of the same quantity as `energy_input_units`. It may differ from `energy_input_units`, such as a heat rate in MMBtu priced in USD/GJ. No default: an unstated unit is ambiguous.",
           "type": "string",
-          "enum": [
-            "USD/MMBtu",
-            "USD/GJ",
-            "USD/L"
-          ],
           "x-unit-of": [
             "CostPerEnergyInput",
             "CostPerVolume"
@@ -172,13 +167,8 @@
           "$ref": "#/$defs/EnergyInputType"
         },
         "energy_input_units": {
-          "description": "Unit of the energy input, from the unit vocabulary: heat content (MMBtu, GJ) or fuel volume (L). The curve's y axis is this unit per hour. No default: an unstated unit is ambiguous.",
+          "description": "Unit of the energy input: a unit from the unit vocabulary of energy input (heat content) or volume (fuel volume). The curve's y axis is this unit per hour. No default: an unstated unit is ambiguous.",
           "type": "string",
-          "enum": [
-            "MMBtu",
-            "GJ",
-            "L"
-          ],
           "x-unit-of": [
             "EnergyInput",
             "Volume"
@@ -214,52 +204,6 @@
       ],
       "title": "EnergyInputCurve",
       "type": "object",
-      "allOf": [
-        {
-          "if": {
-            "properties": {
-              "energy_input_units": {
-                "enum": [
-                  "MMBtu",
-                  "GJ"
-                ]
-              }
-            },
-            "required": [
-              "energy_input_units"
-            ]
-          },
-          "then": {
-            "properties": {
-              "energy_input_cost_units": {
-                "enum": [
-                  "USD/MMBtu",
-                  "USD/GJ"
-                ]
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "energy_input_units": {
-                "const": "L"
-              }
-            },
-            "required": [
-              "energy_input_units"
-            ]
-          },
-          "then": {
-            "properties": {
-              "energy_input_cost_units": {
-                "const": "USD/L"
-              }
-            }
-          }
-        }
-      ],
       "x-curve-axes": {
         "x": "ActivePower",
         "y": {
@@ -376,7 +320,12 @@
           "minimum": 0
         }
       },
-      "required": ["from_to_min", "from_to_max", "to_from_min", "to_from_max"],
+      "required": [
+        "from_to_min",
+        "from_to_max",
+        "to_from_min",
+        "to_from_max"
+      ],
       "title": "OperationalFlowLimit",
       "type": "object"
     },
@@ -849,6 +798,38 @@
       "x-curve-axes": {
         "x": "CurrentFlow",
         "y": "ActivePower"
+      }
+    },
+    "HeatLossCurve": {
+      "description": "Heat a device loses as a function of the power output it is tied to, together with the basis of the power axis and the unit of the heat. The heat counterpart of `LossCurve`: the x axis is power per `power_units`, and the y axis is heat per hour in `energy_input_units`, so a change of power base rescales only x. Units: x-axis per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu ; y-axis energy_input_units per hour .",
+      "properties": {
+        "power_units": {
+          "default": "NATURAL_UNITS",
+          "$ref": "#/$defs/UnitSystem"
+        },
+        "energy_input_units": {
+          "description": "Unit of the lost heat: a unit from the unit vocabulary of energy input. The curve's y axis is this unit per hour. No default: an unstated unit is ambiguous.",
+          "type": "string",
+          "x-unit-of": [
+            "EnergyInput"
+          ]
+        },
+        "value_curve": {
+          "$ref": "#/$defs/LossValueCurve"
+        }
+      },
+      "required": [
+        "value_curve",
+        "power_units",
+        "energy_input_units"
+      ],
+      "title": "HeatLossCurve",
+      "type": "object",
+      "x-curve-axes": {
+        "x": "ActivePower",
+        "y": {
+          "rate-of": "energy_input_units"
+        }
       }
     },
     "LossValueCurve": {

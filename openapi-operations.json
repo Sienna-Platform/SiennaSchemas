@@ -155,6 +155,9 @@
       "ThermalMultiStart": {
         "$ref": "Operations/StaticInjection/ThermalMultiStart.json"
       },
+      "LogicalGenerationUnit": {
+        "$ref": "Operations/StaticInjection/LogicalGenerationUnit.json"
+      },
       "ThermalPowerPlant": {
         "$ref": "Operations/SupplementalAttributes/ThermalPowerPlant.json"
       },
@@ -208,6 +211,9 @@
       },
       "CombinedCycleConfiguration": {
         "$ref": "Operations/common.json#/$defs/CombinedCycleConfiguration"
+      },
+      "DuctFiring": {
+        "$ref": "Operations/common.json#/$defs/DuctFiring"
       },
       "FACTSControlDeviceControlMode": {
         "$ref": "Operations/common.json#/$defs/FACTSControlDeviceControlMode"
@@ -328,6 +334,9 @@
       },
       "LoadCost": {
         "$ref": "Core/common.json#/$defs/LoadCost"
+      },
+      "HeatLossCurve": {
+        "$ref": "Core/common.json#/$defs/HeatLossCurve"
       },
       "LossCurve": {
         "$ref": "Core/common.json#/$defs/LossCurve"

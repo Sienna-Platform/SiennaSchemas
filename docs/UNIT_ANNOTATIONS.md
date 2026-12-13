@@ -128,24 +128,21 @@ modeling enum may not switch a field's quantity. The data then carries the unit
 itself, as a vocabulary unit string.
 
 - `x-unit-of` makes a string property a **unit field**. Its value is a list of
-  quantity kinds, and every value of the property's `enum` must be a vocabulary unit
-  of one of those kinds. The enum is not a separate list of names: each value is a
-  unit from `Core/units.json`, spelled as the vocabulary spells it.
+  quantity kinds. The field has no `enum`: its values are the vocabulary units of
+  those kinds in `Core/units.json`, spelled as the vocabulary spells them. A new
+  vocabulary unit of a listed kind is accepted with no schema change.
 - `x-unit-from` on a numeric property names a sibling unit field. The number is in
   the unit that the field holds.
-- When two unit fields must agree (a price per the same quantity as the input),
-  an `if`/`then` block pairs them, so a document that mixes quantities does not
-  validate.
+- The schema does not check that two unit fields agree (a price per the same
+  quantity as the input). The reader of the data checks it.
 
 ```json
 "energy_input_units": {
   "type": "string",
-  "enum": ["MMBtu", "GJ", "L"],
   "x-unit-of": ["EnergyInput", "Volume"]
 },
 "energy_input_cost_units": {
   "type": "string",
-  "enum": ["USD/MMBtu", "USD/GJ", "USD/L"],
   "x-unit-of": ["CostPerEnergyInput", "CostPerVolume"]
 },
 "energy_input_cost": {
@@ -158,8 +155,8 @@ The y axis of a curve can also take its unit from a unit field. In `x-curve-axes
 y value `{"rate-of": "<unit field>"}` means "the unit that field holds, per hour".
 The x axis cannot: `power_units` gives the x-axis basis, so x is always a quantity
 kind name.
-Every unit of the field must then have a per-hour unit in the vocabulary
-(`MMBtu/h`, `GJ/h`, `L/h`).
+Every quantity kind of the field must then have a registered kind with the same
+dimension per time (`EnergyInput` → `EnergyInputRate`, `Volume` → `VolumeFlowRate`).
 
 ```json
 "x-curve-axes": {"x": "ActivePower", "y": {"rate-of": "energy_input_units"}}
@@ -356,10 +353,10 @@ schema JSON under `Core/`, `Operations/`, `Investments/`, `Dynamics/`
 The unit-field annotations add three checks, numbered as in the script:
 
 - **Rule 8:** every `x-curve-axes` x axis names a registered quantity kind. The y
-  axis names one too, or is `{"rate-of": ...}` with a unit field whose units all have
-  a per-hour unit in the vocabulary.
+  axis names one too, or is `{"rate-of": ...}` with a unit field whose quantity kinds
+  all have a registered kind with the same dimension per time.
 - **Rule 14:** every `x-unit-of` names registered quantity kinds, on a string property
-  whose `enum` values are all vocabulary units of those kinds.
+  with no `enum`.
 - **Rule 15:** every `x-unit-from` names a sibling unit field, a property with
   `x-unit-of`.
 

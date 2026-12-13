@@ -647,35 +647,40 @@ def check_unit_field(node, path, source_file, failures):
                     unknown, "quantity kinds registered in Core/units.json")
         )
         return
-    values = node.get("enum")
-    if node.get("type") != "string" or not isinstance(values, list):
+    if node.get("type") != "string" or "enum" in node:
         failures.append(
-            Failure(source_file, path, "x-unit-of-enum", "no string enum",
-                    "a string property whose enum lists its allowed units")
+            Failure(source_file, path, "x-unit-of-enum",
+                    "enum present or not a string",
+                    "a string property with no enum: the vocabulary units of "
+                    "its kinds are its values")
         )
-        return
-    allowed = set().union(*(q2u[k] for k in kinds))
-    for value in values:
-        if value not in allowed:
-            failures.append(
-                Failure(source_file, path + "/enum", "x-unit-of-value", value,
-                        f"a unit of {kinds}: {sorted(allowed)}")
-            )
 
 
-def unit_field_values(prop_schema):
-    """The units a rule 14 unit field allows, or None if it is not one."""
+def unit_field_kinds(prop_schema):
+    """The quantity kinds a rule 14 unit field names, or None if it is not one."""
     if not isinstance(prop_schema, dict) or "x-unit-of" not in prop_schema:
         return None
-    values = prop_schema.get("enum")
-    if not isinstance(values, list):
+    kinds = prop_schema["x-unit-of"]
+    if not isinstance(kinds, list) or not kinds:
         return None
-    return values
+    return kinds
+
+
+def rate_kind_exists(kind):
+    """True when a registered quantity kind has the dimension of `kind` per time."""
+    units = load_json_cached(UNITS_JSON)
+    dims = {q["name"]: q["dimension"] for q in units["quantity_kinds"]}
+    if kind not in dims:
+        return False
+    target = dict(dims[kind])
+    target["T"] = target.get("T", 0) - 1
+    target = {k: v for k, v in target.items() if v != 0}
+    return any(d == target for d in dims.values())
 
 
 def check_unit_source(name, props, path, source_file, failures):
     """Rule 15: x-unit-from names a sibling unit field."""
-    if props is None or unit_field_values(props.get(name)) is None:
+    if props is None or unit_field_kinds(props.get(name)) is None:
         failures.append(
             Failure(source_file, path, "x-unit-from-sibling", name,
                     "a sibling string property that carries x-unit-of")
@@ -683,7 +688,7 @@ def check_unit_source(name, props, path, source_file, failures):
 
 
 def check_rate_axis(axis, props, path, source_file, failures):
-    """Rule 8, rate form: every unit of the named field has a per-hour unit."""
+    """Rule 8, rate form: every kind of the named field has a per-time kind."""
     if set(axis) != {"rate-of"}:
         failures.append(
             Failure(source_file, path, "x-curve-axes-shape", repr(axis),
@@ -691,19 +696,18 @@ def check_rate_axis(axis, props, path, source_file, failures):
         )
         return
     name = axis["rate-of"]
-    values = unit_field_values(props.get(name)) if props is not None else None
-    if values is None:
+    kinds = unit_field_kinds(props.get(name)) if props is not None else None
+    if kinds is None:
         failures.append(
             Failure(source_file, path + "/rate-of", "x-unit-from-sibling", name,
                     "a property of this definition that carries x-unit-of")
         )
         return
-    allowed = load_allowed_units()
-    for value in values:
-        if f"{value}/h" not in allowed:
+    for kind in kinds:
+        if not rate_kind_exists(kind):
             failures.append(
-                Failure(source_file, path + "/rate-of", "x-curve-axes-rate-unit",
-                        f"{value}/h", "a per-hour unit in Core/units.json")
+                Failure(source_file, path + "/rate-of", "x-curve-axes-rate-kind",
+                        kind, "a registered quantity kind with this dimension per time")
             )
 
 
@@ -763,8 +767,8 @@ def check_annotations(node, path, source_file, source_path, properties_stack,
                                  source_file, failures, allowed_units)
 
         # Rule 14: x-unit-of makes a string property a unit field. It names
-        # registered quantity kinds, and every value of the property's enum is
-        # a vocabulary unit of one of those kinds.
+        # registered quantity kinds and has no enum: its values are the
+        # vocabulary units of those kinds.
         if "x-unit-of" in node:
             check_unit_field(node, path, source_file, failures)
 
@@ -777,7 +781,7 @@ def check_annotations(node, path, source_file, source_path, properties_stack,
         # Rule 8: x-curve-axes names two registered quantity kinds, on a
         # definition that has the power_units property its sentence reads. An
         # axis can instead be {"rate-of": <unit field>}: the unit that field
-        # holds, per hour. Only y can be a rate-of axis: power_units gives the
+        # holds, per hour, so each kind of the field needs a per-time kind. Only y can be a rate-of axis: power_units gives the
         # x-axis basis.
         if "x-curve-axes" in node:
             axes = node["x-curve-axes"]
