@@ -86,6 +86,9 @@
       "EnergyInputType": {
         "$ref": "Core/common.json#/$defs/EnergyInputType"
       },
+      "ScalarTimeSeriesReference": {
+        "$ref": "Core/common.json#/$defs/ScalarTimeSeriesReference"
+      },
       "FunctionData": {
         "$ref": "Core/common.json#/$defs/FunctionData"
       },

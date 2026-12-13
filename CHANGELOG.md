@@ -36,11 +36,13 @@ This project is pre-1.0; any release may change schemas incompatibly.
 - **Breaking:** `FuelCurve` is now `EnergyInputCurve`, so one curve can describe fuel a device
   burns or heat it receives, such as a steam turbine fed by a heat recovery steam generator.
   Its `variable_cost_type` tag is `ENERGY_INPUT` (was `FUEL`), and its properties are
-  `energy_input_cost`, `energy_input_cost_time_series`, `energy_input_units` and
-  `startup_energy_input_offtake` (were `fuel_cost`, `fuel_cost_time_series`, `fuel_units` and
-  `startup_fuel_offtake`). `FuelUnit` is removed: `energy_input_units` is a unit string from
-  the vocabulary, so `MMBTU` is now `MMBtu`. Documents with the old tag, properties or unit
-  spelling do not read; regenerate them.
+  `energy_input_cost`, `energy_input_units` and `startup_energy_input_offtake` (were
+  `fuel_cost`, `fuel_units` and `startup_fuel_offtake`). `FuelUnit` is removed:
+  `energy_input_units` is a unit string from the vocabulary, so `MMBTU` is now `MMBtu`.
+  Documents with the old tag, properties or unit spelling do not read; regenerate them.
+- **Breaking:** `EnergyInputCurve.energy_input_cost` is required and holds the price either way:
+  a number, or a `ScalarTimeSeriesReference` (`{"association_id": <id>}`) to a time series.
+  `fuel_cost_time_series` is removed, and a curve with no price no longer validates.
 - Documented that numeric time-series feature values use JSON token spelling
   to distinguish integers from floats. Updated fixture validation to check
   the expected Python types of time-series feature values.

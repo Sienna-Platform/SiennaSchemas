@@ -12,7 +12,6 @@
     }
   },
   "energy_input_cost": 3.5,
-  "energy_input_cost_time_series": null,
   "startup_energy_input_offtake": {
     "curve_type": "INPUT_OUTPUT",
     "function_data": {

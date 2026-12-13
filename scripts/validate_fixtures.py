@@ -194,6 +194,18 @@ COMPONENT = {
     "energy_input_curve_old_unit_spelling": (
         "Core/common.json", "/$defs/ProductionVariableCostCurve", False,
     ),
+    "energy_input_curve_cost_time_series": (
+        "Core/common.json", "/$defs/ProductionVariableCostCurve", True,
+    ),
+    "energy_input_curve_no_cost": (
+        "Core/common.json", "/$defs/ProductionVariableCostCurve", False,
+    ),
+    "energy_input_curve_null_cost": (
+        "Core/common.json", "/$defs/ProductionVariableCostCurve", False,
+    ),
+    "energy_input_curve_cost_reference_without_id": (
+        "Core/common.json", "/$defs/ProductionVariableCostCurve", False,
+    ),
 }
 
 

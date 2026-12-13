@@ -139,25 +139,22 @@
       "type": "string"
     },
     "EnergyInputCurve": {
-      "description": "Variable operation cost of a device expressed in the energy it takes in, together with the price that converts that energy to currency. `energy_input_type` says what the input is: `FUEL` the device burns, or `HEAT` it receives, such as a steam turbine fed by a heat recovery steam generator. Wraps a `ValueCurve` in input-output, incremental, or average-rate form; exactly one of `energy_input_cost` and `energy_input_cost_time_series` supplies the price. Units: x-axis per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu ; y-axis energy_input_units per hour .",
+      "description": "Variable operation cost of a device expressed in the energy it takes in, together with the price that converts that energy to currency. `energy_input_type` says what the input is: `FUEL` the device burns, or `HEAT` it receives, such as a steam turbine fed by a heat recovery steam generator. Wraps a `ValueCurve` in input-output, incremental, or average-rate form; `energy_input_cost` supplies the price, as a fixed value or a time series. Units: x-axis per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu ; y-axis energy_input_units per hour .",
       "properties": {
         "energy_input_cost": {
-          "type": [
-            "number",
-            "null"
+          "description": "Energy input cost: a fixed number, or a `ScalarTimeSeriesReference` to a time series of it. Units: per energy_input_cost_units .",
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "$ref": "#/$defs/ScalarTimeSeriesReference"
+            }
           ],
-          "description": "Fixed energy input cost, or null when energy_input_cost_time_series names a time-varying one. Exactly one of the two is set; producers and consumers enforce it. Units: per energy_input_cost_units .",
           "x-unit-from": "energy_input_cost_units"
         },
-        "energy_input_cost_time_series": {
-          "type": [
-            "integer",
-            "null"
-          ],
-          "description": "Store-minted id of the energy input cost time series association, in `energy_input_cost_units`, or null when energy_input_cost carries a fixed value. Exactly one of the two is set."
-        },
         "energy_input_cost_units": {
-          "description": "Unit of `energy_input_cost` and its time series, from the unit vocabulary: USD per a unit of the same quantity as `energy_input_units`. It may differ from `energy_input_units`, such as a heat rate in MMBtu priced in USD/GJ. No default: an unstated unit is ambiguous.",
+          "description": "Unit of `energy_input_cost`, fixed or time series, from the unit vocabulary: USD per a unit of the same quantity as `energy_input_units`. It may differ from `energy_input_units`, such as a heat rate in MMBtu priced in USD/GJ. No default: an unstated unit is ambiguous.",
           "type": "string",
           "enum": [
             "USD/MMBtu",
@@ -211,6 +208,7 @@
         "power_units",
         "energy_input_units",
         "energy_input_cost_units",
+        "energy_input_cost",
         "vom_cost",
         "variable_cost_type"
       ],
@@ -277,6 +275,20 @@
       ],
       "title": "EnergyInputType",
       "type": "string"
+    },
+    "ScalarTimeSeriesReference": {
+      "description": "Reference to a stored time series of a scalar value, used in place of a fixed number when the value changes over time.",
+      "properties": {
+        "association_id": {
+          "type": "integer",
+          "description": "Store-minted id of the time series association whose values supply this value over time. Resolved against the accompanying time series store on read; minted by that store and meaningful only against it, never assigned by a document producer."
+        }
+      },
+      "required": [
+        "association_id"
+      ],
+      "title": "ScalarTimeSeriesReference",
+      "type": "object"
     },
     "EnergyUnit": {
       "description": "Energy unit forming the denominator of an emission rate: `MMBTU` or `GJ` for a fuel-input basis, `MWH` for a power-output basis.",

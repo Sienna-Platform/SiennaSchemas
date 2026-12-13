@@ -149,7 +149,7 @@ itself, as a vocabulary unit string.
   "x-unit-of": ["CostPerEnergyInput", "CostPerVolume"]
 },
 "energy_input_cost": {
-  "type": ["number", "null"],
+  "oneOf": [{"type": "number"}, {"$ref": "#/$defs/ScalarTimeSeriesReference"}],
   "x-unit-from": "energy_input_cost_units"
 }
 ```
