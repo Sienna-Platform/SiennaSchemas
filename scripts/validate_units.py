@@ -777,7 +777,8 @@ def check_annotations(node, path, source_file, source_path, properties_stack,
         # Rule 8: x-curve-axes names two registered quantity kinds, on a
         # definition that has the power_units property its sentence reads. An
         # axis can instead be {"rate-of": <unit field>}: the unit that field
-        # holds, per hour.
+        # holds, per hour. Only y can be a rate-of axis: power_units gives the
+        # x-axis basis.
         if "x-curve-axes" in node:
             axes = node["x-curve-axes"]
             defaults = load_quantity_defaults()
@@ -788,7 +789,14 @@ def check_annotations(node, path, source_file, source_path, properties_stack,
                 )
             else:
                 for axis, quantity in sorted(axes.items()):
-                    if isinstance(quantity, dict):
+                    if isinstance(quantity, dict) and axis == "x":
+                        failures.append(
+                            Failure(source_file, f"{path}/x-curve-axes/x",
+                                    "x-curve-axes-rate-on-x", repr(quantity),
+                                    "a quantity kind name: power_units gives the "
+                                    "x-axis basis, so only y can be a rate-of axis")
+                        )
+                    elif isinstance(quantity, dict):
                         check_rate_axis(quantity, sibling_props,
                                         f"{path}/x-curve-axes/{axis}",
                                         source_file, failures)

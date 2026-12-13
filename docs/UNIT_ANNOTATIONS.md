@@ -154,8 +154,10 @@ itself, as a vocabulary unit string.
 }
 ```
 
-A curve axis can also take its unit from a unit field. In `x-curve-axes`, an axis
-value `{"rate-of": "<unit field>"}` means "the unit that field holds, per hour".
+The y axis of a curve can also take its unit from a unit field. In `x-curve-axes`, a
+y value `{"rate-of": "<unit field>"}` means "the unit that field holds, per hour".
+The x axis cannot: `power_units` gives the x-axis basis, so x is always a quantity
+kind name.
 Every unit of the field must then have a per-hour unit in the vocabulary
 (`MMBtu/h`, `GJ/h`, `L/h`).
 
@@ -353,9 +355,9 @@ schema JSON under `Core/`, `Operations/`, `Investments/`, `Dynamics/`
 
 The unit-field annotations add three checks, numbered as in the script:
 
-- **Rule 8:** every `x-curve-axes` axis names a registered quantity kind, or is
-  `{"rate-of": ...}` with a unit field whose units all have a per-hour unit in the
-  vocabulary.
+- **Rule 8:** every `x-curve-axes` x axis names a registered quantity kind. The y
+  axis names one too, or is `{"rate-of": ...}` with a unit field whose units all have
+  a per-hour unit in the vocabulary.
 - **Rule 14:** every `x-unit-of` names registered quantity kinds, on a string property
   whose `enum` values are all vocabulary units of those kinds.
 - **Rule 15:** every `x-unit-from` names a sibling unit field, a property with
