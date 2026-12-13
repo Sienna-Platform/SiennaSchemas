@@ -123,9 +123,8 @@ carried in `DEFERRED_DISCRIMINATORS` until that component is reworked.
 
 Some data states its own unit, chosen from more than one quantity. An energy input
 curve can count fuel by heat content (`MMBtu`, `GJ`) or by volume (`L`, for diesel).
-A unit-basis tag cannot express this, because the quantity itself changes, and a
-modeling enum may not switch a field's quantity. The data then carries the unit
-itself, as a vocabulary unit string.
+A unit-basis tag cannot switch a field's quantity, so the data carries the unit as
+a vocabulary unit string.
 
 - `x-unit-of` makes a string property a **unit field**. Its value is a list of
   quantity kinds. The field has no `enum`: its values are the vocabulary units of

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "A logical generation unit: a market-facing unit that the operator dispatches and commits as one resource, such as one configuration of a combined cycle plant.\n\nA logical unit holds its own limits, ramps, start-up data and costs, independent of the physical units behind it. Its `bus` is where it injects when a model represents logical units instead of physical ones. It has the start-up representation of `ThermalMultiStart`, with no dynamic model.",
+  "description": "A logical generation unit: a market-facing unit that the operator dispatches and commits as one resource, such as one configuration of a combined cycle plant.\n\nA logical unit holds its own limits, ramps, start-up data and costs, independent of the physical units behind it. It has the start-up representation of `ThermalMultiStart`, with no dynamic model.",
   "properties": {
     "id": {
       "description": "Unique integer identifier for this component.",
@@ -11,7 +11,7 @@
       "type": "string"
     },
     "available": {
-      "description": "Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`). Unavailable components are excluded during simulations.",
+      "description": "Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).",
       "type": "boolean"
     },
     "status": {
@@ -28,7 +28,7 @@
       "type": "integer"
     },
     "active_power": {
-      "description": "Initial active power set point of the unit. For power flow, this is the steady state operating point of the system. For production cost modeling, this may or may not be used as the initial starting point for the solver, depending on the solver used. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
+      "description": "Initial active power set point of the unit. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
       "type": "number",
       "x-unit-discriminator": "power_units",
       "x-units": {
@@ -119,7 +119,7 @@
       "type": "integer"
     },
     "operation_cost": {
-      "description": "Operating cost of generation. or MarketBidCost",
+      "description": "Operating cost of generation.",
       "discriminator": {
         "mapping": {
           "THERMAL": "../../Core/common.json#/$defs/ThermalGenerationCost",

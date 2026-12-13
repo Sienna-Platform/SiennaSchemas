@@ -42,6 +42,7 @@ got/expected) and exits non-zero if any failure is found.
 """
 
 import argparse
+import functools
 import json
 import re
 import sys
@@ -154,7 +155,7 @@ COLUMN_CONVENTIONS_RELATIVE = Path("schema") / "column_conventions.json"
 
 def load_quantity_units():
     """Map quantity_kind -> set of units allowed for it (from units.json)."""
-    units = load_json(UNITS_JSON)
+    units = load_json_cached(UNITS_JSON)
     q2u = {}
     for a in units["allowed_units"]:
         q2u.setdefault(a["quantity_kind"], set()).add(a["unit"])
@@ -356,16 +357,9 @@ def numeric_annotation_target(pnode):
     if not isinstance(pnode, dict):
         return None
     target = pnode.get("items") if pnode.get("type") == "array" else pnode
-    if isinstance(target, dict) and _is_number_type(target.get("type")):
+    if isinstance(target, dict) and target.get("type") == "number":
         return target
     return None
-
-
-def _is_number_type(json_type):
-    """A nullable number (["number", "null"]) is numeric too."""
-    if isinstance(json_type, list):
-        return "number" in json_type
-    return json_type == "number"
 
 
 def function_data_variants(source_path):
@@ -630,17 +624,15 @@ def validate_x_units_map(x_units, path, source_file, failures, allowed_units):
 
 
 def check_unit_field(node, path, source_file, failures):
-    """Rule 14: a unit field holds only vocabulary units of its named kinds."""
-    kinds = node["x-unit-of"]
-    q2u = load_quantity_units()
-    if (not isinstance(kinds, list) or not kinds
-            or not all(isinstance(k, str) for k in kinds)):
+    """Rule 14: a unit field names registered kinds and has no enum."""
+    kinds = unit_field_kinds(node)
+    if kinds is None or not all(isinstance(k, str) for k in kinds):
         failures.append(
             Failure(source_file, path + "/x-unit-of", "x-unit-of-shape",
-                    repr(kinds), "a non-empty list of quantity kind names")
+                    repr(node["x-unit-of"]), "a non-empty list of quantity kind names")
         )
         return
-    unknown = [k for k in kinds if k not in q2u]
+    unknown = [k for k in kinds if k not in load_quantity_defaults()]
     if unknown:
         failures.append(
             Failure(source_file, path + "/x-unit-of", "x-unit-of-quantity",
@@ -666,6 +658,7 @@ def unit_field_kinds(prop_schema):
     return kinds
 
 
+@functools.lru_cache(maxsize=None)
 def rate_kind_exists(kind):
     """True when a registered quantity kind has the dimension of `kind` per time."""
     units = load_json_cached(UNITS_JSON)
@@ -698,10 +691,7 @@ def check_rate_axis(axis, props, path, source_file, failures):
     name = axis["rate-of"]
     kinds = unit_field_kinds(props.get(name)) if props is not None else None
     if kinds is None:
-        failures.append(
-            Failure(source_file, path + "/rate-of", "x-unit-from-sibling", name,
-                    "a property of this definition that carries x-unit-of")
-        )
+        check_unit_source(name, props, path + "/rate-of", source_file, failures)
         return
     for kind in kinds:
         if not rate_kind_exists(kind):
@@ -766,23 +756,17 @@ def check_annotations(node, path, source_file, source_path, properties_stack,
             validate_x_units_map(node["x-units"], f"{path}/x-units",
                                  source_file, failures, allowed_units)
 
-        # Rule 14: x-unit-of makes a string property a unit field. It names
-        # registered quantity kinds and has no enum: its values are the
-        # vocabulary units of those kinds.
         if "x-unit-of" in node:
             check_unit_field(node, path, source_file, failures)
 
-        # Rule 15: x-unit-from gives a number the unit that a sibling unit
-        # field (rule 14) holds.
         if "x-unit-from" in node:
             check_unit_source(node["x-unit-from"], enclosing_props,
                               f"{path}/x-unit-from", source_file, failures)
 
         # Rule 8: x-curve-axes names two registered quantity kinds, on a
-        # definition that has the power_units property its sentence reads. An
-        # axis can instead be {"rate-of": <unit field>}: the unit that field
-        # holds, per hour, so each kind of the field needs a per-time kind. Only y can be a rate-of axis: power_units gives the
-        # x-axis basis.
+        # definition that has the power_units property its sentence reads. The
+        # y axis can instead be {"rate-of": <unit field>}: that field's unit
+        # per hour.
         if "x-curve-axes" in node:
             axes = node["x-curve-axes"]
             defaults = load_quantity_defaults()

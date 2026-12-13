@@ -139,10 +139,10 @@
       "type": "string"
     },
     "EnergyInputCurve": {
-      "description": "Variable operation cost of a device expressed in the energy it takes in, together with the price that converts that energy to currency. `energy_input_type` says what the input is: `FUEL` the device burns, or `HEAT` it receives, such as a steam turbine fed by a heat recovery steam generator. Wraps a `ValueCurve` in input-output, incremental, or average-rate form; `energy_input_cost` supplies the price, as a fixed value or a time series. Units: x-axis per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu ; y-axis energy_input_units per hour .",
+      "description": "Variable operation cost of a device in the energy it takes in, with the price of that energy. Units: x-axis per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu ; y-axis energy_input_units per hour .",
       "properties": {
         "energy_input_cost": {
-          "description": "Energy input cost: a fixed number, or a `ScalarTimeSeriesReference` to a time series of it. Units: per energy_input_cost_units .",
+          "description": "Price of the energy input. Units: per energy_input_cost_units .",
           "oneOf": [
             {
               "type": "number"
@@ -154,7 +154,7 @@
           "x-unit-from": "energy_input_cost_units"
         },
         "energy_input_cost_units": {
-          "description": "Unit of `energy_input_cost`, fixed or time series: a unit from the unit vocabulary of a cost per energy input or a cost per volume, per a unit of the same quantity as `energy_input_units`. It may differ from `energy_input_units`, such as a heat rate in MMBtu priced in USD/GJ. No default: an unstated unit is ambiguous.",
+          "description": "Unit of `energy_input_cost`, per a unit of the same quantity as `energy_input_units`, such as USD/GJ for an input in MMBtu.",
           "type": "string",
           "x-unit-of": [
             "CostPerEnergyInput",
@@ -163,11 +163,10 @@
         },
         "energy_input_type": {
           "default": "FUEL",
-          "description": "What the curve's input is: `FUEL` the device burns, or `HEAT` it receives.",
           "$ref": "#/$defs/EnergyInputType"
         },
         "energy_input_units": {
-          "description": "Unit of the energy input: a unit from the unit vocabulary of energy input (heat content) or volume (fuel volume). The curve's y axis is this unit per hour. No default: an unstated unit is ambiguous.",
+          "description": "Unit of the energy input: heat content or fuel volume.",
           "type": "string",
           "x-unit-of": [
             "EnergyInput",
@@ -221,7 +220,7 @@
       "type": "string"
     },
     "ScalarTimeSeriesReference": {
-      "description": "Reference to a stored time series of a scalar value, used in place of a fixed number when the value changes over time.",
+      "description": "Reference to a stored time series of a scalar value.",
       "properties": {
         "association_id": {
           "type": "integer",
@@ -801,14 +800,14 @@
       }
     },
     "HeatLossCurve": {
-      "description": "Heat a device loses as a function of the power output it is tied to, together with the basis of the power axis and the unit of the heat. The heat counterpart of `LossCurve`: the x axis is power per `power_units`, and the y axis is heat per hour in `energy_input_units`, so a change of power base rescales only x. Units: x-axis per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu ; y-axis energy_input_units per hour .",
+      "description": "Heat a device loses as a function of its power output; the heat counterpart of `LossCurve`. Units: x-axis per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu ; y-axis energy_input_units per hour .",
       "properties": {
         "power_units": {
           "default": "NATURAL_UNITS",
           "$ref": "#/$defs/UnitSystem"
         },
         "energy_input_units": {
-          "description": "Unit of the lost heat: a unit from the unit vocabulary of energy input. The curve's y axis is this unit per hour. No default: an unstated unit is ambiguous.",
+          "description": "Unit of the lost heat.",
           "type": "string",
           "x-unit-of": [
             "EnergyInput"

@@ -264,8 +264,9 @@ def render_unit_alt(value):
 
 
 def render_unit(node):
-    """Render the Unit column: verbatim x-unit, or the discriminated
-    alternatives named by x-unit-discriminator, or '-'."""
+    """Render the Unit column: verbatim x-unit, the discriminated
+    alternatives named by x-unit-discriminator, the sibling unit field of
+    x-unit-from, the quantity kinds of x-unit-of, or '-'."""
     if "x-unit" in node:
         return f"`{node['x-unit']}`"
     if "x-units" in node:
@@ -274,6 +275,8 @@ def render_unit(node):
         return f"`{alts} (by {discriminator})`"
     if "x-unit-from" in node:
         return f"`per {node['x-unit-from']}`"
+    if "x-unit-of" in node:
+        return f"`{' | '.join(node['x-unit-of'])}`"
     return "—"
 
 

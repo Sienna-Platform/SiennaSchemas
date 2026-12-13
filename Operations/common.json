@@ -70,7 +70,7 @@
       "type": "string"
     },
     "DuctFiring": {
-      "description": "Duct firing of one steam turbine of a combined cycle block: the extra output the turbine makes from fuel burned in the duct burners of the HRSGs that feed it, and that fuel's cost. A model representation of how duct fuel reaches the steam turbine, not of how the HRSGs physically receive the burner heat.",
+      "description": "Duct firing of one steam turbine of a combined cycle block: the extra output the turbine makes from fuel burned in the duct burners of the HRSGs that feed it, and that fuel's cost.",
       "properties": {
         "unit_id": {
           "type": "integer",
@@ -82,7 +82,7 @@
           "x-unit": "MW"
         },
         "energy_input_curve": {
-          "description": "Duct fuel against the extra output, with the fuel price. Its `energy_input_type` is `FUEL`.",
+          "description": "Duct fuel against the extra output, with the fuel price.",
           "$ref": "../Core/common.json#/$defs/EnergyInputCurve"
         }
       },

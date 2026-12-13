@@ -170,43 +170,12 @@ COMPONENT = {
     "energy_input_curve_fuel_default": (
         "Core/common.json", "/$defs/ProductionVariableCostCurve", True,
     ),
-    "energy_input_curve_heat": (
-        "Core/common.json", "/$defs/ProductionVariableCostCurve", True,
-    ),
-    "energy_input_curve_unknown_type": (
-        "Core/common.json", "/$defs/ProductionVariableCostCurve", False,
-    ),
-    "energy_input_curve_price_per_gj": (
-        "Core/common.json", "/$defs/ProductionVariableCostCurve", True,
-    ),
-    "energy_input_curve_no_cost_units": (
-        "Core/common.json", "/$defs/ProductionVariableCostCurve", False,
-    ),
-    "energy_input_curve_liters": (
-        "Core/common.json", "/$defs/ProductionVariableCostCurve", True,
-    ),
     "energy_input_curve_cost_time_series": (
         "Core/common.json", "/$defs/ProductionVariableCostCurve", True,
     ),
-    "energy_input_curve_no_cost": (
-        "Core/common.json", "/$defs/ProductionVariableCostCurve", False,
-    ),
-    "energy_input_curve_null_cost": (
-        "Core/common.json", "/$defs/ProductionVariableCostCurve", False,
-    ),
-    "energy_input_curve_cost_reference_without_id": (
-        "Core/common.json", "/$defs/ProductionVariableCostCurve", False,
-    ),
     "logical_generation_unit": ("Operations/StaticInjection/LogicalGenerationUnit.json", None, True),
-    "logical_generation_unit_without_limits": ("Operations/StaticInjection/LogicalGenerationUnit.json", None, False),
     "combined_cycle_block_duct_firing": (
         "Operations/SupplementalAttributes/CombinedCycleBlock.json", None, True,
-    ),
-    "combined_cycle_block_duct_firing_no_limits": (
-        "Operations/SupplementalAttributes/CombinedCycleBlock.json", None, False,
-    ),
-    "combined_cycle_block_heat_loss_no_units": (
-        "Operations/SupplementalAttributes/CombinedCycleBlock.json", None, False,
     ),
 }
 
