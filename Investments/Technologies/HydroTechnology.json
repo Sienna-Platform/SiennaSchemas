@@ -83,9 +83,9 @@
       "x-quantity": "Fraction"
     },
     "ramp_limits": {
-      "description": "Maximum decrease and increase in output between operation periods. Units: MW/min.",
+      "description": "Maximum increase and decrease in output per minute, as fractions of installed turbine capacity. Units: pu/min.",
       "$ref": "../../Core/common.json#/$defs/UpDown",
-      "x-unit": "MW/min"
+      "x-unit": "pu/min"
     },
     "reservoir_duration_limits": {
       "description": "Minimum and maximum reservoir energy per MW of turbine capacity. Equal bounds give a fixed reservoir size; a range lets the model size the reservoir. Units: min.",
