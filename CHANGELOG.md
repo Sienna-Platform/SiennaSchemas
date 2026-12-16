@@ -31,10 +31,30 @@ This project is pre-1.0; any release may change schemas incompatibly.
   `LossCurve`. The x axis follows `power_units`; the y axis is `energy_input_units` per hour.
 - The optional `CombinedCycleBlock.hrsg_heat_loss`, a `HeatLossCurve`: the heat each HRSG
   loses as a function of the output of each committed CT that feeds it. Absent means no loss.
+- `SynchronousCondenser.control_mode`, with the new `SynchronousCondenserControlMode` enum
+  (`UNDEFINED`, `FIXED`, `VOLTAGE`, `REACTIVE_PLANT`, `REACTIVE_VSC`, `REACTIVE_FACTS`; default
+  `UNDEFINED`), and `SynchronousCondenser.reactive_power_range_limits`. `FIXED` requires a
+  non-null `reactive_power_setpoint`. The reactive modes require `reactive_power_range_limits`.
+  `VOLTAGE` holds the `voltage_setpoint` of the regulated bus.
+- `InterconnectingConverter.reactive_power_setpoint` (nullable), required when `ac_control` is
+  `AC_REACTIVE_POWER`.
 
 ### Removed
 
 - **Breaking:** `HybridSystem`. `HybridPowerPlant` replaces it; see Changed.
+- **Breaking:** The solved power flow state. The input schemas no longer carry power flow
+  results; the outputs carry them. A document that sets these fields no longer validates:
+  - `ACBus.magnitude` and `angle`. `ACBus.voltage_setpoint` is the only bus voltage input.
+  - `active_power_flow` and `reactive_power_flow` on `Line`, `TransformerCircuit`,
+    `DiscreteControlledACBranch`, `GenericArcImpedance` and `SeriesCompensator`.
+  - `active_power_flow` on `TwoTerminalLCCLine`, `TwoTerminalVSCLine` and `TModelHVDCLine`.
+  - `TwoTerminalLCCLine.rectifier_delay_angle` and `inverter_extinction_angle`. The angle
+    limits stay.
+  - `dc_current` on `TwoTerminalVSCLine` and `InterconnectingConverter`, and
+    `InterconnectingConverter.active_power`.
+  - `FACTSControlDevice.reactive_power_required`.
+- **Breaking:** `InterconnectingConverter.dc_voltage_setpoint`. The DC voltage target is the
+  `voltage_setpoint` of the converter's `dc_bus`.
 
 ### Changed
 
@@ -71,6 +91,39 @@ This project is pre-1.0; any release may change schemas incompatibly.
   `renewable_unit`), `available`, `status`, `active_power`, `reactive_power`,
   `remote_regulated_bus` and `dynamic_injector` are removed; each member carries its own.
   `base_power`, `power_units` and `interconnection_impedance` are also removed.
+- **Breaking:** `active_power` and `reactive_power` are renamed `active_power_setpoint` and
+  `reactive_power_setpoint` on `ThermalStandard`, `ThermalMultiStart`, `LogicalGenerationUnit`,
+  `HydroDispatch`, `HydroTurbine`, `HydroPumpTurbine`, `RenewableDispatch`,
+  `RenewableNonDispatch`, `EnergyReservoirStorage` and `Source`.
+  `SynchronousCondenser.reactive_power` is renamed `reactive_power_setpoint`, and
+  `HydroPumpTurbine.active_power_pump` is renamed `active_power_pump_setpoint`. The injection
+  setpoints are required and nullable: `null` means that the source gives no setpoint. The
+  `Source` setpoints have no `0.0` default.
+- **Breaking:** Setpoint field changes:
+  - `RenewableDispatch.power_factor` and `RenewableNonDispatch.power_factor` are
+    `power_factor_setpoint`.
+  - `DCBus.magnitude` is `voltage_setpoint`, now nullable: `null` when no device regulates the
+    DC voltage of the bus. `voltage_setpoint` and `voltage_limits` are in kV, not per unit,
+    like the voltages of the other HVDC components.
+  - `AreaInterchange.active_power_flow` is `scheduled_transfer`.
+  - `TwoTerminalGenericHVDCLine.active_power_flow` is `active_power_setpoint`.
+  - `TwoTerminalVSCLine.reactive_power_from`/`_to` are `reactive_power_setpoint_from`/`_to`, now
+    nullable and required when the AC control mode of that side is `AC_REACTIVE_POWER`.
+  - `SwitchedAdmittance.solved_admittance` is `admittance_setting`. It must be a number in
+    `FIXED` mode, also when `control_mode` is omitted and defaults to `FIXED`.
+- **Breaking:** `InterconnectingConverter.dc_control` and `ac_control`, and the four control
+  modes of `TwoTerminalVSCLine`, are required. `VSCACControlModes` and `VSCDCControlModes` have
+  a new `UNDEFINED` value, like the other control-mode enums: the input data gives no mode,
+  and then no mode-selected setpoint is required.
+- **Breaking:** `AC_REACTIVE_POWER` no longer means a fixed power factor. The new
+  `AC_POWER_FACTOR` value of `VSCACControlModes` selects the power factor setpoints of
+  `TwoTerminalVSCLine` and `InterconnectingConverter`. Under any other mode, these setpoints
+  must be `null` or absent.
+- **Breaking:** The mode-selected setpoints of `TwoTerminalLCCLine`, `TwoTerminalVSCLine` and
+  `InterconnectingConverter` must be `null` or absent when the control mode does not select
+  them. A document that sets a value for an unselected setpoint no longer validates.
+- The descriptions of `ACBus.voltage_setpoint`, the load demands, and the transformer and LCC
+  taps separate the input values from the solved outputs.
 
 ## [0.5.0] - 2026-11-13
 

@@ -51,7 +51,7 @@
       "x-quantity": "Susceptance"
     },
     "admittance_setting": {
-      "description": "As-set switched shunt admittance (PSS/E BINIT). In `FIXED` mode it is the locked value; in the control modes it is the start position. `null` only when the source gives no as-set value; the start position is then `number_engaged` * `Y_increase`. The solved admittance is an output. Units: per admittance_units — NATURAL_UNITS: S, COMPONENT_MVAR: MVAr .",
+      "description": "As-set switched shunt admittance (PSS/E BINIT). In `FIXED` mode it is the locked value and must not be null; in the control modes it is the start position. `null` only when the source gives no as-set value; the start position is then `number_engaged` * `Y_increase`. The solved admittance is an output. Units: per admittance_units — NATURAL_UNITS: S, COMPONENT_MVAR: MVAr .",
       "type": [
         "number",
         "null"
@@ -106,6 +106,22 @@
   "title": "SwitchedAdmittance",
   "type": "object",
   "allOf": [
+    {
+      "if": {
+        "properties": {
+          "control_mode": {
+            "const": "FIXED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "admittance_setting": {
+            "type": "number"
+          }
+        }
+      }
+    },
     {
       "if": {
         "properties": {

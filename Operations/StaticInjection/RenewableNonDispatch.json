@@ -19,8 +19,11 @@
       "type": "integer"
     },
     "active_power_setpoint": {
-      "description": "Active power dispatch setpoint. At a `REF` bus, or for a unit that shares the slack, the solve can change the delivered active power, which is an output. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
-      "type": "number",
+      "description": "Active power dispatch setpoint. `null` when the source gives no setpoint. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
+      "type": [
+        "number",
+        "null"
+      ],
       "x-unit-discriminator": "power_units",
       "x-units": {
         "NATURAL_UNITS": "MW",
@@ -29,8 +32,11 @@
       "x-quantity": "ActivePower"
     },
     "reactive_power_setpoint": {
-      "description": "Reactive power setpoint of the unit. Under PQ control the reactive power comes from `power_factor` and the active power, not from this field. At a regulating device, the bus `voltage_setpoint` is the target and the delivered reactive power is an output. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
-      "type": "number",
+      "description": "Reactive power setpoint of the unit. `null` when the source gives no setpoint. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
+      "type": [
+        "number",
+        "null"
+      ],
       "x-unit-discriminator": "power_units",
       "x-units": {
         "NATURAL_UNITS": "MVAr",
@@ -52,8 +58,8 @@
       "description": "Prime mover technology according to EIA 923.",
       "$ref": "../../Core/common.json#/$defs/PrimeMovers"
     },
-    "power_factor": {
-      "description": "Power factor setpoint of the unit, in [0, 1]. Under PQ control it sets the reactive power from the active power. Units: 1.",
+    "power_factor_setpoint": {
+      "description": "Power factor setpoint of the unit, in [0, 1]. Units: 1.",
       "type": "number",
       "x-unit": "1",
       "x-quantity": "PowerFactor"
@@ -84,7 +90,7 @@
     "reactive_power_setpoint",
     "rating",
     "prime_mover_type",
-    "power_factor",
+    "power_factor_setpoint",
     "base_power",
     "power_units"
   ],

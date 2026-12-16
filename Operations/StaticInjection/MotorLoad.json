@@ -19,7 +19,7 @@
       "type": "integer"
     },
     "active_power": {
-      "description": "Snapshot active power demand. A positive value indicates power consumption. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
+      "description": "Active power demand at the operating point that the data describes, for example a power flow case. A positive value indicates power consumption. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
       "type": "number",
       "x-unit-discriminator": "power_units",
       "x-units": {
@@ -29,7 +29,7 @@
       "x-quantity": "ActivePower"
     },
     "reactive_power": {
-      "description": "Snapshot reactive power demand. A positive value indicates reactive power consumption. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
+      "description": "Reactive power demand at the operating point that the data describes, for example a power flow case. A positive value indicates reactive power consumption. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
       "type": "number",
       "x-unit-discriminator": "power_units",
       "x-units": {
