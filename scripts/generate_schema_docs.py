@@ -264,14 +264,19 @@ def render_unit_alt(value):
 
 
 def render_unit(node):
-    """Render the Unit column: verbatim x-unit, or the discriminated
-    alternatives named by x-unit-discriminator, or '-'."""
+    """Render the Unit column: verbatim x-unit, the discriminated
+    alternatives named by x-unit-discriminator, the sibling unit field of
+    x-unit-from, the quantity kinds of x-unit-of, or '-'."""
     if "x-unit" in node:
         return f"`{node['x-unit']}`"
     if "x-units" in node:
         alts = " / ".join(render_unit_alt(v) for v in node["x-units"].values())
         discriminator = node.get("x-unit-discriminator", "")
         return f"`{alts} (by {discriminator})`"
+    if "x-unit-from" in node:
+        return f"`per {node['x-unit-from']}`"
+    if "x-unit-of" in node:
+        return f"`{' | '.join(node['x-unit-of'])}`"
     return "—"
 
 
@@ -557,12 +562,12 @@ exactly three scopes, each read against its own record rather than anything docu
 
 - **A component's own `power_units`.** Governs that component's power-family fields, read
   against that component's own `base_power`. Required, no default.
-- **A cost payload's own `power_units`.** The x-axis basis of a `CostCurve` or `FuelCurve` —
+- **A cost payload's own `power_units`.** The x-axis basis of a `CostCurve` or `EnergyInputCurve` —
   the value curves wrapped by a generation cost's `variable_operation_cost` member (renamed
   from `variable` in this design pass). Read against the *owning component's* `base_power`,
   same as any other `COMPONENT_BASE` reading. Note the field-level asymmetry here:
   `CostCurve.power_units` does carry a default (`NATURAL_UNITS`) even though it stays in the
-  schema's `required` list, while `FuelCurve.power_units` — like every component-level
+  schema's `required` list, while `EnergyInputCurve.power_units` — like every component-level
   `power_units` — has none.
 - **A time series association's own `unit_system`.** Governs only that one series; it says
   nothing about the component it is attached to, or any other series.
@@ -743,7 +748,7 @@ def validate_worked_example():
     """Raise loudly if the schema facts UNITS_WORKED_EXAMPLE and UNITS_MODEL
     narrate in prose (rather than render from a table) have drifted: which
     fields exist on ThermalStandard and what discriminates them, and the
-    CostCurve-vs-FuelCurve `power_units` default asymmetry."""
+    CostCurve-vs-EnergyInputCurve `power_units` default asymmetry."""
     bundled, _ = load_domain(UNITS_WORKED_EXAMPLE_DOMAIN)
     definitions = bundled["components"]["schemas"]
     schema = resolve(bundled["components"]["schemas"][UNITS_WORKED_EXAMPLE_TYPE], definitions)
@@ -779,15 +784,15 @@ def validate_worked_example():
     core_bundled, _ = load_domain("core")
     core_defs = core_bundled["components"]["schemas"]
     cost_curve_power_units = core_defs.get("CostCurve", {}).get("properties", {}).get("power_units", {})
-    fuel_curve_power_units = core_defs.get("FuelCurve", {}).get("properties", {}).get("power_units", {})
+    energy_input_curve_power_units = core_defs.get("EnergyInputCurve", {}).get("properties", {}).get("power_units", {})
     checks += [
         (
             cost_curve_power_units.get("default") == "NATURAL_UNITS",
             "CostCurve.power_units no longer defaults to NATURAL_UNITS",
         ),
         (
-            "default" not in fuel_curve_power_units,
-            "FuelCurve.power_units unexpectedly gained a default",
+            "default" not in energy_input_curve_power_units,
+            "EnergyInputCurve.power_units unexpectedly gained a default",
         ),
     ]
     for ok, message in checks:

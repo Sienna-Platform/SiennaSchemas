@@ -80,11 +80,14 @@
       "FdbdPnts": {
         "$ref": "Core/common.json#/$defs/FdbdPnts"
       },
-      "FuelCurve": {
-        "$ref": "Core/common.json#/$defs/FuelCurve"
+      "EnergyInputCurve": {
+        "$ref": "Core/common.json#/$defs/EnergyInputCurve"
       },
-      "FuelUnit": {
-        "$ref": "Core/common.json#/$defs/FuelUnit"
+      "EnergyInputType": {
+        "$ref": "Core/common.json#/$defs/EnergyInputType"
+      },
+      "ScalarTimeSeriesReference": {
+        "$ref": "Core/common.json#/$defs/ScalarTimeSeriesReference"
       },
       "GenericOperationCost": {
         "$ref": "Core/common.json#/$defs/GenericOperationCost"
@@ -115,6 +118,9 @@
       },
       "LoadZone": {
         "$ref": "Core/Topology/LoadZone.json"
+      },
+      "HeatLossCurve": {
+        "$ref": "Core/common.json#/$defs/HeatLossCurve"
       },
       "LossCurve": {
         "$ref": "Core/common.json#/$defs/LossCurve"

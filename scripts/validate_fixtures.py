@@ -167,6 +167,16 @@ COMPONENT = {
     "hydro_power_plant_bad_unit_group_key": (
         "Operations/SupplementalAttributes/HydroPowerPlant.json", None, False,
     ),
+    "energy_input_curve_fuel_default": (
+        "Core/common.json", "/$defs/ProductionVariableCostCurve", True,
+    ),
+    "energy_input_curve_cost_time_series": (
+        "Core/common.json", "/$defs/ProductionVariableCostCurve", True,
+    ),
+    "logical_generation_unit": ("Operations/StaticInjection/LogicalGenerationUnit.json", None, True),
+    "combined_cycle_block_duct_firing": (
+        "Operations/SupplementalAttributes/CombinedCycleBlock.json", None, True,
+    ),
 }
 
 

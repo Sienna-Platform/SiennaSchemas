@@ -42,6 +42,7 @@ got/expected) and exits non-zero if any failure is found.
 """
 
 import argparse
+import functools
 import json
 import re
 import sys
@@ -154,7 +155,7 @@ COLUMN_CONVENTIONS_RELATIVE = Path("schema") / "column_conventions.json"
 
 def load_quantity_units():
     """Map quantity_kind -> set of units allowed for it (from units.json)."""
-    units = load_json(UNITS_JSON)
+    units = load_json_cached(UNITS_JSON)
     q2u = {}
     for a in units["allowed_units"]:
         q2u.setdefault(a["quantity_kind"], set()).add(a["unit"])
@@ -622,10 +623,88 @@ def validate_x_units_map(x_units, path, source_file, failures, allowed_units):
             )
 
 
+def check_unit_field(node, path, source_file, failures):
+    """Rule 14: a unit field names registered kinds and has no enum."""
+    kinds = unit_field_kinds(node)
+    if kinds is None or not all(isinstance(k, str) for k in kinds):
+        failures.append(
+            Failure(source_file, path + "/x-unit-of", "x-unit-of-shape",
+                    repr(node["x-unit-of"]), "a non-empty list of quantity kind names")
+        )
+        return
+    unknown = [k for k in kinds if k not in load_quantity_defaults()]
+    if unknown:
+        failures.append(
+            Failure(source_file, path + "/x-unit-of", "x-unit-of-quantity",
+                    unknown, "quantity kinds registered in Core/units.json")
+        )
+        return
+    if node.get("type") != "string" or "enum" in node:
+        failures.append(
+            Failure(source_file, path, "x-unit-of-enum",
+                    "enum present or not a string",
+                    "a string property with no enum: the vocabulary units of "
+                    "its kinds are its values")
+        )
+
+
+def unit_field_kinds(prop_schema):
+    """The quantity kinds a rule 14 unit field names, or None if it is not one."""
+    if not isinstance(prop_schema, dict) or "x-unit-of" not in prop_schema:
+        return None
+    kinds = prop_schema["x-unit-of"]
+    if not isinstance(kinds, list) or not kinds:
+        return None
+    return kinds
+
+
+@functools.lru_cache(maxsize=None)
+def rate_kind_exists(kind):
+    """True when a registered quantity kind has the dimension of `kind` per time."""
+    units = load_json_cached(UNITS_JSON)
+    dims = {q["name"]: q["dimension"] for q in units["quantity_kinds"]}
+    if kind not in dims:
+        return False
+    target = dict(dims[kind])
+    target["T"] = target.get("T", 0) - 1
+    target = {k: v for k, v in target.items() if v != 0}
+    return any(d == target for d in dims.values())
+
+
+def check_unit_source(name, props, path, source_file, failures):
+    """Rule 15: x-unit-from names a sibling unit field."""
+    if props is None or unit_field_kinds(props.get(name)) is None:
+        failures.append(
+            Failure(source_file, path, "x-unit-from-sibling", name,
+                    "a sibling string property that carries x-unit-of")
+        )
+
+
+def check_rate_axis(axis, props, path, source_file, failures):
+    """Rule 8, rate form: every kind of the named field has a per-time kind."""
+    if set(axis) != {"rate-of"}:
+        failures.append(
+            Failure(source_file, path, "x-curve-axes-shape", repr(axis),
+                    "a quantity kind name or {'rate-of': <unit field>}")
+        )
+        return
+    name = axis["rate-of"]
+    kinds = unit_field_kinds(props.get(name)) if props is not None else None
+    if kinds is None:
+        check_unit_source(name, props, path + "/rate-of", source_file, failures)
+        return
+    for kind in kinds:
+        if not rate_kind_exists(kind):
+            failures.append(
+                Failure(source_file, path + "/rate-of", "x-curve-axes-rate-kind",
+                        kind, "a registered quantity kind with this dimension per time")
+            )
+
+
 def check_annotations(node, path, source_file, source_path, properties_stack,
                       failures, allowed_units, col_allowed=None, prop_name=None,
                       unit_quantities=None, fd_variants=frozenset()):
-    """Walk the schema recursively enforcing rules 2, 3, 4, 5, 6, 8-13."""
+    """Walk the schema recursively enforcing rules 2, 3, 4, 5, 6, 8-15."""
     if col_allowed is None:
         col_allowed = {}
     if isinstance(node, dict):
@@ -677,8 +756,17 @@ def check_annotations(node, path, source_file, source_path, properties_stack,
             validate_x_units_map(node["x-units"], f"{path}/x-units",
                                  source_file, failures, allowed_units)
 
+        if "x-unit-of" in node:
+            check_unit_field(node, path, source_file, failures)
+
+        if "x-unit-from" in node:
+            check_unit_source(node["x-unit-from"], enclosing_props,
+                              f"{path}/x-unit-from", source_file, failures)
+
         # Rule 8: x-curve-axes names two registered quantity kinds, on a
-        # definition that has the power_units property its sentence reads.
+        # definition that has the power_units property its sentence reads. The
+        # y axis can instead be {"rate-of": <unit field>}: that field's unit
+        # per hour.
         if "x-curve-axes" in node:
             axes = node["x-curve-axes"]
             defaults = load_quantity_defaults()
@@ -689,7 +777,18 @@ def check_annotations(node, path, source_file, source_path, properties_stack,
                 )
             else:
                 for axis, quantity in sorted(axes.items()):
-                    if quantity not in defaults:
+                    if isinstance(quantity, dict) and axis == "x":
+                        failures.append(
+                            Failure(source_file, f"{path}/x-curve-axes/x",
+                                    "x-curve-axes-rate-on-x", repr(quantity),
+                                    "a quantity kind name: power_units gives the "
+                                    "x-axis basis, so only y can be a rate-of axis")
+                        )
+                    elif isinstance(quantity, dict):
+                        check_rate_axis(quantity, sibling_props,
+                                        f"{path}/x-curve-axes/{axis}",
+                                        source_file, failures)
+                    elif quantity not in defaults:
                         failures.append(
                             Failure(source_file, f"{path}/x-curve-axes/{axis}",
                                     "x-curve-axes-quantity", quantity,
@@ -938,7 +1037,9 @@ def curve_axes_sentence(node, source_path):
 
     if axes["x"] == axes["y"]:
         return f"Units: both axes per power_units — {parts(axes['x'])} ."
-    if axes["y"] in load_unit_quantities().get("pu", []):
+    if isinstance(axes["y"], dict):
+        y = f"{axes['y']['rate-of']} per hour"
+    elif axes["y"] in load_unit_quantities().get("pu", []):
         y = f"per power_units — {parts(axes['y'])}"
     else:
         y = defaults.get(axes["y"], "?")
@@ -982,6 +1083,8 @@ def units_sentence(node, source_path=None, is_form_scalar=False):
         return curve_dimension_sentence(node["x-curve-dimension"], is_form_scalar)
     if "x-curve-axes" in node:
         return curve_axes_sentence(node, source_path)
+    if "x-unit-from" in node:
+        return f"Units: per {node['x-unit-from']} ."
     if "x-units" in node and isinstance(node["x-units"], dict):
         disc = node.get("x-unit-discriminator", "value")
         parts = ", ".join(f"{k}: {v}" for k, v in node["x-units"].items())
@@ -1010,7 +1113,8 @@ def desired_description(node, source_path=None, is_form_scalar=False):
 
 def has_unit_annotation(node):
     return isinstance(node, dict) and any(
-        k in node for k in ("x-unit", "x-units", "x-curve-axes", "x-curve-dimension")
+        k in node
+        for k in ("x-unit", "x-units", "x-unit-from", "x-curve-axes", "x-curve-dimension")
     )
 
 
