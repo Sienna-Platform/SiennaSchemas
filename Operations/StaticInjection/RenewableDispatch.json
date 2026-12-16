@@ -77,8 +77,13 @@
       "x-quantity": "ReactivePower"
     },
     "power_factor_setpoint": {
-      "description": "Power factor setpoint of the unit, in [0, 1]. Units: 1.",
-      "type": "number",
+      "description": "Power factor setpoint of the unit, in [0, 1]. `null` when the source gives no setpoint. Units: 1.",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0.0,
+      "maximum": 1.0,
       "x-unit": "1",
       "x-quantity": "PowerFactor"
     },

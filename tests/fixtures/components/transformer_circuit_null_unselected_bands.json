@@ -1,0 +1,20 @@
+{
+  "id": 32,
+  "available": true,
+  "arc": 5,
+  "control_objective": "VOLTAGE",
+  "regulated_bus": 12,
+  "regulated_bus_orientation": "TO",
+  "tap_ratio_limits": {
+    "min": 0.9,
+    "max": 1.1
+  },
+  "controlled_voltage_limits": {
+    "min": 0.98,
+    "max": 1.02
+  },
+  "rating": 100.0,
+  "power_units": "NATURAL_UNITS",
+  "phase_angle_limits": null,
+  "controlled_active_power_flow_limits": null
+}

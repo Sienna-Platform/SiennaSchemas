@@ -74,24 +74,52 @@
     },
     "tap_ratio_limits": {
       "description": "Tap-ratio actuator band (PSS/E RMA/RMI) when `control_objective` moves the tap; `null` otherwise. Under the tap-moving objectives it may be omitted and then defaults to 0.9 to 1.1, PSS/E's own RMI/RMA defaults, which is why it is the one band the conditional blocks do not require. Units: 1.",
-      "$ref": "../../Core/common.json#/$defs/MinMax",
+      "anyOf": [
+        {
+          "$ref": "../../Core/common.json#/$defs/MinMax"
+        },
+        {
+          "type": "null"
+        }
+      ],
       "x-unit": "1",
       "x-quantity": "Dimensionless"
     },
     "phase_angle_limits": {
       "description": "Phase-shift actuator band (PSS/E RMA/RMI when the objective moves the angle). `null` unless `control_objective` selects it. Units: rad.",
-      "$ref": "../../Core/common.json#/$defs/MinMax",
+      "anyOf": [
+        {
+          "$ref": "../../Core/common.json#/$defs/MinMax"
+        },
+        {
+          "type": "null"
+        }
+      ],
       "x-unit": "rad"
     },
     "controlled_voltage_limits": {
       "description": "Regulated-voltage target band (PSS/E VMA/VMI), per unit of the regulated bus's base voltage. `null` unless `control_objective` selects it. Units: pu.",
-      "$ref": "../../Core/common.json#/$defs/MinMax",
+      "anyOf": [
+        {
+          "$ref": "../../Core/common.json#/$defs/MinMax"
+        },
+        {
+          "type": "null"
+        }
+      ],
       "x-unit": "pu",
       "x-quantity": "Voltage"
     },
     "controlled_reactive_power_flow_limits": {
       "description": "Regulated reactive-power-flow target band (PSS/E VMA/VMI). `null` unless `control_objective` selects it. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
-      "$ref": "../../Core/common.json#/$defs/MinMax",
+      "anyOf": [
+        {
+          "$ref": "../../Core/common.json#/$defs/MinMax"
+        },
+        {
+          "type": "null"
+        }
+      ],
       "x-unit-discriminator": "power_units",
       "x-units": {
         "NATURAL_UNITS": "MVAr",
@@ -101,7 +129,14 @@
     },
     "controlled_active_power_flow_limits": {
       "description": "Regulated active-power-flow target band (PSS/E VMA/VMI). `null` unless `control_objective` selects it. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
-      "$ref": "../../Core/common.json#/$defs/MinMax",
+      "anyOf": [
+        {
+          "$ref": "../../Core/common.json#/$defs/MinMax"
+        },
+        {
+          "type": "null"
+        }
+      ],
       "x-unit-discriminator": "power_units",
       "x-units": {
         "NATURAL_UNITS": "MW",
@@ -208,6 +243,78 @@
             "enum": [
               "FIXED",
               "VOLTAGE",
+              "VOLTAGE_DISABLED",
+              "REACTIVE_POWER_FLOW",
+              "REACTIVE_POWER_FLOW_DISABLED",
+              "CONTROL_OF_DC_LINE",
+              "CONTROL_OF_DC_LINE_DISABLED"
+            ]
+          }
+        },
+        "required": [
+          "control_objective"
+        ]
+      },
+      "then": {
+        "properties": {
+          "tap_ratio_limits": {
+            "type": "object",
+            "default": {
+              "min": 0.9,
+              "max": 1.1
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "tap_ratio_limits": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "control_objective": {
+            "enum": [
+              "ACTIVE_POWER_FLOW",
+              "ACTIVE_POWER_FLOW_DISABLED",
+              "ASYMMETRIC_ACTIVE_POWER_FLOW",
+              "ASYMMETRIC_ACTIVE_POWER_FLOW_DISABLED"
+            ]
+          }
+        },
+        "required": [
+          "control_objective"
+        ]
+      },
+      "then": {
+        "required": [
+          "phase_angle_limits"
+        ],
+        "properties": {
+          "phase_angle_limits": {
+            "type": "object"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "phase_angle_limits": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "control_objective": {
+            "enum": [
+              "FIXED",
+              "VOLTAGE",
               "VOLTAGE_DISABLED"
             ]
           }
@@ -221,15 +328,15 @@
           "controlled_voltage_limits"
         ],
         "properties": {
-          "tap_ratio_limits": {
-            "type": "object",
-            "default": {
-              "min": 0.9,
-              "max": 1.1
-            }
-          },
           "controlled_voltage_limits": {
             "type": "object"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "controlled_voltage_limits": {
+            "type": "null"
           }
         }
       }
@@ -253,15 +360,15 @@
           "controlled_reactive_power_flow_limits"
         ],
         "properties": {
-          "tap_ratio_limits": {
-            "type": "object",
-            "default": {
-              "min": 0.9,
-              "max": 1.1
-            }
-          },
           "controlled_reactive_power_flow_limits": {
             "type": "object"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "controlled_reactive_power_flow_limits": {
+            "type": "null"
           }
         }
       }
@@ -272,37 +379,7 @@
           "control_objective": {
             "enum": [
               "CONTROL_OF_DC_LINE",
-              "CONTROL_OF_DC_LINE_DISABLED"
-            ]
-          }
-        },
-        "required": [
-          "control_objective"
-        ]
-      },
-      "then": {
-        "required": [
-          "controlled_active_power_flow_limits"
-        ],
-        "properties": {
-          "tap_ratio_limits": {
-            "type": "object",
-            "default": {
-              "min": 0.9,
-              "max": 1.1
-            }
-          },
-          "controlled_active_power_flow_limits": {
-            "type": "object"
-          }
-        }
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "control_objective": {
-            "enum": [
+              "CONTROL_OF_DC_LINE_DISABLED",
               "ACTIVE_POWER_FLOW",
               "ACTIVE_POWER_FLOW_DISABLED",
               "ASYMMETRIC_ACTIVE_POWER_FLOW",
@@ -316,15 +393,18 @@
       },
       "then": {
         "required": [
-          "phase_angle_limits",
           "controlled_active_power_flow_limits"
         ],
         "properties": {
-          "phase_angle_limits": {
-            "type": "object"
-          },
           "controlled_active_power_flow_limits": {
             "type": "object"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "controlled_active_power_flow_limits": {
+            "type": "null"
           }
         }
       }

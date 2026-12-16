@@ -72,7 +72,7 @@
       "$ref": "../../Core/common.json#/$defs/CurrentLossCurve"
     },
     "dc_control": {
-      "description": "DC-side control mode of the converter. `UNDEFINED` when the input data gives no mode; then no mode-selected setpoint is required.",
+      "description": "DC-side control mode of the converter. `UNDEFINED` when the input data gives no mode; then no mode-selected setpoint is required. Under `DC_VOLTAGE` and `DC_VOLTAGE_DROOP`, the DC voltage target is the `voltage_setpoint` of `dc_bus`.",
       "$ref": "../../Operations/common.json#/$defs/VSCDCControlModes"
     },
     "ac_control": {

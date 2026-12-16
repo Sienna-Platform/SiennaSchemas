@@ -32,8 +32,15 @@
       ]
     },
     "reactive_power_range_limits": {
-      "description": "Regulated reactive-power band as a fraction of the regulated device's reactive power range, the plant, converter or FACTS device at the regulated bus; 0.2 to 0.8 means 20 to 80 percent of that device's Qmin-to-Qmax span. Omit unless `control_mode` selects it. Units: 1.",
-      "$ref": "../../Core/common.json#/$defs/MinMax",
+      "description": "Regulated reactive-power band as a fraction of the regulated device's reactive power range, the plant, converter or FACTS device at the regulated bus; 0.2 to 0.8 means 20 to 80 percent of that device's Qmin-to-Qmax span. `null` unless `control_mode` selects it. Units: 1.",
+      "anyOf": [
+        {
+          "$ref": "../../Core/common.json#/$defs/MinMax"
+        },
+        {
+          "type": "null"
+        }
+      ],
       "x-unit": "1",
       "x-quantity": "Fraction"
     },
@@ -152,6 +159,13 @@
         "properties": {
           "reactive_power_range_limits": {
             "type": "object"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "reactive_power_range_limits": {
+            "type": "null"
           }
         }
       }

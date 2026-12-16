@@ -92,16 +92,18 @@ This project is pre-1.0; any release may change schemas incompatibly.
   `remote_regulated_bus` and `dynamic_injector` are removed; each member carries its own.
   `base_power`, `power_units` and `interconnection_impedance` are also removed.
 - **Breaking:** `active_power` and `reactive_power` are renamed `active_power_setpoint` and
-  `reactive_power_setpoint` on `ThermalStandard`, `ThermalMultiStart`, `LogicalGenerationUnit`,
-  `HydroDispatch`, `HydroTurbine`, `HydroPumpTurbine`, `RenewableDispatch`,
-  `RenewableNonDispatch`, `EnergyReservoirStorage` and `Source`.
-  `SynchronousCondenser.reactive_power` is renamed `reactive_power_setpoint`, and
-  `HydroPumpTurbine.active_power_pump` is renamed `active_power_pump_setpoint`. The injection
-  setpoints are required and nullable: `null` means that the source gives no setpoint. The
-  `Source` setpoints have no `0.0` default.
+  `reactive_power_setpoint` on `ThermalStandard`, `ThermalMultiStart`, `HydroDispatch`,
+  `HydroTurbine`, `HydroPumpTurbine`, `RenewableDispatch`, `RenewableNonDispatch`,
+  `EnergyReservoirStorage` and `Source`. `LogicalGenerationUnit` has the same two setpoints.
+  `SynchronousCondenser.reactive_power` is renamed `reactive_power_setpoint`. The active and
+  reactive power setpoints are required and nullable: `null` means that the source gives no
+  setpoint. The `Source` setpoints have no `0.0` default.
+  `HydroPumpTurbine.active_power_pump` is renamed `active_power_pump_setpoint`, an optional
+  number with a `0.0` default.
 - **Breaking:** Setpoint field changes:
   - `RenewableDispatch.power_factor` and `RenewableNonDispatch.power_factor` are
-    `power_factor_setpoint`.
+    `power_factor_setpoint`, now nullable like the other injection setpoints and limited to
+    [0, 1].
   - `DCBus.magnitude` is `voltage_setpoint`, now nullable: `null` when no device regulates the
     DC voltage of the bus. `voltage_setpoint` and `voltage_limits` are in kV, not per unit,
     like the voltages of the other HVDC components.
@@ -122,6 +124,12 @@ This project is pre-1.0; any release may change schemas incompatibly.
 - **Breaking:** The mode-selected setpoints of `TwoTerminalLCCLine`, `TwoTerminalVSCLine` and
   `InterconnectingConverter` must be `null` or absent when the control mode does not select
   them. A document that sets a value for an unselected setpoint no longer validates.
+- **Breaking:** The mode-selected bands follow the same rule as the setpoints. The
+  `TransformerCircuit` bands (`tap_ratio_limits`, `phase_angle_limits`,
+  `controlled_voltage_limits`, `controlled_reactive_power_flow_limits` and
+  `controlled_active_power_flow_limits`), `SwitchedAdmittance.voltage_limits` and
+  `reactive_power_range_limits`, and `SynchronousCondenser.reactive_power_range_limits` are
+  nullable. Each band must be `null` or absent when the control mode does not select it.
 - The descriptions of `ACBus.voltage_setpoint`, the load demands, and the transformer and LCC
   taps separate the input values from the solved outputs.
 

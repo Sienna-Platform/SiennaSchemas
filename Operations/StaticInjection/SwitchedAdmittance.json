@@ -65,13 +65,27 @@
     },
     "voltage_limits": {
       "description": "Regulated-voltage band (PSS/E VSWLO/VSWHI) at the regulated bus, per unit of its base voltage. `null` unless `control_mode` selects it. Units: pu.",
-      "$ref": "../../Core/common.json#/$defs/MinMax",
+      "anyOf": [
+        {
+          "$ref": "../../Core/common.json#/$defs/MinMax"
+        },
+        {
+          "type": "null"
+        }
+      ],
       "x-unit": "pu",
       "x-quantity": "Voltage"
     },
     "reactive_power_range_limits": {
       "description": "Regulated reactive-power band (PSS/E VSWLO/VSWHI) as a fraction of the regulated device's reactive power range, the plant, converter or FACTS shunt at the regulated bus; 0.2 to 0.8 means 20 to 80 percent of that device's Qmin-to-Qmax span. `null` unless `control_mode` selects it. Units: 1.",
-      "$ref": "../../Core/common.json#/$defs/MinMax",
+      "anyOf": [
+        {
+          "$ref": "../../Core/common.json#/$defs/MinMax"
+        },
+        {
+          "type": "null"
+        }
+      ],
       "x-unit": "1",
       "x-quantity": "Fraction"
     },
@@ -145,6 +159,13 @@
             "type": "object"
           }
         }
+      },
+      "else": {
+        "properties": {
+          "voltage_limits": {
+            "type": "null"
+          }
+        }
       }
     },
     {
@@ -170,6 +191,13 @@
         "properties": {
           "reactive_power_range_limits": {
             "type": "object"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "reactive_power_range_limits": {
+            "type": "null"
           }
         }
       }

@@ -167,6 +167,24 @@ COMPONENT = {
     "transformer_circuit_remote_regulated": (
         "Operations/Branch/TransformerCircuit.json", None, True,
     ),
+    "transformer_circuit_unselected_band": (
+        "Operations/Branch/TransformerCircuit.json", None, False,
+    ),
+    "transformer_circuit_null_unselected_bands": (
+        "Operations/Branch/TransformerCircuit.json", None, True,
+    ),
+    "transformer_circuit_active_flow": (
+        "Operations/Branch/TransformerCircuit.json", None, True,
+    ),
+    "transformer_circuit_active_flow_with_tap_band": (
+        "Operations/Branch/TransformerCircuit.json", None, False,
+    ),
+    "switched_shunt_fixed_with_voltage_band": (
+        "Operations/StaticInjection/SwitchedAdmittance.json", None, False,
+    ),
+    "synchronous_condenser_voltage_with_reactive_band": (
+        "Operations/StaticInjection/SynchronousCondenser.json", None, False,
+    ),
     "transformer_circuit_unknown_orientation": (
         "Operations/Branch/TransformerCircuit.json", None, False,
     ),
