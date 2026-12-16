@@ -1,0 +1,20 @@
+{
+  "id": 34,
+  "available": true,
+  "arc": 5,
+  "control_objective": "ACTIVE_POWER_FLOW",
+  "rating": 100.0,
+  "power_units": "NATURAL_UNITS",
+  "phase_angle_limits": {
+    "min": -0.5,
+    "max": 0.5
+  },
+  "controlled_active_power_flow_limits": {
+    "min": 90.0,
+    "max": 110.0
+  },
+  "tap_ratio_limits": {
+    "min": 0.9,
+    "max": 1.1
+  }
+}

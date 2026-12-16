@@ -221,6 +221,9 @@
       "SwitchedAdmittanceControlMode": {
         "$ref": "Operations/common.json#/$defs/SwitchedAdmittanceControlMode"
       },
+      "SynchronousCondenserControlMode": {
+        "$ref": "Operations/common.json#/$defs/SynchronousCondenserControlMode"
+      },
       "ReserveDirection": {
         "$ref": "Operations/common.json#/$defs/ReserveDirection"
       },

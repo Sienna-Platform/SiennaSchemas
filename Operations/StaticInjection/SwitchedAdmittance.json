@@ -51,7 +51,7 @@
       "x-quantity": "Susceptance"
     },
     "admittance_setting": {
-      "description": "As-set switched shunt admittance (PSS/E BINIT). In `FIXED` mode it is the locked value; in the control modes it is the start position. `null` only when the source gives no as-set value; the start position is then `number_engaged` * `Y_increase`. The solved admittance is an output. Units: per admittance_units — NATURAL_UNITS: S, COMPONENT_MVAR: MVAr .",
+      "description": "As-set switched shunt admittance (PSS/E BINIT). In `FIXED` mode it is the locked value and must not be null; in the control modes it is the start position. `null` only when the source gives no as-set value; the start position is then `number_engaged` * `Y_increase`. The solved admittance is an output. Units: per admittance_units — NATURAL_UNITS: S, COMPONENT_MVAR: MVAr .",
       "type": [
         "number",
         "null"
@@ -65,13 +65,27 @@
     },
     "voltage_limits": {
       "description": "Regulated-voltage band (PSS/E VSWLO/VSWHI) at the regulated bus, per unit of its base voltage. `null` unless `control_mode` selects it. Units: pu.",
-      "$ref": "../../Core/common.json#/$defs/MinMax",
+      "anyOf": [
+        {
+          "$ref": "../../Core/common.json#/$defs/MinMax"
+        },
+        {
+          "type": "null"
+        }
+      ],
       "x-unit": "pu",
       "x-quantity": "Voltage"
     },
     "reactive_power_range_limits": {
       "description": "Regulated reactive-power band (PSS/E VSWLO/VSWHI) as a fraction of the regulated device's reactive power range, the plant, converter or FACTS shunt at the regulated bus; 0.2 to 0.8 means 20 to 80 percent of that device's Qmin-to-Qmax span. `null` unless `control_mode` selects it. Units: 1.",
-      "$ref": "../../Core/common.json#/$defs/MinMax",
+      "anyOf": [
+        {
+          "$ref": "../../Core/common.json#/$defs/MinMax"
+        },
+        {
+          "type": "null"
+        }
+      ],
       "x-unit": "1",
       "x-quantity": "Fraction"
     },
@@ -110,6 +124,22 @@
       "if": {
         "properties": {
           "control_mode": {
+            "const": "FIXED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "admittance_setting": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "control_mode": {
             "enum": [
               "DISCRETE_VOLTAGE",
               "CONTINUOUS_VOLTAGE"
@@ -127,6 +157,13 @@
         "properties": {
           "voltage_limits": {
             "type": "object"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "voltage_limits": {
+            "type": "null"
           }
         }
       }
@@ -154,6 +191,13 @@
         "properties": {
           "reactive_power_range_limits": {
             "type": "object"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "reactive_power_range_limits": {
+            "type": "null"
           }
         }
       }

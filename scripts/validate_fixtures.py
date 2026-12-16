@@ -149,8 +149,41 @@ COMPONENT = {
     "synchronous_condenser_regulated_bus_name": (
         "Operations/StaticInjection/SynchronousCondenser.json", None, False,
     ),
+    "synchronous_condenser_fixed_null_setpoint": (
+        "Operations/StaticInjection/SynchronousCondenser.json", None, False,
+    ),
+    "synchronous_condenser_reactive_plant": (
+        "Operations/StaticInjection/SynchronousCondenser.json", None, True,
+    ),
+    "switched_shunt_fixed": (
+        "Operations/StaticInjection/SwitchedAdmittance.json", None, True,
+    ),
+    "switched_shunt_fixed_null_setting": (
+        "Operations/StaticInjection/SwitchedAdmittance.json", None, False,
+    ),
+    "switched_shunt_default_mode_null_setting": (
+        "Operations/StaticInjection/SwitchedAdmittance.json", None, False,
+    ),
     "transformer_circuit_remote_regulated": (
         "Operations/Branch/TransformerCircuit.json", None, True,
+    ),
+    "transformer_circuit_unselected_band": (
+        "Operations/Branch/TransformerCircuit.json", None, False,
+    ),
+    "transformer_circuit_null_unselected_bands": (
+        "Operations/Branch/TransformerCircuit.json", None, True,
+    ),
+    "transformer_circuit_active_flow": (
+        "Operations/Branch/TransformerCircuit.json", None, True,
+    ),
+    "transformer_circuit_active_flow_with_tap_band": (
+        "Operations/Branch/TransformerCircuit.json", None, False,
+    ),
+    "switched_shunt_fixed_with_voltage_band": (
+        "Operations/StaticInjection/SwitchedAdmittance.json", None, False,
+    ),
+    "synchronous_condenser_voltage_with_reactive_band": (
+        "Operations/StaticInjection/SynchronousCondenser.json", None, False,
     ),
     "transformer_circuit_unknown_orientation": (
         "Operations/Branch/TransformerCircuit.json", None, False,
@@ -301,7 +334,7 @@ def check_dynamics(validator, failures):
 
     def static_row(doc):
         return {"available": True, "bus": 1, "active_power_setpoint": 50.0, "reactive_power_setpoint": 0.0, "rating": 60.0,
-                "prime_mover_type": "PVe", "power_factor": 1.0,
+                "prime_mover_type": "PVe", "power_factor_setpoint": 1.0,
                 "operation_cost": {"cost_type": "RENEWABLE", "variable_operation_cost": static(doc)[
                     "operation_cost"]["variable_operation_cost"]},
                 "base_power": 100.0, "power_units": "NATURAL_UNITS"}

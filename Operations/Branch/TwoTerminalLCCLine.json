@@ -134,7 +134,7 @@
       "x-quantity": "Dimensionless"
     },
     "rectifier_tap_setting": {
-      "description": "Rectifier transformer tap as set. A solve uses it as the start position; the solved tap is an output. Units: 1.",
+      "description": "Rectifier transformer tap. A solve uses it as the start position; the solved tap is an output. Units: 1.",
       "default": 1.0,
       "type": "number",
       "x-unit": "1",
@@ -172,7 +172,7 @@
       "x-quantity": "Dimensionless"
     },
     "inverter_tap_setting": {
-      "description": "Inverter transformer tap as set. A solve uses it as the start position; the solved tap is an output. Units: 1.",
+      "description": "Inverter transformer tap. A solve uses it as the start position; the solved tap is an output. Units: 1.",
       "default": 1.0,
       "type": "number",
       "x-unit": "1",
@@ -339,6 +339,13 @@
             "type": "number"
           }
         }
+      },
+      "else": {
+        "properties": {
+          "power_transfer_setpoint": {
+            "type": "null"
+          }
+        }
       }
     },
     {
@@ -359,6 +366,13 @@
         "properties": {
           "current_transfer_setpoint": {
             "type": "number"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "current_transfer_setpoint": {
+            "type": "null"
           }
         }
       }

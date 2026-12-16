@@ -36,9 +36,11 @@
       "x-quantity": "Conductance"
     },
     "reactive_power_setpoint_from": {
-      "description": "Reactive power setpoint of the `from` converter, injected into the `from` bus. Used when `ac_control_from` is `AC_REACTIVE_POWER`; ignored otherwise. The solved reactive power is an output. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
-      "default": 0.0,
-      "type": "number",
+      "description": "Reactive power setpoint of the `from` converter, injected into the `from` bus. Required when `ac_control_from` is `AC_REACTIVE_POWER`; `null` otherwise. The solved reactive power is an output. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
+      "type": [
+        "number",
+        "null"
+      ],
       "x-unit-discriminator": "power_units",
       "x-units": {
         "NATURAL_UNITS": "MVAr",
@@ -47,11 +49,11 @@
       "x-quantity": "ReactivePower"
     },
     "dc_control_from": {
-      "description": "DC-side control mode of the `from` converter. No default: an in-service converter always controls something on each side, so the mode is supplied explicitly.",
+      "description": "DC-side control mode of the `from` converter. `UNDEFINED` when the input data gives no mode; then no mode-selected setpoint is required.",
       "$ref": "../../Operations/common.json#/$defs/VSCDCControlModes"
     },
     "ac_control_from": {
-      "description": "AC-side control mode of the `from` converter. No default: an in-service converter always controls something on each side, so the mode is supplied explicitly.",
+      "description": "AC-side control mode of the `from` converter. `UNDEFINED` when the input data gives no mode; then no mode-selected setpoint is required.",
       "$ref": "../../Operations/common.json#/$defs/VSCACControlModes"
     },
     "dc_power_setpoint_from": {
@@ -160,9 +162,11 @@
       "x-unit": "kV/MW"
     },
     "reactive_power_setpoint_to": {
-      "description": "Reactive power setpoint of the `to` converter, injected into the `to` bus. Used when `ac_control_to` is `AC_REACTIVE_POWER`; ignored otherwise. The solved reactive power is an output. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
-      "default": 0.0,
-      "type": "number",
+      "description": "Reactive power setpoint of the `to` converter, injected into the `to` bus. Required when `ac_control_to` is `AC_REACTIVE_POWER`; `null` otherwise. The solved reactive power is an output. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
+      "type": [
+        "number",
+        "null"
+      ],
       "x-unit-discriminator": "power_units",
       "x-units": {
         "NATURAL_UNITS": "MVAr",
@@ -171,11 +175,11 @@
       "x-quantity": "ReactivePower"
     },
     "dc_control_to": {
-      "description": "DC-side control mode of the `to` converter. No default: an in-service converter always controls something on each side, so the mode is supplied explicitly.",
+      "description": "DC-side control mode of the `to` converter. `UNDEFINED` when the input data gives no mode; then no mode-selected setpoint is required.",
       "$ref": "../../Operations/common.json#/$defs/VSCDCControlModes"
     },
     "ac_control_to": {
-      "description": "AC-side control mode of the `to` converter. No default: an in-service converter always controls something on each side, so the mode is supplied explicitly.",
+      "description": "AC-side control mode of the `to` converter. `UNDEFINED` when the input data gives no mode; then no mode-selected setpoint is required.",
       "$ref": "../../Operations/common.json#/$defs/VSCACControlModes"
     },
     "dc_power_setpoint_to": {
@@ -332,7 +336,11 @@
     "arc",
     "rating",
     "base_power",
-    "power_units"
+    "power_units",
+    "dc_control_from",
+    "ac_control_from",
+    "dc_control_to",
+    "ac_control_to"
   ],
   "title": "TwoTerminalVSCLine",
   "type": "object",
@@ -355,6 +363,13 @@
         "properties": {
           "dc_power_setpoint_from": {
             "type": "number"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "dc_power_setpoint_from": {
+            "type": "null"
           }
         }
       }
@@ -382,6 +397,13 @@
             "type": "number"
           }
         }
+      },
+      "else": {
+        "properties": {
+          "dc_voltage_setpoint_from": {
+            "type": "null"
+          }
+        }
       }
     },
     {
@@ -404,6 +426,42 @@
             "type": "number"
           }
         }
+      },
+      "else": {
+        "properties": {
+          "power_factor_setpoint_from": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "ac_control_from": {
+            "const": "AC_REACTIVE_POWER"
+          }
+        },
+        "required": [
+          "ac_control_from"
+        ]
+      },
+      "then": {
+        "required": [
+          "reactive_power_setpoint_from"
+        ],
+        "properties": {
+          "reactive_power_setpoint_from": {
+            "type": "number"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "reactive_power_setpoint_from": {
+            "type": "null"
+          }
+        }
       }
     },
     {
@@ -424,6 +482,13 @@
         "properties": {
           "dc_power_setpoint_to": {
             "type": "number"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "dc_power_setpoint_to": {
+            "type": "null"
           }
         }
       }
@@ -451,6 +516,13 @@
             "type": "number"
           }
         }
+      },
+      "else": {
+        "properties": {
+          "dc_voltage_setpoint_to": {
+            "type": "null"
+          }
+        }
       }
     },
     {
@@ -471,6 +543,42 @@
         "properties": {
           "power_factor_setpoint_to": {
             "type": "number"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "power_factor_setpoint_to": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "ac_control_to": {
+            "const": "AC_REACTIVE_POWER"
+          }
+        },
+        "required": [
+          "ac_control_to"
+        ]
+      },
+      "then": {
+        "required": [
+          "reactive_power_setpoint_to"
+        ],
+        "properties": {
+          "reactive_power_setpoint_to": {
+            "type": "number"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "reactive_power_setpoint_to": {
+            "type": "null"
           }
         }
       }
