@@ -7,6 +7,13 @@ This project is pre-1.0; any release may change schemas incompatibly.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-17
+
+0.6.0 starts a new compatibility line. Documents written at 0.5.x do not read at 0.6.0;
+regenerate them with a current producer, including cached test systems. The input schemas no
+longer carry solved power flow state, setpoints are separate from solved outputs, `FuelCurve`
+is now `EnergyInputCurve`, and `HybridPowerPlant` replaces `HybridSystem`.
+
 ### Added
 
 - `HydroPowerPlant.unit_group_map`
@@ -411,7 +418,8 @@ renders vendor extensions, so it is the only channel that survives into generate
 - **The unit-quantity pairing rule needs a SiennaGridDB checkout** and skips silently without
   one, so a green CI run is not evidence that it holds.
 
-[Unreleased]: https://github.com/Sienna-Platform/SiennaSchemas/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/Sienna-Platform/SiennaSchemas/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/Sienna-Platform/SiennaSchemas/releases/tag/v0.6.0
 [0.5.0]: https://github.com/Sienna-Platform/SiennaSchemas/releases/tag/v0.5.0
 [0.4.0]: https://github.com/Sienna-Platform/SiennaSchemas/releases/tag/v0.4.0
 [0.3.0]: https://github.com/Sienna-Platform/SiennaSchemas/releases/tag/v0.3.0
