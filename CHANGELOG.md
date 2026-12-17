@@ -132,6 +132,8 @@ This project is pre-1.0; any release may change schemas incompatibly.
   nullable. Each band must be `null` or absent when the control mode does not select it.
 - The descriptions of `ACBus.voltage_setpoint`, the load demands, and the transformer and LCC
   taps separate the input values from the solved outputs.
+- **Breaking:** The `inflow`, `outflow` and `spillage_limits` of a `HEAD` `HydroReservoir` are in
+  `m3/s`, not `m/s`, like the two volume types. The level fields stay in `m`.
 
 ## [0.5.0] - 2026-11-13
 
