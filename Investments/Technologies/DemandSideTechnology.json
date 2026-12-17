@@ -53,9 +53,9 @@
       "x-quantity": "Fraction"
     },
     "ramp_limits": {
-      "description": "Maximum decrease and increase in consumption between operation periods. Units: MW/min.",
+      "description": "Maximum increase and decrease in consumption per minute, as fractions of installed capacity. Units: pu/min.",
       "$ref": "../../Core/common.json#/$defs/UpDown",
-      "x-unit": "MW/min"
+      "x-unit": "pu/min"
     },
     "technology_efficiency": {
       "description": "Electricity consumed per unit of product. Ex: MWh per tonne of hydrogen for electrolyzers. Units: 1.",
