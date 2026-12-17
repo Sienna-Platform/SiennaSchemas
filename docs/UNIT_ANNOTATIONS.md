@@ -276,7 +276,7 @@ Format:
   the sentence terminates with a space + period. Example:
 
   ```
-  Units: per level_data_type — USABLE_VOLUME: m3/s, TOTAL_VOLUME: m3/s, HEAD: m/s, ENERGY: MW .
+  Units: per level_data_type — USABLE_VOLUME: m3/s, TOTAL_VOLUME: m3/s, HEAD: m3/s, ENERGY: MW .
   ```
 
 `scripts/validate_units.py --fix-descriptions` applies this **idempotently**: it

@@ -36,13 +36,13 @@
       "description": "Units: per level_data_type — USABLE_VOLUME: m3, TOTAL_VOLUME: m3, HEAD: m, ENERGY: MWh ."
     },
     "spillage_limits": {
-      "description": "in psy5 a required param with an option to be nothing. Units: per level_data_type — USABLE_VOLUME: m3/s, TOTAL_VOLUME: m3/s, HEAD: m/s, ENERGY: MW .",
+      "description": "in psy5 a required param with an option to be nothing. Units: per level_data_type — USABLE_VOLUME: m3/s, TOTAL_VOLUME: m3/s, HEAD: m3/s, ENERGY: MW .",
       "$ref": "../../Core/common.json#/$defs/MinMax",
       "x-unit-discriminator": "level_data_type",
       "x-units": {
         "USABLE_VOLUME": "m3/s",
         "TOTAL_VOLUME": "m3/s",
-        "HEAD": "m/s",
+        "HEAD": "m3/s",
         "ENERGY": "MW"
       }
     },
@@ -52,10 +52,10 @@
       "x-units": {
         "USABLE_VOLUME": "m3/s",
         "TOTAL_VOLUME": "m3/s",
-        "HEAD": "m/s",
+        "HEAD": "m3/s",
         "ENERGY": "MW"
       },
-      "description": "Units: per level_data_type — USABLE_VOLUME: m3/s, TOTAL_VOLUME: m3/s, HEAD: m/s, ENERGY: MW ."
+      "description": "Units: per level_data_type — USABLE_VOLUME: m3/s, TOTAL_VOLUME: m3/s, HEAD: m3/s, ENERGY: MW ."
     },
     "outflow": {
       "type": "number",
@@ -63,10 +63,10 @@
       "x-units": {
         "USABLE_VOLUME": "m3/s",
         "TOTAL_VOLUME": "m3/s",
-        "HEAD": "m/s",
+        "HEAD": "m3/s",
         "ENERGY": "MW"
       },
-      "description": "Units: per level_data_type — USABLE_VOLUME: m3/s, TOTAL_VOLUME: m3/s, HEAD: m/s, ENERGY: MW ."
+      "description": "Units: per level_data_type — USABLE_VOLUME: m3/s, TOTAL_VOLUME: m3/s, HEAD: m3/s, ENERGY: MW ."
     },
     "level_targets": {
       "description": "in psy5 a required param with an option to be nothing. Units: per level_data_type — USABLE_VOLUME: m3, TOTAL_VOLUME: m3, HEAD: m, ENERGY: MWh .",
