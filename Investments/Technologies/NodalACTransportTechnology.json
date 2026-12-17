@@ -15,7 +15,7 @@
       "type": "boolean"
     },
     "power_systems_type": {
-      "description": "Corresponding type to be used in PCM modeling.",
+      "description": "Name of the operations component type that corresponds to this technology.",
       "type": "string"
     },
     "start_node": {
@@ -49,7 +49,7 @@
       "x-unit": "kV"
     },
     "unit_size": {
-      "description": "Used for integer investment decisions. Represents the rating capacity of individual new lines. Units: MW.",
+      "description": "Represents the rating capacity of individual new lines. Units: MW.",
       "type": "number",
       "default": 0.0,
       "x-unit": "MW"

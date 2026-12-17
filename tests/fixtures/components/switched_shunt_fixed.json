@@ -1,0 +1,8 @@
+{
+  "id": 13,
+  "name": "switched_shunt_fixed",
+  "available": true,
+  "bus": 3,
+  "control_mode": "FIXED",
+  "admittance_setting": 0.5
+}

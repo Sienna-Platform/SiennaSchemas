@@ -3,17 +3,20 @@
   "description": "Shared enum definitions used only by Operations-domain components (never Investments or Dynamics). Domain-agnostic shared types remain in Core/common.json.",
   "$defs": {
     "VSCACControlModes": {
-      "description": "AC-side control mode of a voltage-source-converter (VSC) terminal. AC_REACTIVE_POWER: converter controls reactive power / fixed power factor. AC_VOLTAGE: converter holds the voltage magnitude of its regulated AC bus at the `voltage_setpoint` of that bus.",
+      "description": "AC-side control mode of a voltage-source-converter (VSC) terminal. UNDEFINED: the input data gives no mode, and no mode-selected setpoint is required. AC_REACTIVE_POWER: converter holds its reactive power injection at its reactive power setpoint. AC_POWER_FACTOR: converter holds the power factor of its AC injection at its power factor setpoint. AC_VOLTAGE: converter holds the voltage magnitude of its regulated AC bus at the `voltage_setpoint` of that bus.",
       "enum": [
+        "UNDEFINED",
         "AC_REACTIVE_POWER",
+        "AC_POWER_FACTOR",
         "AC_VOLTAGE"
       ],
       "title": "VSCACControlModes",
       "type": "string"
     },
     "VSCDCControlModes": {
-      "description": "DC-side control mode of a voltage-source-converter (VSC) terminal. DC_POWER: converter controls active power transferred to the DC side. DC_VOLTAGE: converter controls the DC-side voltage. DC_VOLTAGE_DROOP: P-Vdc droop, V_dc = dc_setpoint - droop_gain * P_c.",
+      "description": "DC-side control mode of a voltage-source-converter (VSC) terminal. UNDEFINED: the input data gives no mode, and no mode-selected setpoint is required. DC_POWER: converter controls active power transferred to the DC side. DC_VOLTAGE: converter controls the DC-side voltage. DC_VOLTAGE_DROOP: P-Vdc droop, V_dc = dc_setpoint - droop_gain * P_c.",
       "enum": [
+        "UNDEFINED",
         "DC_POWER",
         "DC_VOLTAGE",
         "DC_VOLTAGE_DROOP"
@@ -56,6 +59,19 @@
       "title": "SwitchedAdmittanceControlMode",
       "type": "string"
     },
+    "SynchronousCondenserControlMode": {
+      "description": "Control mode of a synchronous condenser. `UNDEFINED` leaves the mode unspecified; `FIXED` holds the reactive power at `reactive_power_setpoint`. `VOLTAGE` holds the voltage magnitude of the regulated bus at the `voltage_setpoint` of that bus. `REACTIVE_PLANT`, `REACTIVE_VSC` and `REACTIVE_FACTS` regulate a plant's, a voltage-source-converter terminal's, or a FACTS device's reactive quantity at the regulated bus and use `reactive_power_range_limits`.",
+      "enum": [
+        "UNDEFINED",
+        "FIXED",
+        "VOLTAGE",
+        "REACTIVE_PLANT",
+        "REACTIVE_VSC",
+        "REACTIVE_FACTS"
+      ],
+      "title": "SynchronousCondenserControlMode",
+      "type": "string"
+    },
     "CombinedCycleConfiguration": {
       "description": "Shaft and turbine arrangement of a combined cycle plant: a single shaft carrying one combustion and one steam turbine, separate shafts for the two, two or three combustion turbines feeding one steam turbine, or `Other` for any arrangement outside these.",
       "enum": [
@@ -67,6 +83,31 @@
       ],
       "title": "CombinedCycleConfiguration",
       "type": "string"
+    },
+    "DuctFiring": {
+      "description": "Duct firing of one steam turbine of a combined cycle block: the extra output the turbine makes from fuel burned in the duct burners of the HRSGs that feed it, and that fuel's cost.",
+      "properties": {
+        "unit_id": {
+          "type": "integer",
+          "description": "ID of the steam turbine (CA) unit of the block this duct firing belongs to."
+        },
+        "active_power_limits": {
+          "description": "Minimum and maximum extra output of the steam turbine from duct firing. Units: MW.",
+          "$ref": "../Core/common.json#/$defs/MinMax",
+          "x-unit": "MW"
+        },
+        "energy_input_curve": {
+          "description": "Duct fuel against the extra output, with the fuel price.",
+          "$ref": "../Core/common.json#/$defs/EnergyInputCurve"
+        }
+      },
+      "required": [
+        "unit_id",
+        "active_power_limits",
+        "energy_input_curve"
+      ],
+      "title": "DuctFiring",
+      "type": "object"
     },
     "ReserveDirection": {
       "description": "Direction a reserve product is procured in. `UP` increases generation or reduces load when demand exceeds its expected level; `DOWN` decreases generation or increases load when demand falls below it; `SYMMETRIC` procures the same quantity in both directions. Upstream this distinction is a type parameter on the reserve; here it is flattened into a property.",
@@ -136,7 +177,7 @@
       "type": "string"
     },
     "LoadConformity": {
-      "description": "WECC classification of how a load tracks voltage and frequency variation, used in dynamic studies to decide how it is modeled during a disturbance. `CONFORMING` responds predictably and follows standard load modeling practice; `NON_CONFORMING` does not, as with a constant power load or one behind a complex control system; `UNDEFINED` leaves the classification unstated.",
+      "description": "WECC classification of how a load tracks voltage and frequency variation. `CONFORMING` responds predictably and follows standard load modeling practice; `NON_CONFORMING` does not, as with a constant power load or one behind a complex control system; `UNDEFINED` leaves the classification unstated.",
       "enum": [
         "NON_CONFORMING",
         "CONFORMING",

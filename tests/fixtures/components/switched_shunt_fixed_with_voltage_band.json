@@ -1,0 +1,12 @@
+{
+  "id": 14,
+  "name": "switched_shunt_fixed",
+  "available": true,
+  "bus": 3,
+  "control_mode": "FIXED",
+  "admittance_setting": 0.5,
+  "voltage_limits": {
+    "min": 0.98,
+    "max": 1.02
+  }
+}

@@ -11,7 +11,7 @@
       "type": "string"
     },
     "available": {
-      "description": "Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`). Unavailable components are excluded during simulations.",
+      "description": "Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).",
       "type": "boolean"
     },
     "status": {
@@ -35,9 +35,12 @@
         "null"
       ]
     },
-    "active_power": {
-      "description": "Initial active power set point of the unit. For power flow, this is the steady state operating point of the system. For production cost modeling, this may or may not be used as the initial starting point for the solver, depending on the solver used. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
-      "type": "number",
+    "active_power_setpoint": {
+      "description": "Active power dispatch setpoint. `null` when the source gives no setpoint. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
+      "type": [
+        "number",
+        "null"
+      ],
       "x-unit-discriminator": "power_units",
       "x-units": {
         "NATURAL_UNITS": "MW",
@@ -45,9 +48,12 @@
       },
       "x-quantity": "ActivePower"
     },
-    "reactive_power": {
-      "description": "Initial reactive power set point of the unit. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
-      "type": "number",
+    "reactive_power_setpoint": {
+      "description": "Reactive power setpoint of the device. `null` when the source gives no setpoint. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
+      "type": [
+        "number",
+        "null"
+      ],
       "x-unit-discriminator": "power_units",
       "x-units": {
         "NATURAL_UNITS": "MVAr",
@@ -186,8 +192,8 @@
     "available",
     "status",
     "bus",
-    "active_power",
-    "reactive_power",
+    "active_power_setpoint",
+    "reactive_power_setpoint",
     "rating",
     "prime_mover_type",
     "fuel",

@@ -1,0 +1,7 @@
+{
+  "id": 13,
+  "name": "switched_shunt_default_mode_without_setting",
+  "available": true,
+  "bus": 3,
+  "admittance_setting": null
+}

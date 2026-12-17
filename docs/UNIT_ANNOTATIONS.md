@@ -38,7 +38,7 @@ on the recorded base rather than a fixed factor). Branch impedance is one of two
 discriminated storage options in the downstream registry: GridDB stores each branch
 parameter in either per-unit or natural units and records which per row via
 `transmission_lines.parameter_units` (`COMPONENT_BASE` → `pu`; `NATURAL_UNITS` → `ohm`/`S`).
-HVDC components (`TModelHVDCLine`, `TwoTerminalLCCLine`, `TwoTerminalVSCLine`,
+HVDC components (`DCBus`, `TModelHVDCLine`, `TwoTerminalLCCLine`, `TwoTerminalVSCLine`,
 `InterconnectingConverter`) are excluded: their impedance, voltage, and voltage-droop
 fields are natural units only, because no conventional DC base voltage exists to
 per-unitize them against.
@@ -58,7 +58,7 @@ value. Use it when `"pu"` is on a device/local base rather than the system
 base — for example a bus voltage in per-unit of its own `base_voltage`.
 
 ```json
-"magnitude":    { "type": "number", "x-unit": "pu", "x-unit-base": "base_voltage" },
+"voltage_setpoint": { "type": "number", "x-unit": "pu", "x-unit-base": "base_voltage" },
 "base_voltage": { "type": "number", "x-unit": "kV" }
 ```
 
@@ -119,6 +119,48 @@ quantity, each nullable, with the mode selecting which one is populated (see the
 field at a time. `HydroReservoir.level_data_type` is the one remaining exception,
 carried in `DEFERRED_DISCRIMINATORS` until that component is reworked.
 
+### Unit fields: `x-unit-of` and `x-unit-from`
+
+Some data states its own unit, chosen from more than one quantity. An energy input
+curve can count fuel by heat content (`MMBtu`, `GJ`) or by volume (`L`, for diesel).
+A unit-basis tag cannot switch a field's quantity, so the data carries the unit as
+a vocabulary unit string.
+
+- `x-unit-of` makes a string property a **unit field**. Its value is a list of
+  quantity kinds. The field has no `enum`: its values are the vocabulary units of
+  those kinds in `Core/units.json`, spelled as the vocabulary spells them. A new
+  vocabulary unit of a listed kind is accepted with no schema change.
+- `x-unit-from` on a numeric property names a sibling unit field. The number is in
+  the unit that the field holds.
+- The schema does not check that two unit fields agree (a price per the same
+  quantity as the input). The reader of the data checks it.
+
+```json
+"energy_input_units": {
+  "type": "string",
+  "x-unit-of": ["EnergyInput", "Volume"]
+},
+"energy_input_cost_units": {
+  "type": "string",
+  "x-unit-of": ["CostPerEnergyInput", "CostPerVolume"]
+},
+"energy_input_cost": {
+  "oneOf": [{"type": "number"}, {"$ref": "#/$defs/ScalarTimeSeriesReference"}],
+  "x-unit-from": "energy_input_cost_units"
+}
+```
+
+The y axis of a curve can also take its unit from a unit field. In `x-curve-axes`, a
+y value `{"rate-of": "<unit field>"}` means "the unit that field holds, per hour".
+The x axis cannot: `power_units` gives the x-axis basis, so x is always a quantity
+kind name.
+Every quantity kind of the field must then have a registered kind with the same
+dimension per time (`EnergyInput` → `EnergyInputRate`, `Volume` → `VolumeFlowRate`).
+
+```json
+"x-curve-axes": {"x": "ActivePower", "y": {"rate-of": "energy_input_units"}}
+```
+
 ### `x-quantity`
 
 A unit does not always say what the number *is*. Five units in the vocabulary
@@ -137,7 +179,7 @@ every ambiguous unit on the property means that quantity — or a **unit ->
 quantity object**, for a property whose branches genuinely disagree:
 
 ```json
-"magnitude":   { "type": "number", "x-unit": "pu", "x-quantity": "Voltage" },
+"voltage_setpoint": { "type": "number", "x-unit": "pu", "x-quantity": "Voltage" },
 
 "active_power": {
   "type": "number",
@@ -234,7 +276,7 @@ Format:
   the sentence terminates with a space + period. Example:
 
   ```
-  Units: per level_data_type — USABLE_VOLUME: m3/s, TOTAL_VOLUME: m3/s, HEAD: m/s, ENERGY: MW .
+  Units: per level_data_type — USABLE_VOLUME: m3/s, TOTAL_VOLUME: m3/s, HEAD: m3/s, ENERGY: MW .
   ```
 
 `scripts/validate_units.py --fix-descriptions` applies this **idempotently**: it
@@ -306,6 +348,16 @@ schema JSON under `Core/`, `Operations/`, `Investments/`, `Dynamics/`
    `x-quantity` is present where sibling inference cannot settle it, names a
    quantity registered for that unit, does not contradict what the sibling
    branches imply, and is absent where the units are already unambiguous.
+
+The unit-field annotations add three checks, numbered as in the script:
+
+- **Rule 8:** every `x-curve-axes` x axis names a registered quantity kind. The y
+  axis names one too, or is `{"rate-of": ...}` with a unit field whose quantity kinds
+  all have a registered kind with the same dimension per time.
+- **Rule 14:** every `x-unit-of` names registered quantity kinds, on a string property
+  with no `enum`.
+- **Rule 15:** every `x-unit-from` names a sibling unit field, a property with
+  `x-unit-of`.
 
 It runs in CI (`.github/workflows/validate-schemas.yml`) on every push and pull
 request and exits non-zero on any failure.

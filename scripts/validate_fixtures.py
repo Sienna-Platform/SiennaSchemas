@@ -77,6 +77,27 @@ POSITIVE = {
     "probabilistic": "Probabilistic",
     "scenarios": "Scenarios",
 }
+# Expected Python types of values in each time-series fixture's features map.
+# These expectations are independent of the parsed JSON values.
+EXPECTED_FEATURE_KINDS = {
+    "single_time_series": {
+        "model_year": int,
+        "temperature": float,
+    },
+    "non_sequential_time_series": {},
+    "deterministic": {
+        "scenario": str,
+    },
+    "deterministic_single_time_series": {
+        "scenario": str,
+    },
+    "probabilistic": {
+        "scenario": str,
+    },
+    "scenarios": {
+        "scenario": str,
+    },
+}
 
 # fixture stem -> whether the wrapper is expected to accept it
 NEGATIVE = {
@@ -128,14 +149,66 @@ COMPONENT = {
     "synchronous_condenser_regulated_bus_name": (
         "Operations/StaticInjection/SynchronousCondenser.json", None, False,
     ),
+    "synchronous_condenser_fixed_null_setpoint": (
+        "Operations/StaticInjection/SynchronousCondenser.json", None, False,
+    ),
+    "synchronous_condenser_reactive_plant": (
+        "Operations/StaticInjection/SynchronousCondenser.json", None, True,
+    ),
+    "switched_shunt_fixed": (
+        "Operations/StaticInjection/SwitchedAdmittance.json", None, True,
+    ),
+    "switched_shunt_fixed_null_setting": (
+        "Operations/StaticInjection/SwitchedAdmittance.json", None, False,
+    ),
+    "switched_shunt_default_mode_null_setting": (
+        "Operations/StaticInjection/SwitchedAdmittance.json", None, False,
+    ),
     "transformer_circuit_remote_regulated": (
         "Operations/Branch/TransformerCircuit.json", None, True,
+    ),
+    "transformer_circuit_unselected_band": (
+        "Operations/Branch/TransformerCircuit.json", None, False,
+    ),
+    "transformer_circuit_null_unselected_bands": (
+        "Operations/Branch/TransformerCircuit.json", None, True,
+    ),
+    "transformer_circuit_active_flow": (
+        "Operations/Branch/TransformerCircuit.json", None, True,
+    ),
+    "transformer_circuit_active_flow_with_tap_band": (
+        "Operations/Branch/TransformerCircuit.json", None, False,
+    ),
+    "switched_shunt_fixed_with_voltage_band": (
+        "Operations/StaticInjection/SwitchedAdmittance.json", None, False,
+    ),
+    "synchronous_condenser_voltage_with_reactive_band": (
+        "Operations/StaticInjection/SynchronousCondenser.json", None, False,
     ),
     "transformer_circuit_unknown_orientation": (
         "Operations/Branch/TransformerCircuit.json", None, False,
     ),
     "transformer_circuit_orientation_without_bus": (
         "Operations/Branch/TransformerCircuit.json", None, False,
+    ),
+    "hydro_power_plant_with_unit_group": (
+        "Operations/SupplementalAttributes/HydroPowerPlant.json", None, True,
+    ),
+    "hydro_power_plant_bad_unit_group": (
+        "Operations/SupplementalAttributes/HydroPowerPlant.json", None, False,
+    ),
+    "hydro_power_plant_bad_unit_group_key": (
+        "Operations/SupplementalAttributes/HydroPowerPlant.json", None, False,
+    ),
+    "energy_input_curve_fuel_default": (
+        "Core/common.json", "/$defs/ProductionVariableCostCurve", True,
+    ),
+    "energy_input_curve_cost_time_series": (
+        "Core/common.json", "/$defs/ProductionVariableCostCurve", True,
+    ),
+    "logical_generation_unit": ("Operations/StaticInjection/LogicalGenerationUnit.json", None, True),
+    "combined_cycle_block_duct_firing": (
+        "Operations/SupplementalAttributes/CombinedCycleBlock.json", None, True,
     ),
 }
 
@@ -147,6 +220,28 @@ def load(path):
 
 def validator_for(schema):
     return Draft202012Validator(schema, resolver=RefResolver(BASE_URI, schema))
+
+def check_feature_kinds(stem, instance, failures):
+    """Check that feature values use their expected Python types."""
+    expected = EXPECTED_FEATURE_KINDS[stem]
+    features = instance.get("features", {})
+
+    for name, expected_type in expected.items():
+        if name not in features:
+            failures.append(
+                f"{stem}: missing expected feature {name!r}"
+            )
+            continue
+
+        value = features[name]
+
+        if type(value) is not expected_type:
+            failures.append(
+                f"{stem}: feature {name!r} has type "
+                f"{type(value).__name__}, expected "
+                f"{expected_type.__name__}"
+            )
+
 
 
 def check_bundles(failures):
@@ -238,8 +333,8 @@ def check_dynamics(validator, failures):
         return doc["components"]["ThermalStandard"][0]
 
     def static_row(doc):
-        return {"available": True, "bus": 1, "active_power": 50.0, "reactive_power": 0.0, "rating": 60.0,
-                "prime_mover_type": "PVe", "power_factor": 1.0,
+        return {"available": True, "bus": 1, "active_power_setpoint": 50.0, "reactive_power_setpoint": 0.0, "rating": 60.0,
+                "prime_mover_type": "PVe", "power_factor_setpoint": 1.0,
                 "operation_cost": {"cost_type": "RENEWABLE", "variable_operation_cost": static(doc)[
                     "operation_cost"]["variable_operation_cost"]},
                 "base_power": 100.0, "power_units": "NATURAL_UNITS"}
@@ -413,14 +508,20 @@ def main():
 
     for stem, expected_title in POSITIVE.items():
         instance = load(FIXTURE_DIR / f"{stem}.json")
+
+        check_feature_kinds(stem, instance, failures)
+
         hits = [title for title, v in branches if v.is_valid(instance)]
         if hits != [expected_title]:
             failures.append(
                 f"{stem}: expected to match exactly [{expected_title}], matched {hits}"
             )
+
         errors = [e.message for e in wrapper_validator.iter_errors(instance)]
         if errors:
-            failures.append(f"{stem}: rejected by TimeSeriesAssociation: {errors[0]}")
+            failures.append(
+                f"{stem}: rejected by TimeSeriesAssociation: {errors[0]}"
+            )
 
     for stem, should_pass in NEGATIVE.items():
         instance = load(FIXTURE_DIR / f"{stem}.json")

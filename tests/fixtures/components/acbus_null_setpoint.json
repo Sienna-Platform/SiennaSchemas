@@ -4,7 +4,6 @@
   "name": "unregulated_bus",
   "available": true,
   "bustype": "PQ",
-  "magnitude": 1.0,
   "voltage_setpoint": null,
   "base_voltage": 230.0
 }

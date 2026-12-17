@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "PowerOperationsOpenAPIModels",
-    "version": "0.5.0",
+    "version": "0.6.0",
     "description": "Power system operations models: Branch, StaticInjection, and Service components"
   },
   "paths": {},
@@ -56,14 +56,17 @@
       "GeometricDistributionForcedOutage": {
         "$ref": "Operations/SupplementalAttributes/GeometricDistributionForcedOutage.json"
       },
-      "HybridSystem": {
-        "$ref": "Operations/StaticInjection/HybridSystem.json"
+      "HybridPowerPlant": {
+        "$ref": "Operations/SupplementalAttributes/HybridPowerPlant.json"
       },
       "HydroDispatch": {
         "$ref": "Operations/StaticInjection/HydroDispatch.json"
       },
       "HydroPowerPlant": {
         "$ref": "Operations/SupplementalAttributes/HydroPowerPlant.json"
+      },
+      "HydroPowerPlantUnitGroupMap": {
+        "$ref": "Operations/SupplementalAttributes/HydroPowerPlant.json#/$defs/HydroPowerPlantUnitGroupMap"
       },
       "HydroPumpTurbine": {
         "$ref": "Operations/StaticInjection/HydroPumpTurbine.json"
@@ -152,6 +155,9 @@
       "ThermalMultiStart": {
         "$ref": "Operations/StaticInjection/ThermalMultiStart.json"
       },
+      "LogicalGenerationUnit": {
+        "$ref": "Operations/StaticInjection/LogicalGenerationUnit.json"
+      },
       "ThermalPowerPlant": {
         "$ref": "Operations/SupplementalAttributes/ThermalPowerPlant.json"
       },
@@ -206,11 +212,17 @@
       "CombinedCycleConfiguration": {
         "$ref": "Operations/common.json#/$defs/CombinedCycleConfiguration"
       },
+      "DuctFiring": {
+        "$ref": "Operations/common.json#/$defs/DuctFiring"
+      },
       "FACTSControlDeviceControlMode": {
         "$ref": "Operations/common.json#/$defs/FACTSControlDeviceControlMode"
       },
       "SwitchedAdmittanceControlMode": {
         "$ref": "Operations/common.json#/$defs/SwitchedAdmittanceControlMode"
+      },
+      "SynchronousCondenserControlMode": {
+        "$ref": "Operations/common.json#/$defs/SynchronousCondenserControlMode"
       },
       "ReserveDirection": {
         "$ref": "Operations/common.json#/$defs/ReserveDirection"
@@ -284,11 +296,14 @@
       "FromTo_ToFrom": {
         "$ref": "Core/common.json#/$defs/FromTo_ToFrom"
       },
-      "FuelCurve": {
-        "$ref": "Core/common.json#/$defs/FuelCurve"
+      "EnergyInputCurve": {
+        "$ref": "Core/common.json#/$defs/EnergyInputCurve"
       },
-      "FuelUnit": {
-        "$ref": "Core/common.json#/$defs/FuelUnit"
+      "EnergyInputType": {
+        "$ref": "Core/common.json#/$defs/EnergyInputType"
+      },
+      "ScalarTimeSeriesReference": {
+        "$ref": "Core/common.json#/$defs/ScalarTimeSeriesReference"
       },
       "FunctionData": {
         "$ref": "Core/common.json#/$defs/FunctionData"
@@ -322,6 +337,9 @@
       },
       "LoadCost": {
         "$ref": "Core/common.json#/$defs/LoadCost"
+      },
+      "HeatLossCurve": {
+        "$ref": "Core/common.json#/$defs/HeatLossCurve"
       },
       "LossCurve": {
         "$ref": "Core/common.json#/$defs/LossCurve"
@@ -400,6 +418,9 @@
       },
       "TurbinePump": {
         "$ref": "Core/common.json#/$defs/TurbinePump"
+      },
+      "TurbinePumpEfficiency": {
+        "$ref": "Core/common.json#/$defs/TurbinePumpEfficiency"
       },
       "UnitSystem": {
         "$ref": "Core/common.json#/$defs/UnitSystem"

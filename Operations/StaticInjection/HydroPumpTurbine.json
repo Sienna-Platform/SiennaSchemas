@@ -11,7 +11,7 @@
       "type": "string"
     },
     "available": {
-      "description": "Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`). Unavailable components are excluded during simulations.",
+      "description": "Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).",
       "type": "boolean"
     },
     "bus": {
@@ -26,9 +26,12 @@
         "null"
       ]
     },
-    "active_power": {
-      "description": "Initial active power set point of the turbine unit. For power flow, this is the steady state operating point of the system. For production cost modeling, this may or may not be used as the initial starting point for the solver, depending on the solver used. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
-      "type": "number",
+    "active_power_setpoint": {
+      "description": "Active power dispatch setpoint of the turbine unit. `null` when the source gives no setpoint. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
+      "type": [
+        "number",
+        "null"
+      ],
       "x-unit-discriminator": "power_units",
       "x-units": {
         "NATURAL_UNITS": "MW",
@@ -36,9 +39,12 @@
       },
       "x-quantity": "ActivePower"
     },
-    "reactive_power": {
-      "description": "Initial reactive power set point of the unit. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
-      "type": "number",
+    "reactive_power_setpoint": {
+      "description": "Reactive power setpoint of the device. `null` when the source gives no setpoint. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
+      "type": [
+        "number",
+        "null"
+      ],
       "x-unit-discriminator": "power_units",
       "x-units": {
         "NATURAL_UNITS": "MVAr",
@@ -167,8 +173,8 @@
         }
       ]
     },
-    "active_power_pump": {
-      "description": "Initial active power set point of the pump unit. For power flow, this is the steady state operating point of the system. For production cost modeling, this may or may not be used as the initial starting point for the solver, depending on the solver used. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
+    "active_power_pump_setpoint": {
+      "description": "Active power dispatch setpoint of the pump unit. At a `REF` bus, or for a unit that shares the slack, the solve can change the delivered active power, which is an output. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
       "default": 0.0,
       "type": "number",
       "x-unit-discriminator": "power_units",
@@ -179,12 +185,12 @@
       "x-quantity": "ActivePower"
     },
     "efficiency": {
-      "description": "Turbine/Pump efficiency [0, 1.0]. Units: 1.",
+      "description": "Turbine/Pump efficiency (0, 1.0]. Both must be greater than zero. Units: 1.",
       "default": {
         "turbine": 1.0,
         "pump": 1.0
       },
-      "$ref": "../../Core/common.json#/$defs/TurbinePump",
+      "$ref": "../../Core/common.json#/$defs/TurbinePumpEfficiency",
       "x-unit": "1",
       "x-quantity": "Fraction"
     },
@@ -245,8 +251,8 @@
     "name",
     "available",
     "bus",
-    "active_power",
-    "reactive_power",
+    "active_power_setpoint",
+    "reactive_power_setpoint",
     "rating",
     "active_power_limits",
     "active_power_limits_pump",

@@ -28,6 +28,141 @@ This project is pre-1.0; any release may change schemas incompatibly.
 - **Breaking:** `RetrofitPotential.retrofit_fraction` is renamed `retrofit_efficiency`, and
   `retrofit_cost` is optional.
 
+## [0.6.0] - 2026-12-17
+
+0.6.0 starts a new compatibility line. Documents written at 0.5.x do not read at 0.6.0;
+regenerate them with a current producer, including cached test systems. The input schemas no
+longer carry solved power flow state, setpoints are separate from solved outputs, `FuelCurve`
+is now `EnergyInputCurve`, and `HybridPowerPlant` replaces `HybridSystem`.
+
+### Added
+
+- `HydroPowerPlant.unit_group_map`
+- `EnergyInputType` (`FUEL`, `HEAT`) and the optional `EnergyInputCurve.energy_input_type`,
+  default `FUEL`, which says what the curve's input is.
+- `EnergyInputCurve.energy_input_cost_units`, required: the unit of `energy_input_cost` and
+  its time series, a vocabulary unit of `CostPerEnergyInput` or `CostPerVolume`. It may differ
+  from `energy_input_units`, such as a heat rate in `MMBtu` priced in `USD/GJ`.
+- Vocabulary: `EnergyInput` (`MMBtu`, `GJ`), `EnergyInputRate` (`MMBtu/h`, `GJ/h`) and
+  `CostPerEnergyInput` (`USD/MMBtu`, `USD/GJ`), and `L`, `L/h` and `USD/L` on `Volume`,
+  `VolumeFlowRate` and `CostPerVolume`, for fuel counted by volume.
+- Unit annotations for data that states its own unit: `x-unit-of` makes a string property a
+  unit field whose values are the vocabulary units of its quantity kinds, with no `enum`,
+  `x-unit-from` gives a number the unit of a sibling unit field, and an `x-curve-axes` axis
+  can be `{"rate-of": <unit field>}`. `validate_units.py` checks them as rules 14, 15 and 8.
+- `LogicalGenerationUnit`, a market-facing unit that the operator dispatches and commits as one
+  resource, such as one configuration of a combined cycle plant. It carries the
+  `ThermalMultiStart` fields without `dynamic_injector`.
+- `DuctFiring` and the optional `CombinedCycleBlock.duct_firing`, default empty: per steam
+  turbine of the block, the extra output from duct firing, in MW, and its fuel curve.
+- `HeatLossCurve`: heat loss as a function of power output, the heat counterpart of
+  `LossCurve`. The x axis follows `power_units`; the y axis is `energy_input_units` per hour.
+- The optional `CombinedCycleBlock.hrsg_heat_loss`, a `HeatLossCurve`: the heat each HRSG
+  loses as a function of the output of each committed CT that feeds it. Absent means no loss.
+- `SynchronousCondenser.control_mode`, with the new `SynchronousCondenserControlMode` enum
+  (`UNDEFINED`, `FIXED`, `VOLTAGE`, `REACTIVE_PLANT`, `REACTIVE_VSC`, `REACTIVE_FACTS`; default
+  `UNDEFINED`), and `SynchronousCondenser.reactive_power_range_limits`. `FIXED` requires a
+  non-null `reactive_power_setpoint`. The reactive modes require `reactive_power_range_limits`.
+  `VOLTAGE` holds the `voltage_setpoint` of the regulated bus.
+- `InterconnectingConverter.reactive_power_setpoint` (nullable), required when `ac_control` is
+  `AC_REACTIVE_POWER`.
+
+### Removed
+
+- **Breaking:** `HybridSystem`. `HybridPowerPlant` replaces it; see Changed.
+- **Breaking:** The solved power flow state. The input schemas no longer carry power flow
+  results; the outputs carry them. A document that sets these fields no longer validates:
+  - `ACBus.magnitude` and `angle`. `ACBus.voltage_setpoint` is the only bus voltage input.
+  - `active_power_flow` and `reactive_power_flow` on `Line`, `TransformerCircuit`,
+    `DiscreteControlledACBranch`, `GenericArcImpedance` and `SeriesCompensator`.
+  - `active_power_flow` on `TwoTerminalLCCLine`, `TwoTerminalVSCLine` and `TModelHVDCLine`.
+  - `TwoTerminalLCCLine.rectifier_delay_angle` and `inverter_extinction_angle`. The angle
+    limits stay.
+  - `dc_current` on `TwoTerminalVSCLine` and `InterconnectingConverter`, and
+    `InterconnectingConverter.active_power`.
+  - `FACTSControlDevice.reactive_power_required`.
+- **Breaking:** `InterconnectingConverter.dc_voltage_setpoint`. The DC voltage target is the
+  `voltage_setpoint` of the converter's `dc_bus`.
+
+### Changed
+
+- Descriptions state what a field holds, not how a model uses it. The `available`, investment
+  unit size, `power_systems_type`, `LoadConformity` and `PowerLoad` descriptions lose their
+  model usage text. Two dynamics descriptions are corrected: `HydroTurbineGov.q_nl` is the
+  no-load water flow, and the `AggregateDistributedGenerationA` voltage reference names no
+  package.
+- **Breaking:** `FuelCurve` is now `EnergyInputCurve`, so one curve can describe fuel a device
+  burns or heat it receives, such as a steam turbine fed by a heat recovery steam generator.
+  Its `variable_cost_type` tag is `ENERGY_INPUT` (was `FUEL`), and its properties are
+  `energy_input_cost`, `energy_input_units` and `startup_energy_input_offtake` (were
+  `fuel_cost`, `fuel_units` and `startup_fuel_offtake`). `FuelUnit` is removed:
+  `energy_input_units` is a unit string from the vocabulary, so `MMBTU` is now `MMBtu`.
+- **Breaking:** `EnergyInputCurve.energy_input_cost` is required and holds the price either way:
+  a number, or a `ScalarTimeSeriesReference` (`{"association_id": <id>}`) to a time series.
+  `fuel_cost_time_series` is removed.
+- Documented that each CT in a `CombinedCycleAssociation` feeds a single HRSG; a CA can
+  still receive from several.
+- Documented that numeric time-series feature values use JSON token spelling
+  to distinguish integers from floats. Updated fixture validation to check
+  the expected Python types of time-series feature values.
+- **Breaking:** `HydroTurbine.efficiency` and both modes of `HydroPumpTurbine.efficiency` must be
+  in (0, 1.0]. A zero efficiency or one above 1.0 no longer validates.
+  `HydroPumpTurbine.efficiency` is now a `TurbinePumpEfficiency`, a new shared type that carries
+  the bounds; other `TurbinePump` fields are unchanged.
+- **Breaking:** `HybridPowerPlant` replaces `HybridSystem`. It is a plant supplemental
+  attribute, like `RenewablePowerPlant`, and goes in `SystemDocument.supplemental_attributes`.
+  Its members are full components on their own buses, each linked by a `PlantAssociation` row
+  with `group_index` 1. The plant has one point of common coupling, at its required `bus`.
+  It keeps `interconnection_rating`, the input, output and reactive power limits,
+  `interconnection_efficiency`, and an optional `operation_cost`. These fields are in natural
+  units only (MVA, MW, MVAr). The member fields (`thermal_unit`, `electric_load`, `storage`,
+  `renewable_unit`), `available`, `status`, `active_power`, `reactive_power`,
+  `remote_regulated_bus` and `dynamic_injector` are removed; each member carries its own.
+  `base_power`, `power_units` and `interconnection_impedance` are also removed.
+- **Breaking:** `active_power` and `reactive_power` are renamed `active_power_setpoint` and
+  `reactive_power_setpoint` on `ThermalStandard`, `ThermalMultiStart`, `HydroDispatch`,
+  `HydroTurbine`, `HydroPumpTurbine`, `RenewableDispatch`, `RenewableNonDispatch`,
+  `EnergyReservoirStorage` and `Source`. `LogicalGenerationUnit` has the same two setpoints.
+  `SynchronousCondenser.reactive_power` is renamed `reactive_power_setpoint`. The active and
+  reactive power setpoints are required and nullable: `null` means that the source gives no
+  setpoint. The `Source` setpoints have no `0.0` default.
+  `HydroPumpTurbine.active_power_pump` is renamed `active_power_pump_setpoint`, an optional
+  number with a `0.0` default.
+- **Breaking:** Setpoint field changes:
+  - `RenewableDispatch.power_factor` and `RenewableNonDispatch.power_factor` are
+    `power_factor_setpoint`, now nullable like the other injection setpoints and limited to
+    [0, 1].
+  - `DCBus.magnitude` is `voltage_setpoint`, now nullable: `null` when no device regulates the
+    DC voltage of the bus. `voltage_setpoint` and `voltage_limits` are in kV, not per unit,
+    like the voltages of the other HVDC components.
+  - `AreaInterchange.active_power_flow` is `scheduled_transfer`.
+  - `TwoTerminalGenericHVDCLine.active_power_flow` is `active_power_setpoint`.
+  - `TwoTerminalVSCLine.reactive_power_from`/`_to` are `reactive_power_setpoint_from`/`_to`, now
+    nullable and required when the AC control mode of that side is `AC_REACTIVE_POWER`.
+  - `SwitchedAdmittance.solved_admittance` is `admittance_setting`. It must be a number in
+    `FIXED` mode, also when `control_mode` is omitted and defaults to `FIXED`.
+- **Breaking:** `InterconnectingConverter.dc_control` and `ac_control`, and the four control
+  modes of `TwoTerminalVSCLine`, are required. `VSCACControlModes` and `VSCDCControlModes` have
+  a new `UNDEFINED` value, like the other control-mode enums: the input data gives no mode,
+  and then no mode-selected setpoint is required.
+- **Breaking:** `AC_REACTIVE_POWER` no longer means a fixed power factor. The new
+  `AC_POWER_FACTOR` value of `VSCACControlModes` selects the power factor setpoints of
+  `TwoTerminalVSCLine` and `InterconnectingConverter`. Under any other mode, these setpoints
+  must be `null` or absent.
+- **Breaking:** The mode-selected setpoints of `TwoTerminalLCCLine`, `TwoTerminalVSCLine` and
+  `InterconnectingConverter` must be `null` or absent when the control mode does not select
+  them. A document that sets a value for an unselected setpoint no longer validates.
+- **Breaking:** The mode-selected bands follow the same rule as the setpoints. The
+  `TransformerCircuit` bands (`tap_ratio_limits`, `phase_angle_limits`,
+  `controlled_voltage_limits`, `controlled_reactive_power_flow_limits` and
+  `controlled_active_power_flow_limits`), `SwitchedAdmittance.voltage_limits` and
+  `reactive_power_range_limits`, and `SynchronousCondenser.reactive_power_range_limits` are
+  nullable. Each band must be `null` or absent when the control mode does not select it.
+- The descriptions of `ACBus.voltage_setpoint`, the load demands, and the transformer and LCC
+  taps separate the input values from the solved outputs.
+- **Breaking:** The `inflow`, `outflow` and `spillage_limits` of a `HEAD` `HydroReservoir` are in
+  `m3/s`, not `m/s`, like the two volume types. The level fields stay in `m`.
+
 ## [0.5.0] - 2026-11-13
 
 0.5.0 starts a new compatibility line. Documents written at 0.4.x do not read at 0.5.0;
@@ -304,7 +439,8 @@ renders vendor extensions, so it is the only channel that survives into generate
 - **The unit-quantity pairing rule needs a SiennaGridDB checkout** and skips silently without
   one, so a green CI run is not evidence that it holds.
 
-[Unreleased]: https://github.com/Sienna-Platform/SiennaSchemas/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/Sienna-Platform/SiennaSchemas/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/Sienna-Platform/SiennaSchemas/releases/tag/v0.6.0
 [0.5.0]: https://github.com/Sienna-Platform/SiennaSchemas/releases/tag/v0.5.0
 [0.4.0]: https://github.com/Sienna-Platform/SiennaSchemas/releases/tag/v0.4.0
 [0.3.0]: https://github.com/Sienna-Platform/SiennaSchemas/releases/tag/v0.3.0

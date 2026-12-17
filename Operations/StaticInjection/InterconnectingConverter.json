@@ -11,7 +11,7 @@
       "type": "string"
     },
     "available": {
-      "description": "Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`). Unavailable components are excluded during simulations.",
+      "description": "Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).",
       "type": "boolean"
     },
     "bus": {
@@ -21,16 +21,6 @@
     "dc_bus": {
       "description": "ID of the bus on the DC side of this converter.",
       "type": "integer"
-    },
-    "active_power": {
-      "description": "Active power on the DC side. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
-      "type": "number",
-      "x-unit-discriminator": "power_units",
-      "x-units": {
-        "NATURAL_UNITS": "MW",
-        "COMPONENT_BASE": "pu"
-      },
-      "x-quantity": "ActivePower"
     },
     "rating": {
       "description": "Maximum output power rating of the converter. Units: per power_units — NATURAL_UNITS: MVA, COMPONENT_BASE: pu .",
@@ -71,12 +61,6 @@
       },
       "x-quantity": "ReactivePower"
     },
-    "dc_current": {
-      "description": "DC current on the converter. Units: kA.",
-      "default": 0.0,
-      "type": "number",
-      "x-unit": "kA"
-    },
     "max_dc_current": {
       "description": "Maximum stable dc current limits. 9999 means no limit. Units: kA.",
       "default": 9999.0,
@@ -88,11 +72,11 @@
       "$ref": "../../Core/common.json#/$defs/CurrentLossCurve"
     },
     "dc_control": {
-      "description": "DC-side control mode of the converter. No default: an in-service converter always controls something on each side, so the mode is supplied explicitly.",
+      "description": "DC-side control mode of the converter. `UNDEFINED` when the input data gives no mode; then no mode-selected setpoint is required. Under `DC_VOLTAGE` and `DC_VOLTAGE_DROOP`, the DC voltage target is the `voltage_setpoint` of `dc_bus`.",
       "$ref": "../../Operations/common.json#/$defs/VSCDCControlModes"
     },
     "ac_control": {
-      "description": "AC-side control mode of the converter. No default: an in-service converter always controls something on each side, so the mode is supplied explicitly.",
+      "description": "AC-side control mode of the converter. `UNDEFINED` when the input data gives no mode; then no mode-selected setpoint is required.",
       "$ref": "../../Operations/common.json#/$defs/VSCACControlModes"
     },
     "dc_power_setpoint": {
@@ -108,22 +92,27 @@
       },
       "x-quantity": "ActivePower"
     },
-    "dc_voltage_setpoint": {
-      "description": "DC-side voltage target of the converter, used when `dc_control` is `DC_VOLTAGE` or `DC_VOLTAGE_DROOP`; `null` otherwise. Units: kV.",
-      "type": [
-        "number",
-        "null"
-      ],
-      "x-unit": "kV"
-    },
     "rated_dc_voltage": {
-      "description": "Rated DC voltage of the converter, the base for `dc_voltage_setpoint` and `voltage_limits`; 0.0 means unspecified. Units: kV.",
+      "description": "Rated DC voltage of the converter; 0.0 means unspecified. Units: kV.",
       "default": 0.0,
       "type": "number",
       "x-unit": "kV"
     },
+    "reactive_power_setpoint": {
+      "description": "Reactive power setpoint of the converter, injected into the AC bus. Required when `ac_control` is `AC_REACTIVE_POWER`; `null` otherwise. The solved reactive power is an output. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-unit-discriminator": "power_units",
+      "x-units": {
+        "NATURAL_UNITS": "MVAr",
+        "COMPONENT_BASE": "pu"
+      },
+      "x-quantity": "ReactivePower"
+    },
     "power_factor_setpoint": {
-      "description": "Power-factor setpoint of the converter, used when `ac_control` is `AC_REACTIVE_POWER`; `null` otherwise. Units: 1.",
+      "description": "Target power factor of the converter AC injection, required when `ac_control` is `AC_POWER_FACTOR`; `null` otherwise. Units: 1.",
       "type": [
         "number",
         "null"
@@ -140,7 +129,7 @@
       "x-unit": "kV"
     },
     "dc_voltage_droop": {
-      "description": "DC-voltage droop gain on the converter, used when `dc_control` is `DC_VOLTAGE_DROOP`: `V_dc = dc_voltage_setpoint - dc_voltage_droop * P_c`, with `V_dc` in kV and `P_c` in MW regardless of `power_units`. A value of 0.0 disables droop. Units: kV/MW.",
+      "description": "DC-voltage droop gain on the converter, used when `dc_control` is `DC_VOLTAGE_DROOP`: `V_dc = V_set - dc_voltage_droop * P_c`, where `V_set` is the `voltage_setpoint` of `dc_bus`, with `V_dc` and `V_set` in kV and `P_c` in MW regardless of `power_units`. A value of 0.0 disables droop. Units: kV/MW.",
       "default": 0.0,
       "type": "number",
       "x-unit": "kV/MW"
@@ -183,11 +172,12 @@
     "available",
     "bus",
     "dc_bus",
-    "active_power",
     "rating",
     "base_power",
     "power_units",
-    "active_power_limits"
+    "active_power_limits",
+    "dc_control",
+    "ac_control"
   ],
   "title": "InterconnectingConverter",
   "type": "object",
@@ -212,29 +202,40 @@
             "type": "number"
           }
         }
+      },
+      "else": {
+        "properties": {
+          "dc_power_setpoint": {
+            "type": "null"
+          }
+        }
       }
     },
     {
       "if": {
         "properties": {
-          "dc_control": {
-            "enum": [
-              "DC_VOLTAGE",
-              "DC_VOLTAGE_DROOP"
-            ]
+          "ac_control": {
+            "const": "AC_POWER_FACTOR"
           }
         },
         "required": [
-          "dc_control"
+          "ac_control"
         ]
       },
       "then": {
         "required": [
-          "dc_voltage_setpoint"
+          "power_factor_setpoint"
         ],
         "properties": {
-          "dc_voltage_setpoint": {
+          "power_factor_setpoint": {
             "type": "number"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "power_factor_setpoint": {
+            "type": "null"
           }
         }
       }
@@ -252,11 +253,18 @@
       },
       "then": {
         "required": [
-          "power_factor_setpoint"
+          "reactive_power_setpoint"
         ],
         "properties": {
-          "power_factor_setpoint": {
+          "reactive_power_setpoint": {
             "type": "number"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "reactive_power_setpoint": {
+            "type": "null"
           }
         }
       }

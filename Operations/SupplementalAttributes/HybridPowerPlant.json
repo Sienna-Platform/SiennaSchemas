@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HybridPowerPlant",
+  "description": "Attribute to represent a hybrid power plant: thermal units, loads, storage, and renewable units behind one grid interconnection. The plant has exactly one point of common coupling (PCC), at `bus`. Each member unit is recorded as a PlantAssociation row with group_index = 1. The interconnection fields describe the plant's connection to the grid at `bus`.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "integer"
+    },
+    "name": {
+      "type": "string",
+      "description": "Name of the hybrid power plant"
+    },
+    "bus": {
+      "description": "ID of the bus at the point of interconnection of the plant with the grid. The interconnection fields apply at this bus.",
+      "type": "integer"
+    },
+    "operation_cost": {
+      "description": "`MarketBidCost` of the plant when it bids as one resource at `bus`, for example a behind-the-meter plant in a market. Omit when each member unit bids on its own. A model that uses this cost decides how it relates to the member units' costs.",
+      "$ref": "../../Core/common.json#/$defs/MarketBidCost"
+    },
+    "interconnection_rating": {
+      "description": "Maximum rating of the plant's interconnection with the transmission network at `bus`. Omit if not applicable. Units: MVA.",
+      "type": "number",
+      "x-unit": "MVA"
+    },
+    "input_active_power_limits": {
+      "description": "Minimum and maximum stable active power that the plant takes from the grid at the interconnection. Omit if not applicable. Units: MW.",
+      "$ref": "../../Core/common.json#/$defs/MinMax",
+      "x-unit": "MW"
+    },
+    "output_active_power_limits": {
+      "description": "Minimum and maximum stable active power that the plant gives to the grid at the interconnection. Omit if not applicable. Units: MW.",
+      "$ref": "../../Core/common.json#/$defs/MinMax",
+      "x-unit": "MW"
+    },
+    "reactive_power_limits": {
+      "description": "Minimum and maximum reactive power at the interconnection. Omit if not applicable. Units: MVAr.",
+      "$ref": "../../Core/common.json#/$defs/MinMax",
+      "x-unit": "MVAr"
+    },
+    "interconnection_efficiency": {
+      "description": "Efficiency [0, 1.0] at the grid interconnection to model losses of the active power that flows `in` to and `out` of the plant at `bus`. Omit if not applicable.",
+      "$ref": "../../Core/common.json#/$defs/InOut"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "bus"
+  ]
+}

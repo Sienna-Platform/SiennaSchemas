@@ -1,0 +1,16 @@
+{
+  "id": 11,
+  "name": "condenser_sharing_plant_reactive",
+  "bus": 3,
+  "remote_regulated_bus": 4,
+  "available": true,
+  "control_mode": "REACTIVE_PLANT",
+  "reactive_power_setpoint": null,
+  "reactive_power_range_limits": {
+    "min": 0.2,
+    "max": 0.8
+  },
+  "rating": 50.0,
+  "base_power": 50.0,
+  "power_units": "NATURAL_UNITS"
+}

@@ -11,16 +11,19 @@
       "type": "string"
     },
     "available": {
-      "description": "Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`). Unavailable components are excluded during simulations.",
+      "description": "Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).",
       "type": "boolean"
     },
     "bus": {
       "description": "ID of the bus that this component is connected to.",
       "type": "integer"
     },
-    "active_power": {
-      "description": "Initial active power set point of the unit. For power flow, this is the steady state operating point of the system. For production cost modeling, this may or may not be used as the initial starting point for the solver, depending on the solver used. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
-      "type": "number",
+    "active_power_setpoint": {
+      "description": "Active power dispatch setpoint. `null` when the source gives no setpoint. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
+      "type": [
+        "number",
+        "null"
+      ],
       "x-unit-discriminator": "power_units",
       "x-units": {
         "NATURAL_UNITS": "MW",
@@ -28,9 +31,12 @@
       },
       "x-quantity": "ActivePower"
     },
-    "reactive_power": {
-      "description": "Initial reactive power set point of the unit, used in some production cost modeling simulations. To set the reactive power in a load flow, use `power_factor`. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
-      "type": "number",
+    "reactive_power_setpoint": {
+      "description": "Reactive power setpoint of the unit. `null` when the source gives no setpoint. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
+      "type": [
+        "number",
+        "null"
+      ],
       "x-unit-discriminator": "power_units",
       "x-units": {
         "NATURAL_UNITS": "MVAr",
@@ -52,9 +58,14 @@
       "description": "Prime mover technology according to EIA 923.",
       "$ref": "../../Core/common.json#/$defs/PrimeMovers"
     },
-    "power_factor": {
-      "description": "Power factor [0, 1] set-point, used in some production cost modeling and in load flow if the unit is connected to a `PQ` bus. Units: 1.",
-      "type": "number",
+    "power_factor_setpoint": {
+      "description": "Power factor setpoint of the unit, in [0, 1]. `null` when the source gives no setpoint. Units: 1.",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0.0,
+      "maximum": 1.0,
       "x-unit": "1",
       "x-quantity": "PowerFactor"
     },
@@ -80,11 +91,11 @@
     "name",
     "available",
     "bus",
-    "active_power",
-    "reactive_power",
+    "active_power_setpoint",
+    "reactive_power_setpoint",
     "rating",
     "prime_mover_type",
-    "power_factor",
+    "power_factor_setpoint",
     "base_power",
     "power_units"
   ],
