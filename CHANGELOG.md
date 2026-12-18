@@ -7,6 +7,10 @@ This project is pre-1.0; any release may change schemas incompatibly.
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-18
+
+0.6.1 adds units to the vocabulary. Documents written at 0.6.0 read at 0.6.1.
+
 ### Added
 
 - Vocabulary: `GJ/MWh` on `HeatRate`, `m3/h` and `km3/h` on `VolumeFlowRate`, and the
@@ -427,7 +431,8 @@ renders vendor extensions, so it is the only channel that survives into generate
 - **The unit-quantity pairing rule needs a SiennaGridDB checkout** and skips silently without
   one, so a green CI run is not evidence that it holds.
 
-[Unreleased]: https://github.com/Sienna-Platform/SiennaSchemas/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/Sienna-Platform/SiennaSchemas/compare/v0.6.1...HEAD
+[0.6.1]: https://github.com/Sienna-Platform/SiennaSchemas/releases/tag/v0.6.1
 [0.6.0]: https://github.com/Sienna-Platform/SiennaSchemas/releases/tag/v0.6.0
 [0.5.0]: https://github.com/Sienna-Platform/SiennaSchemas/releases/tag/v0.5.0
 [0.4.0]: https://github.com/Sienna-Platform/SiennaSchemas/releases/tag/v0.4.0
