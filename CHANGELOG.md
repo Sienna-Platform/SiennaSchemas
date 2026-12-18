@@ -12,8 +12,9 @@ This project is pre-1.0; any release may change schemas incompatibly.
 - Vocabulary: `GJ/MWh` on `HeatRate`, `m3/h` and `km3/h` on `VolumeFlowRate`, and the
   quantity kind `VolumePerEnergy` (`m3/MWh`, `L/MWh`, `km3/MWh`). An `EnergyInputCurve` can
   have any `energy_input_units`: `MMBtu`, `GJ`, `L`, `m3` or `km3`. With these units, each
-  of its curve types has a vocabulary unit: a rate per hour for `INPUT_OUTPUT`, and an amount
-  per MWh for `INCREMENTAL` and `AVERAGE_RATE`.
+  of its curve types has a vocabulary unit when its `power_units` is `NATURAL_UNITS`: a rate
+  per hour for `INPUT_OUTPUT`, and an amount per MWh for `INCREMENTAL` and `AVERAGE_RATE`. A
+  `COMPONENT_BASE` curve has an x axis in pu, and no vocabulary unit states its y axis.
 
 ## [0.6.0] - 2026-12-17
 
