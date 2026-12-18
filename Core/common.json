@@ -1457,6 +1457,32 @@
       "title": "StorageCapitalCost",
       "type": "object"
     },
+    "HydroCapitalCost": {
+      "description": "Investment cost for candidate hydro technologies which includes overnight capital costs for the turbine, reservoir, and pump, and last-mile interconnection costs.",
+      "properties": {
+        "turbine_capital_cost": {
+          "description": "Capital cost of turbine capacity. Units: USD/MW.",
+          "$ref": "#/$defs/ValueCurve"
+        },
+        "reservoir_capital_cost": {
+          "description": "Capital cost of reservoir energy capacity. Units: USD/MWh.",
+          "$ref": "#/$defs/ValueCurve"
+        },
+        "pump_capital_cost": {
+          "description": "Capital cost of pump capacity, used by pumped hydro. Units: USD/MW.",
+          "$ref": "#/$defs/ValueCurve"
+        },
+        "interconnection_cost": {
+          "type": "number",
+          "default": 0.0
+        }
+      },
+      "required": [
+        "turbine_capital_cost"
+      ],
+      "title": "HydroCapitalCost",
+      "type": "object"
+    },
     "ThermalFuels": {
       "description": "Thermal fuels that reflect options in the EIA annual energy review.",
       "enum": [

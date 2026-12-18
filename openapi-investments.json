@@ -149,6 +149,9 @@
       "StartUpStages": {
         "$ref": "Core/common.json#/$defs/StartUpStages"
       },
+      "HydroCapitalCost": {
+        "$ref": "Core/common.json#/$defs/HydroCapitalCost"
+      },
       "StorageCapitalCost": {
         "$ref": "Core/common.json#/$defs/StorageCapitalCost"
       },

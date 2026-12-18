@@ -33,15 +33,8 @@
       "$ref": "../../Core/common.json#/$defs/PrimeMovers"
     },
     "capital_costs": {
-      "description": "Capital and interconnection cost for investing in a technology: a `CapitalCost` for the turbine alone (capital cost in USD/MW), or a `StorageCapitalCost` when the model also sizes a reservoir (turbine and pump in USD/MW, reservoir energy in USD/MWh).",
-      "anyOf": [
-        {
-          "$ref": "../../Core/common.json#/$defs/CapitalCost"
-        },
-        {
-          "$ref": "../../Core/common.json#/$defs/StorageCapitalCost"
-        }
-      ]
+      "description": "Capital costs of the turbine, reservoir, and pump, and the interconnection cost (turbine and pump in USD/MW, reservoir energy in USD/MWh).",
+      "$ref": "../../Core/common.json#/$defs/HydroCapitalCost"
     },
     "operation_costs": {
       "description": "Fixed and variable O&M costs of the turbine. Units: USD/MWh.",

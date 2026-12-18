@@ -23,6 +23,9 @@
       "MinMaxByKey": {
         "$ref": "Core/common.json#/$defs/MinMaxByKey"
       },
+      "HydroCapitalCost": {
+        "$ref": "Core/common.json#/$defs/HydroCapitalCost"
+      },
       "StorageCapitalCost": {
         "$ref": "Core/common.json#/$defs/StorageCapitalCost"
       },
