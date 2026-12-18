@@ -54,7 +54,19 @@
       "x-unit": "USD/MWh"
     },
     "unit_size": {
-      "description": "Size of each unit being built. Units: MW.",
+      "description": "Size of each unit of turbine capacity being built. Units: MW.",
+      "type": "number",
+      "default": 0.0,
+      "x-unit": "MW"
+    },
+    "unit_size_reservoir": {
+      "description": "Size of each unit of reservoir energy capacity being built. Units: MWh.",
+      "type": "number",
+      "default": 0.0,
+      "x-unit": "MWh"
+    },
+    "unit_size_pump": {
+      "description": "Size of each unit of pump capacity being built, used by pumped hydro when the pump is sized separately from the turbine. Units: MW.",
       "type": "number",
       "default": 0.0,
       "x-unit": "MW"
