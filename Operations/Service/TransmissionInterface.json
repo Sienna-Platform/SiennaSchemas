@@ -24,13 +24,12 @@
       },
       "x-quantity": "ActivePower"
     },
-    "violation_penalty": {
-      "description": "Penalty cost for violating the flow limits in the interface.",
-      "type": "number"
-    },
     "direction_mapping": {
-      "description": "Dictionary of the line `name`s in the interface and their direction of flow (1 or -1) relative to the flow of the interface.",
+      "description": "Direction of flow (1 or -1) of each member branch relative to the flow of the interface, keyed by the integer id of the member branch written as a decimal string. A member branch that is not listed counts as 1.",
       "type": "object",
+      "propertyNames": {
+        "pattern": "^[0-9]+$"
+      },
       "additionalProperties": {
         "type": "integer"
       }
