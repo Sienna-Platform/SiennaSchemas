@@ -207,6 +207,8 @@ COMPONENT = {
         "Core/common.json", "/$defs/ProductionVariableCostCurve", True,
     ),
     "logical_generation_unit": ("Operations/StaticInjection/LogicalGenerationUnit.json", None, True),
+    "transmission_interface_directions": ("Operations/Service/TransmissionInterface.json", None, True),
+    "transmission_interface_zero_direction": ("Operations/Service/TransmissionInterface.json", None, False),
     "combined_cycle_block_duct_firing": (
         "Operations/SupplementalAttributes/CombinedCycleBlock.json", None, True,
     ),

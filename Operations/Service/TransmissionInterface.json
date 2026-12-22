@@ -31,7 +31,12 @@
         "pattern": "^[0-9]+$"
       },
       "additionalProperties": {
-        "type": "integer"
+        "type": "integer",
+        "minimum": -1,
+        "maximum": 1,
+        "not": {
+          "const": 0
+        }
       }
     },
     "base_power": {
