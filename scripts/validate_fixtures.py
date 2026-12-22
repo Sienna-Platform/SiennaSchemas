@@ -210,6 +210,12 @@ COMPONENT = {
     "combined_cycle_block_duct_firing": (
         "Operations/SupplementalAttributes/CombinedCycleBlock.json", None, True,
     ),
+    "mutually_exclusive_units": (
+        "Operations/SupplementalAttributes/MutuallyExclusiveUnits.json", None, True,
+    ),
+    "mutually_exclusive_units_no_name": (
+        "Operations/SupplementalAttributes/MutuallyExclusiveUnits.json", None, False,
+    ),
 }
 
 

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MutuallyExclusiveUnits",
+  "description": "Supplemental attribute grouping units of which at most one can be on at a time, such as the configurations of one combined cycle plant. The members are the units the attribute is associated with. A unit can be in several sets.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "description": "Unique integer identifier for this supplemental attribute.",
+      "type": "integer"
+    },
+    "name": {
+      "description": "Name of the set.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "name"
+  ]
+}

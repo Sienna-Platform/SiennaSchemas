@@ -95,6 +95,9 @@
       "MotorLoad": {
         "$ref": "Operations/StaticInjection/MotorLoad.json"
       },
+      "MutuallyExclusiveUnits": {
+        "$ref": "Operations/SupplementalAttributes/MutuallyExclusiveUnits.json"
+      },
       "OfflineReserve": {
         "$ref": "Operations/Service/OfflineReserve.json"
       },
