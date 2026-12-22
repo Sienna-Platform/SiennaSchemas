@@ -1,0 +1,12 @@
+{
+  "id": 8,
+  "name": "no_areas",
+  "available": true,
+  "active_power_flow_limits": {
+    "min": -11040.0,
+    "max": 5000.0
+  },
+  "area_ids": [],
+  "base_power": 100.0,
+  "power_units": "NATURAL_UNITS"
+}

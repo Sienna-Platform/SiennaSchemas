@@ -95,6 +95,9 @@
       "MotorLoad": {
         "$ref": "Operations/StaticInjection/MotorLoad.json"
       },
+      "NetInterchangeLimit": {
+        "$ref": "Operations/Service/NetInterchangeLimit.json"
+      },
       "OfflineReserve": {
         "$ref": "Operations/Service/OfflineReserve.json"
       },

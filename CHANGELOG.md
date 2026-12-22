@@ -7,6 +7,11 @@ This project is pre-1.0; any release may change schemas incompatibly.
 
 ## [Unreleased]
 
+### Added
+
+- `NetInterchangeLimit`: a minimum and a maximum on the net active power interchange of a group of
+  areas (`area_ids`). Positive means export.
+
 ## [0.6.1] - 2026-12-18
 
 0.6.1 adds units to the vocabulary. Documents written at 0.6.0 read at 0.6.1.
