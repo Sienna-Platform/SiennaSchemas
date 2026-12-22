@@ -1,0 +1,15 @@
+{
+  "id": 9,
+  "name": "interface",
+  "available": true,
+  "active_power_flow_limits": {
+    "min": -100.0,
+    "max": 100.0
+  },
+  "direction_mapping": {
+    "12": 1,
+    "13": -1
+  },
+  "base_power": 100.0,
+  "power_units": "NATURAL_UNITS"
+}
