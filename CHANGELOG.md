@@ -7,6 +7,10 @@ This project is pre-1.0; any release may change schemas incompatibly.
 
 ## [Unreleased]
 
+### Added
+
+- `MutuallyExclusiveUnits`: a set of units (`unit_ids`) of which at most one can be on.
+
 ## [0.6.1] - 2026-12-18
 
 0.6.1 adds units to the vocabulary. Documents written at 0.6.0 read at 0.6.1.
