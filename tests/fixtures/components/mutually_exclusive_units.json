@@ -1,0 +1,10 @@
+{
+  "id": 7,
+  "name": "cc_1",
+  "available": true,
+  "unit_ids": [
+    1,
+    2,
+    3
+  ]
+}
