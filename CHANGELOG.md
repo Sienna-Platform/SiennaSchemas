@@ -7,6 +7,18 @@ This project is pre-1.0; any release may change schemas incompatibly.
 
 ## [Unreleased]
 
+### Added
+
+- `OUT` in `OperationalStates`: the unit is out of service, with no power and no ancillary
+  services. `available = false` still leaves the component out of the model.
+- `NOT_COMMITTABLE` in `CommitmentModes`: the unit stays off and cannot be committed, but it can
+  supply off-line ancillary services.
+
+### Changed
+
+- The descriptions of `OperationalStates` and `CommitmentModes` say what each value lets a
+  scheduling model do. No existing value is renamed or removed.
+
 ## [0.6.1] - 2026-12-18
 
 0.6.1 adds units to the vocabulary. Documents written at 0.6.0 read at 0.6.1.
