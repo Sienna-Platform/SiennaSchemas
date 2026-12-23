@@ -133,6 +133,7 @@ COMPONENT = {
     "area_with_interchange": ("Core/Topology/Area.json", None, True),
     "area_null_interchange": ("Core/Topology/Area.json", None, True),
     "net_interchange_limit": ("Operations/Service/NetInterchangeLimit.json", None, True),
+    "net_interchange_limit_import_only": ("Operations/Service/NetInterchangeLimit.json", None, True),
     "net_interchange_limit_no_areas": ("Operations/Service/NetInterchangeLimit.json", None, False),
     "series_compensator_fixed": ("Operations/Branch/SeriesCompensator.json", None, True),
     "series_compensator_bypassed": ("Operations/Branch/SeriesCompensator.json", None, True),

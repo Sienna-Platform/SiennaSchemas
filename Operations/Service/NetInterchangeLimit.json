@@ -15,7 +15,7 @@
       "type": "boolean"
     },
     "active_power_flow_limits": {
-      "description": "Minimum and maximum net active power export of the group. Positive means the group exports power, so an import limit is a negative minimum. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
+      "description": "Minimum and maximum net active power export of the group. Positive means the group exports power, so an import limit is a negative minimum. An absent `min` or `max` means no limit on that side. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .",
       "$ref": "../../Core/common.json#/$defs/MinMax",
       "x-unit-discriminator": "power_units",
       "x-units": {

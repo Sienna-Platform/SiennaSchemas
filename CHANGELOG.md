@@ -10,7 +10,7 @@ This project is pre-1.0; any release may change schemas incompatibly.
 ### Added
 
 - `NetInterchangeLimit`: a minimum and a maximum on the net active power interchange of a group of
-  areas (`area_ids`). Positive means export.
+  areas (`area_ids`). Positive means export. An absent `min` or `max` means no limit on that side.
 
 ## [0.6.1] - 2026-12-18
 
