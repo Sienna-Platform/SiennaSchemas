@@ -1,0 +1,16 @@
+{
+  "id": 7,
+  "name": "group_import_export",
+  "available": true,
+  "active_power_flow_limits": {
+    "min": -11040.0,
+    "max": 5000.0
+  },
+  "area_ids": [
+    1,
+    2,
+    3
+  ],
+  "base_power": 100.0,
+  "power_units": "NATURAL_UNITS"
+}

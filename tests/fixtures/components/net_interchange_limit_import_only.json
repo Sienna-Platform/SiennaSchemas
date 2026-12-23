@@ -1,0 +1,13 @@
+{
+  "id": 9,
+  "name": "import_only",
+  "available": true,
+  "active_power_flow_limits": {
+    "min": -11040.0
+  },
+  "area_ids": [
+    1
+  ],
+  "base_power": 100.0,
+  "power_units": "NATURAL_UNITS"
+}
