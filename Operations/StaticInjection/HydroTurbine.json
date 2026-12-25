@@ -74,7 +74,14 @@
     },
     "reactive_power_limits": {
       "description": "Minimum and maximum reactive power limits. Set to `null` if not applicable. in psy5 a required param with an option to be nothing. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .",
-      "$ref": "../../Core/common.json#/$defs/MinMax",
+      "anyOf": [
+        {
+          "$ref": "../../Core/common.json#/$defs/MinMax"
+        },
+        {
+          "type": "null"
+        }
+      ],
       "x-unit-discriminator": "power_units",
       "x-units": {
         "NATURAL_UNITS": "MVAr",
@@ -156,7 +163,14 @@
     },
     "outflow_limits": {
       "description": "Turbine outflow limits. Set to `null` if not applicable. Units: m3/s.",
-      "$ref": "../../Core/common.json#/$defs/MinMax",
+      "anyOf": [
+        {
+          "$ref": "../../Core/common.json#/$defs/MinMax"
+        },
+        {
+          "type": "null"
+        }
+      ],
       "x-unit": "m3/s"
     },
     "efficiency": {

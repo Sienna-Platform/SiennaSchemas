@@ -210,6 +210,18 @@ COMPONENT = {
     "combined_cycle_block_duct_firing": (
         "Operations/SupplementalAttributes/CombinedCycleBlock.json", None, True,
     ),
+    "impedance_correction_tap_ratio": (
+        "Operations/SupplementalAttributes/ImpedanceCorrectionData.json", None, True,
+    ),
+    "impedance_correction_phase_shift": (
+        "Operations/SupplementalAttributes/ImpedanceCorrectionData.json", None, True,
+    ),
+    "impedance_correction_tap_ratio_both_curves": (
+        "Operations/SupplementalAttributes/ImpedanceCorrectionData.json", None, False,
+    ),
+    "impedance_correction_phase_shift_both_curves": (
+        "Operations/SupplementalAttributes/ImpedanceCorrectionData.json", None, False,
+    ),
 }
 
 

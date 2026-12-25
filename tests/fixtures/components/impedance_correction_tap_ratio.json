@@ -1,0 +1,19 @@
+{
+  "id": 1,
+  "table_number": 1,
+  "transformer_winding": "TR2W_WINDING",
+  "transformer_control_mode": "TAP_RATIO",
+  "tap_ratio_correction_curve": {
+    "function_type": "PIECEWISE_LINEAR",
+    "points": [
+      {
+        "x": 0.9,
+        "y": 1.0
+      },
+      {
+        "x": 1.1,
+        "y": 1.1
+      }
+    ]
+  }
+}

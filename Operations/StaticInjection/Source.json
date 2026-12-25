@@ -72,7 +72,14 @@
         "min": 0.0,
         "max": 0.0
       },
-      "$ref": "../../Core/common.json#/$defs/MinMax",
+      "anyOf": [
+        {
+          "$ref": "../../Core/common.json#/$defs/MinMax"
+        },
+        {
+          "type": "null"
+        }
+      ],
       "x-unit-discriminator": "power_units",
       "x-units": {
         "NATURAL_UNITS": "MVAr",
