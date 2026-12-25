@@ -65,6 +65,13 @@
             "type": "object"
           }
         }
+      },
+      "else": {
+        "properties": {
+          "tap_ratio_correction_curve": {
+            "type": "null"
+          }
+        }
       }
     },
     {
@@ -85,6 +92,13 @@
         "properties": {
           "phase_angle_correction_curve": {
             "type": "object"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "phase_angle_correction_curve": {
+            "type": "null"
           }
         }
       }

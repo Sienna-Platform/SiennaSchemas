@@ -7,6 +7,14 @@ This project is pre-1.0; any release may change schemas incompatibly.
 
 ## [Unreleased]
 
+### Changed
+
+- `reactive_power_limits` of the static injections, `outflow_limits` of `HydroTurbine` and
+  `HydroPumpTurbine`, and `switching_times` of `ThermalStandard`, `ThermalMultiStart` and
+  `LogicalGenerationUnit` accept `null`, as their descriptions state.
+- **Breaking:** `ImpedanceCorrectionData` refuses the correction curve that
+  `transformer_control_mode` does not select. A document with both curves no longer validates.
+
 ## [0.6.1] - 2026-12-18
 
 0.6.1 adds units to the vocabulary. Documents written at 0.6.0 read at 0.6.1.
