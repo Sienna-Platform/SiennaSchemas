@@ -12,7 +12,7 @@
       "x-unit": "s"
     },
     "reg": {
-      "description": "Input governor gain",
+      "description": "Permanent droop, the gain of the electrical power in the speed error",
       "type": "number"
     },
     "Kp": {

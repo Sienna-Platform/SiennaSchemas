@@ -46,6 +46,12 @@
       "type": "number",
       "x-unit": "s"
     },
+    "T_vlag": {
+      "description": "Time constant of the lag of the voltage that sets the direction of the current. 0.0 is the published model. Units: s.",
+      "type": "number",
+      "x-unit": "s",
+      "default": 0.001
+    },
     "dbd_pnts": {
       "description": "Voltage deadband thresholds `(dbd1, dbd2)`",
       "$ref": "../../Core/common.json#/$defs/DbdPnts"

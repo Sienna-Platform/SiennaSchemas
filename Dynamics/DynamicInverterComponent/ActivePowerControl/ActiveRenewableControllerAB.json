@@ -6,63 +6,97 @@
       "description": "Unique integer identifier for this component",
       "type": "integer"
     },
+    "Plant_Flag": {
+      "description": "`true`: use the plant control REPC_A. `false`: the reference goes straight to the electrical control. Both outer controls need the same value.",
+      "type": "boolean",
+      "default": true
+    },
     "bus_control": {
       "description": "ACBus identification number for voltage control. `0` identifies the local bus connected to this component.",
-      "type": "integer"
+      "type": "integer",
+      "default": 0
     },
     "from_branch_control": {
       "description": "Monitored branch FROM bus number for line drop compensation (if 0 generator power will be used).",
-      "type": "integer"
+      "type": "integer",
+      "default": 0
     },
     "to_branch_control": {
       "description": "Monitored branch TO bus number for line drop compensation (if 0 generator power will be used).",
-      "type": "integer"
+      "type": "integer",
+      "default": 0
     },
     "branch_id_control": {
-      "description": "Branch circuit id for line drop compensation. If 0 generator power will be used. in psy this is a string representing the branch name",
-      "type": "integer"
+      "description": "Circuit of the branch that the plant control measures.",
+      "type": "string",
+      "default": "0"
     },
     "Freq_Flag": {
       "description": "Frequency Flag for REPCA1: `false`: disable, `true`: enable.",
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "K_pg": {
       "description": "Active power PI control proportional gain.",
-      "type": "number"
+      "type": "number",
+      "default": 0.0
     },
     "K_ig": {
       "description": "Active power PI control integral gain.",
-      "type": "number"
+      "type": "number",
+      "default": 0.0
     },
     "T_p": {
       "description": "Real power measurement filter time constant. Units: s.",
       "type": "number",
-      "x-unit": "s"
+      "x-unit": "s",
+      "default": 0.02
+    },
+    "T_freq": {
+      "description": "Time constant of the measurement of the bus frequency. Units: s.",
+      "type": "number",
+      "x-unit": "s",
+      "default": 0.02
     },
     "fdbd_pnts": {
       "description": "Frequency error dead band thresholds `(fdbd1, fdbd2)`.",
-      "$ref": "../../../Core/common.json#/$defs/FdbdPnts"
+      "$ref": "../../../Core/common.json#/$defs/FdbdPnts",
+      "default": {
+        "fdbd1": 0.0,
+        "fdbd2": 0.0
+      }
     },
     "fe_lim": {
       "description": "Upper/Lower limit on frequency error `(fe_min, fe_max)`.",
-      "$ref": "../../../Core/common.json#/$defs/MinMax"
+      "$ref": "../../../Core/common.json#/$defs/MinMax",
+      "default": {
+        "min": -99.0,
+        "max": 99.0
+      }
     },
     "P_lim": {
       "description": "Upper/Lower limit on power reference `(P_min, P_max)`.",
-      "$ref": "../../../Core/common.json#/$defs/MinMax"
+      "$ref": "../../../Core/common.json#/$defs/MinMax",
+      "default": {
+        "min": -99.0,
+        "max": 99.0
+      }
     },
     "T_g": {
       "description": "Power Controller lag time constant. Units: s.",
       "type": "number",
-      "x-unit": "s"
+      "x-unit": "s",
+      "default": 0.1
     },
     "D_dn": {
       "description": "Droop for over-frequency conditions.",
-      "type": "number"
+      "type": "number",
+      "default": 0.0
     },
     "D_up": {
       "description": "Droop for under-frequency conditions.",
-      "type": "number"
+      "type": "number",
+      "default": 0.0
     },
     "dP_lim": {
       "description": "Upper/Lower limit on power reference ramp rates `(dP_min, dP_max)`.",
@@ -85,22 +119,9 @@
   },
   "required": [
     "id",
-    "bus_control",
-    "from_branch_control",
-    "to_branch_control",
-    "branch_id_control",
-    "Freq_Flag",
-    "K_pg",
-    "K_ig",
-    "T_p",
-    "fdbd_pnts",
-    "fe_lim",
-    "P_lim",
-    "T_g",
-    "D_dn",
-    "D_up",
     "dP_lim",
-    "P_lim_inner"
+    "P_lim_inner",
+    "T_pord"
   ],
   "title": "ActiveRenewableControllerAB",
   "type": "object"

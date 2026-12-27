@@ -182,7 +182,8 @@
     "db",
     "Tsa",
     "Tsb",
-    "R_lim"
+    "R_lim",
+    "R"
   ],
   "title": "GeneralGovModel",
   "type": "object"

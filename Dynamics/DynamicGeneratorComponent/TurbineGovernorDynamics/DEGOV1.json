@@ -85,7 +85,8 @@
     "Td",
     "T_lim",
     "R",
-    "Te"
+    "Te",
+    "droop_flag"
   ],
   "title": "DEGOV1",
   "type": "object"
