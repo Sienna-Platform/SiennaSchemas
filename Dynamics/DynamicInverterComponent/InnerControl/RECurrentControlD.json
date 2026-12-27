@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RECurrentControlD",
+  "description": "Current control of the WECC generic electrical control REEC_D for wind, solar and battery units: the voltage dip logic, the control of the voltage and the current limits. WECC memo RES Modeling Updates, Rev27b, February 2023, Figure 3.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "description": "Unique integer identifier for this component",
+      "type": "integer"
+    },
+    "Q_Flag": {
+      "description": "`true`: PI control of the voltage. `false`: reactive power divided by voltage.",
+      "type": "boolean"
+    },
+    "PQ_Flag": {
+      "description": "Priority in the current limit. `true`: active current, `false`: reactive current.",
+      "type": "boolean"
+    },
+    "VC_Flag": {
+      "description": "`true`: line drop compensation. `false`: reactive droop.",
+      "type": "boolean"
+    },
+    "Vdip_lim": {
+      "description": "Voltages `(Vdip, Vup)` that start the voltage dip logic. `(-1, 2)` disables it. In pu.",
+      "$ref": "../../../Core/common.json#/$defs/MinMax"
+    },
+    "T_rv": {
+      "description": "Time constant of the voltage measurement. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "dbd_pnts": {
+      "description": "Dead band `(dbd1, dbd2)` of the reactive injection. In pu.",
+      "$ref": "../../../Core/common.json#/$defs/DbdPnts"
+    },
+    "K_qv": {
+      "description": "Gain of the reactive injection. In pu.",
+      "type": "number"
+    },
+    "Iqinj_lim": {
+      "description": "Limits `(Iql1, Iqh1)` of the reactive injection. In pu.",
+      "$ref": "../../../Core/common.json#/$defs/MinMax"
+    },
+    "V_ref0": {
+      "description": "Voltage reference of the injection. Zero means the voltage at the start. In pu.",
+      "type": "number"
+    },
+    "K_vp": {
+      "description": "Proportional gain of the voltage control. In pu.",
+      "type": "number"
+    },
+    "K_vi": {
+      "description": "Integral gain of the voltage control. In pu/s.",
+      "type": "number"
+    },
+    "T_r1": {
+      "description": "Time constant of the compensated voltage. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "T_iq": {
+      "description": "Time constant of the reactive current with `Q_Flag = false`. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "I_max": {
+      "description": "Current limit. In pu.",
+      "type": "number"
+    },
+    "Ke": {
+      "description": "Lowest active current as a part of the highest one: 0 for a generator, up to 1 for a battery.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "R_c": {
+      "description": "Resistance of the line drop compensation. In pu.",
+      "type": "number"
+    },
+    "X_c": {
+      "description": "Reactance of the line drop compensation. In pu.",
+      "type": "number"
+    },
+    "K_c": {
+      "description": "Gain of the reactive droop. In pu.",
+      "type": "number"
+    },
+    "VDL_q": {
+      "description": "Limit of the reactive current by voltage, as points `(x = V, y = I)`. Empty means no limit. In pu.",
+      "type": "array",
+      "items": {
+        "$ref": "../../../Core/common.json#/$defs/TwoDimensionalFunctionPoint"
+      }
+    },
+    "VDL_p": {
+      "description": "Limit of the active current by voltage, as points `(x = V, y = I)`. Empty means no limit. In pu.",
+      "type": "array",
+      "items": {
+        "$ref": "../../../Core/common.json#/$defs/TwoDimensionalFunctionPoint"
+      }
+    },
+    "Iq_frz": {
+      "description": "Reactive current of the hold with a negative `T_hld`. In pu.",
+      "type": "number",
+      "default": 0.0
+    },
+    "T_hld": {
+      "description": "Time of the hold of the reactive current after a voltage dip. Positive: its last value, negative: `Iq_frz`, zero: no hold. Units: s.",
+      "type": "number",
+      "x-unit": "s",
+      "default": 0.0
+    },
+    "T_hld2": {
+      "description": "Time of the hold of the active current and its limit after a voltage dip. Units: s.",
+      "type": "number",
+      "x-unit": "s",
+      "default": 0.0
+    },
+    "V_blk_lim": {
+      "description": "Voltages `(vblkl, vblkh)` that block the converter. `(-1, 2)` disables it. In pu.",
+      "$ref": "../../../Core/common.json#/$defs/MinMax",
+      "default": {
+        "min": -1.0,
+        "max": 2.0
+      }
+    },
+    "T_blk": {
+      "description": "Delay from the return of the voltage to the end of the block. Units: s.",
+      "type": "number",
+      "x-unit": "s",
+      "default": 0.0
+    }
+  },
+  "required": [
+    "id",
+    "Q_Flag",
+    "PQ_Flag",
+    "VC_Flag",
+    "Vdip_lim",
+    "T_rv",
+    "dbd_pnts",
+    "K_qv",
+    "Iqinj_lim",
+    "V_ref0",
+    "K_vp",
+    "K_vi",
+    "T_r1",
+    "T_iq",
+    "I_max",
+    "Ke",
+    "R_c",
+    "X_c",
+    "K_c",
+    "VDL_q",
+    "VDL_p"
+  ]
+}

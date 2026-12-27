@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RenewableEnergyConverterTypeC",
+  "description": "Generic converter of a grid-following inverter in a weak grid (REGC_C): a voltage source behind an impedance, with a phase-locked loop and inner current loops. WECC memo RES Modeling Updates, Rev27b, February 2023, Figure 2.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "description": "Unique integer identifier for this component.",
+      "type": "integer"
+    },
+    "T_fltr": {
+      "description": "Time constant of the voltage measurement. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "Rrpwr": {
+      "description": "Rate limit of the recovery of the active current or power. 99 or more means no limit. In pu/s.",
+      "type": "number"
+    },
+    "Rate_Flag": {
+      "description": "`true`: `Rrpwr` limits the active power. `false`: it limits the active current.",
+      "type": "boolean"
+    },
+    "Iqr_lims": {
+      "description": "Rate limits `(Iqr_min, Iqr_max)` of the reactive current. The upper one acts if the reactive power at the start is above zero, the lower one if it is below zero, and none at zero. `(-99, 99)` or wider means no limit. Units: pu/s.",
+      "$ref": "../../../Core/common.json#/$defs/MinMax"
+    },
+    "K_ip": {
+      "description": "Proportional gain of the current loops. In pu.",
+      "type": "number"
+    },
+    "K_ii": {
+      "description": "Integral gain of the current loops. In pu/s.",
+      "type": "number"
+    },
+    "I_max": {
+      "description": "Current limit. In pu.",
+      "type": "number"
+    },
+    "PQ_Flag": {
+      "description": "Priority in the current limit at the network. `true`: active current, `false`: reactive current.",
+      "type": "boolean"
+    },
+    "T_e": {
+      "description": "Time constant of the converter. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "K_ppll": {
+      "description": "Proportional gain of the phase-locked loop. In rad/s/pu.",
+      "type": "number"
+    },
+    "K_ipll": {
+      "description": "Integral gain of the phase-locked loop. In rad/s^2/pu.",
+      "type": "number"
+    },
+    "w_lim": {
+      "description": "Limits `(w_min, w_max)` of the speed deviation of the phase-locked loop. Units: rad/s.",
+      "$ref": "../../../Core/common.json#/$defs/MinMax"
+    },
+    "V_frz": {
+      "description": "Voltage below which the integrator of the phase-locked loop stops. In pu.",
+      "type": "number"
+    },
+    "Q_ref": {
+      "description": "Reactive power at the start, set by the initialization of the dynamic simulation. Units: pu.",
+      "type": "number",
+      "default": 1.0,
+      "x-unit": "pu",
+      "x-quantity": "ReactivePower"
+    }
+  },
+  "required": [
+    "id",
+    "T_fltr",
+    "Rrpwr",
+    "Rate_Flag",
+    "Iqr_lims",
+    "K_ip",
+    "K_ii",
+    "I_max",
+    "PQ_Flag",
+    "T_e",
+    "K_ppll",
+    "K_ipll",
+    "w_lim",
+    "V_frz"
+  ]
+}

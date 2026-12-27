@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "REGFMA1",
+  "description": "WECC generic model of a grid-forming inverter with droop control (REGFM_A1), PNNL-35110: a voltage source behind a reactance, with P-f and Q-V droop, power limits and a transient current limit. Positive sequence only. It has no bus of its own: exactly one static injection device, with the same name, names it in its `dynamic_injector` property, and that device supplies the rest of its data.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "description": "Unique integer identifier for this component.",
+      "type": "integer"
+    },
+    "name": {
+      "description": "Name of the dynamic injection. Must equal the name of the static injection device that names it in `dynamic_injector`.",
+      "type": "string"
+    },
+    "TPf": {
+      "description": "Time constant of the active power measurement filter. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "TQf": {
+      "description": "Time constant of the reactive power measurement filter. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "TVf": {
+      "description": "Time constant of the voltage measurement filter. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "XL": {
+      "description": "Coupling reactance, above zero. Units: pu.",
+      "type": "number",
+      "x-unit": "pu",
+      "exclusiveMinimum": 0,
+      "x-quantity": "Reactance"
+    },
+    "ImaxF": {
+      "description": "Maximum transient output current. Zero means no limit (pu)",
+      "type": "number"
+    },
+    "E_lim": {
+      "description": "Limits of the internal voltage `(Emin, Emax)`. Units: pu.",
+      "$ref": "../../Core/common.json#/$defs/MinMax"
+    },
+    "P_lim": {
+      "description": "Active power limits `(Pmin, Pmax)`. `Pmin` is negative for storage. Units: pu.",
+      "$ref": "../../Core/common.json#/$defs/MinMax"
+    },
+    "Q_lim": {
+      "description": "Reactive power limits `(Qmin, Qmax)`. Units: pu.",
+      "$ref": "../../Core/common.json#/$defs/MinMax"
+    },
+    "mp": {
+      "description": "P-f droop gain (pu)",
+      "type": "number"
+    },
+    "mq": {
+      "description": "Q-V droop gain (pu)",
+      "type": "number"
+    },
+    "kpv": {
+      "description": "Proportional gain of the voltage controller (pu)",
+      "type": "number"
+    },
+    "kiv": {
+      "description": "Integral gain of the voltage controller, above zero (pu/s)",
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "kppmax": {
+      "description": "Proportional gain of the active power limit controllers (pu)",
+      "type": "number"
+    },
+    "kipmax": {
+      "description": "Integral gain of the active power limit controllers (pu/s)",
+      "type": "number"
+    },
+    "kpqmax": {
+      "description": "Proportional gain of the reactive power limit controllers. Its usual value depends on `VFlag` (pu)",
+      "type": "number"
+    },
+    "kiqmax": {
+      "description": "Integral gain of the reactive power limit controllers. Its usual value depends on `VFlag` (pu/s)",
+      "type": "number"
+    },
+    "VFlag": {
+      "description": "`true`: control the terminal voltage. `false`: the droop sets the internal voltage.",
+      "type": "boolean"
+    },
+    "QVFlag": {
+      "description": "`true`: the plant control moves `V_ref`, and `Q_ref` starts at zero. `false`: it moves `Q_ref`, which starts at the reactive power.",
+      "type": "boolean"
+    },
+    "Re": {
+      "description": "Coupling resistance. Units: pu.",
+      "type": "number",
+      "x-unit": "pu",
+      "default": 0.0,
+      "x-quantity": "Resistance"
+    },
+    "P_ref": {
+      "description": "Active power reference, set by the initialization of the dynamic simulation. Units: pu.",
+      "type": "number",
+      "x-unit": "pu",
+      "default": 1.0,
+      "x-quantity": "ActivePower"
+    },
+    "V_ref": {
+      "description": "Voltage reference, set by the initialization of the dynamic simulation. Units: pu.",
+      "type": "number",
+      "x-unit": "pu",
+      "default": 1.0,
+      "x-quantity": "Voltage"
+    },
+    "Q_ref": {
+      "description": "Reactive power reference, set by the initialization of the dynamic simulation. Units: pu.",
+      "type": "number",
+      "x-unit": "pu",
+      "default": 0.0,
+      "x-quantity": "ReactivePower"
+    },
+    "frequency_ref": {
+      "description": "Rated frequency. Must equal the system frequency. Units: Hz.",
+      "type": "number",
+      "x-unit": "Hz"
+    },
+    "base_power": {
+      "description": "Base power of all per unit values of this model. Equal to the `base_power` of the static injection device that names this model. Units: MVA.",
+      "type": "number",
+      "x-unit": "MVA",
+      "exclusiveMinimum": 0
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "TPf",
+    "TQf",
+    "TVf",
+    "XL",
+    "ImaxF",
+    "E_lim",
+    "P_lim",
+    "Q_lim",
+    "mp",
+    "mq",
+    "kpv",
+    "kiv",
+    "kppmax",
+    "kipmax",
+    "kpqmax",
+    "kiqmax",
+    "VFlag",
+    "QVFlag",
+    "base_power"
+  ]
+}

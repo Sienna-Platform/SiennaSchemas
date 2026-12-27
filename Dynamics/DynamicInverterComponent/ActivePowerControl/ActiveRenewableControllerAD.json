@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ActiveRenewableControllerAD",
+  "description": "Active power part of the WECC generic electrical control REEC_D, with the plant control REPC_A. WECC memo RES Modeling Updates, Rev27b, February 2023, Figure 3.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "description": "Unique integer identifier for this component",
+      "type": "integer"
+    },
+    "P_Flag": {
+      "description": "`true`: multiply the active power by the turbine speed.",
+      "type": "boolean"
+    },
+    "dP_lim": {
+      "description": "Rate limits of the active power reference. `(-99, 99)` or wider means no limit. In pu/s.",
+      "$ref": "../../../Core/common.json#/$defs/MinMax"
+    },
+    "P_lim_inner": {
+      "description": "Limits of the power order. A battery has a negative minimum. In pu.",
+      "$ref": "../../../Core/common.json#/$defs/MinMax"
+    },
+    "T_pord": {
+      "description": "Time constant of the power order. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "Plant_Flag": {
+      "description": "`true`: use the plant control REPC_A. `false`: the reference goes straight to the electrical control. Both outer controls need the same value.",
+      "type": "boolean",
+      "default": true
+    },
+    "bus_control": {
+      "description": "Bus that the plant control measures. `0` is the bus of the device.",
+      "type": "integer",
+      "default": 0
+    },
+    "from_branch_control": {
+      "description": "From bus of the branch that the plant control measures. `0` is the output of the device.",
+      "type": "integer",
+      "default": 0
+    },
+    "to_branch_control": {
+      "description": "To bus of the branch that the plant control measures. `0` is the output of the device.",
+      "type": "integer",
+      "default": 0
+    },
+    "branch_id_control": {
+      "description": "Circuit of the branch that the plant control measures.",
+      "type": "string",
+      "default": "0"
+    },
+    "Freq_Flag": {
+      "description": "`true`: the plant control sets the active power. `false`: `P_ref` goes straight to the electrical control.",
+      "type": "boolean",
+      "default": false
+    },
+    "K_pg": {
+      "description": "Proportional gain of the active power control of the plant. In pu.",
+      "type": "number",
+      "default": 0.0
+    },
+    "K_ig": {
+      "description": "Integral gain of the active power control of the plant. In pu/s.",
+      "type": "number",
+      "default": 0.0
+    },
+    "T_p": {
+      "description": "Time constant of the active power that the plant control measures. Units: s.",
+      "type": "number",
+      "x-unit": "s",
+      "default": 0.02
+    },
+    "fdbd_pnts": {
+      "description": "Dead band `(fdbd1, fdbd2)` of the frequency error. In pu.",
+      "$ref": "../../../Core/common.json#/$defs/FdbdPnts",
+      "default": {
+        "fdbd1": 0.0,
+        "fdbd2": 0.0
+      }
+    },
+    "fe_lim": {
+      "description": "Limits of the active power error. In pu.",
+      "$ref": "../../../Core/common.json#/$defs/MinMax",
+      "default": {
+        "min": -99.0,
+        "max": 99.0
+      }
+    },
+    "P_lim": {
+      "description": "Limits of the active power output of the plant control. In pu.",
+      "$ref": "../../../Core/common.json#/$defs/MinMax",
+      "default": {
+        "min": -99.0,
+        "max": 99.0
+      }
+    },
+    "T_g": {
+      "description": "Time constant of the active power output of the plant control. Units: s.",
+      "type": "number",
+      "x-unit": "s",
+      "default": 0.1
+    },
+    "D_dn": {
+      "description": "Droop above the nominal frequency. In pu.",
+      "type": "number",
+      "default": 0.0
+    },
+    "D_up": {
+      "description": "Droop below the nominal frequency. In pu.",
+      "type": "number",
+      "default": 0.0
+    },
+    "P_ref": {
+      "description": "Reference of the active power, set by the initialization of the dynamic simulation. Units: pu.",
+      "type": "number",
+      "default": 1.0,
+      "x-unit": "pu",
+      "x-quantity": "ActivePower"
+    }
+  },
+  "required": [
+    "id",
+    "P_Flag",
+    "dP_lim",
+    "P_lim_inner",
+    "T_pord"
+  ]
+}

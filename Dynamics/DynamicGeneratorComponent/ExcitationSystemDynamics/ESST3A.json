@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ESST3A",
+  "description": "IEEE Type ST3A static exciter: a voltage regulator, an inner field voltage regulator, and a controlled rectifier with a compound source, which uses the voltage and the current of the terminal. ESST3A in PSS/E.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "description": "Unique integer identifier for this component.",
+      "type": "integer"
+    },
+    "Tr": {
+      "description": "Voltage measurement time constant. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "Vi_lim": {
+      "description": "Limits of the voltage error `(Vi_min, Vi_max)`. Units: pu.",
+      "$ref": "../../../Core/common.json#/$defs/MinMax"
+    },
+    "Km": {
+      "description": "Gain of the inner regulator, above zero.",
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "Tc": {
+      "description": "Lead time constant of the regulator. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "Tb": {
+      "description": "Lag time constant of the regulator. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "Ka": {
+      "description": "Gain of the regulator, above zero.",
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "Ta": {
+      "description": "Time constant of the regulator. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "Vr_lim": {
+      "description": "Limits of the regulator output `(Vr_min, Vr_max)`. Units: pu.",
+      "$ref": "../../../Core/common.json#/$defs/MinMax"
+    },
+    "Kg": {
+      "description": "Feedback gain of the inner regulator.",
+      "type": "number"
+    },
+    "Kp": {
+      "description": "Gain of the voltage in the source.",
+      "type": "number"
+    },
+    "Ki": {
+      "description": "Gain of the current in the source.",
+      "type": "number"
+    },
+    "VB_max": {
+      "description": "Maximum source voltage. Units: pu.",
+      "type": "number"
+    },
+    "Kc": {
+      "description": "Rectifier loading factor proportional to the commutating reactance.",
+      "type": "number"
+    },
+    "Xl": {
+      "description": "Reactance of the source. Units: pu.",
+      "type": "number"
+    },
+    "VG_max": {
+      "description": "Maximum feedback voltage of the inner regulator. Units: pu.",
+      "type": "number"
+    },
+    "thetap": {
+      "description": "Phase angle of the voltage gain `Kp`. Units: degrees.",
+      "type": "number"
+    },
+    "Tm": {
+      "description": "Time constant of the inner regulator, above zero. Units: s.",
+      "type": "number",
+      "x-unit": "s",
+      "exclusiveMinimum": 0
+    },
+    "Vm_lim": {
+      "description": "Limits of the inner regulator output `(Vm_min, Vm_max)`. Units: pu.",
+      "$ref": "../../../Core/common.json#/$defs/MinMax"
+    },
+    "V_ref": {
+      "description": "Reference Voltage Set-point. Units: pu.",
+      "default": 1.0,
+      "type": "number",
+      "x-unit": "pu",
+      "x-quantity": "Voltage"
+    }
+  },
+  "required": [
+    "id",
+    "Tr",
+    "Vi_lim",
+    "Km",
+    "Tc",
+    "Tb",
+    "Ka",
+    "Ta",
+    "Vr_lim",
+    "Kg",
+    "Kp",
+    "Ki",
+    "VB_max",
+    "Kc",
+    "Xl",
+    "VG_max",
+    "thetap",
+    "Tm",
+    "Vm_lim"
+  ]
+}
