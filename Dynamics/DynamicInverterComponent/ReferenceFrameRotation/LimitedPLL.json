@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LimitedPLL",
+  "description": "Phase-Locked Loop (PLL) with limits of its frequency, which holds its angle at low voltage (WECC model REGFM_B1, UNIFI-2024-6-1, Figure 4).",
+  "type": "object",
+  "properties": {
+    "id": {
+      "description": "Unique integer identifier for this component.",
+      "type": "integer"
+    },
+    "kp_pll": {
+      "description": "Proportional gain, above zero (pu)",
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "ki_pll": {
+      "description": "Integral gain (pu/s)",
+      "type": "number"
+    },
+    "dw_lim": {
+      "description": "Limits of the frequency deviation, below and above zero. Units: pu.",
+      "$ref": "../../../Core/common.json#/$defs/MinMax"
+    },
+    "V_frz": {
+      "description": "Voltage below which the input is zero and the angle stops. Zero or less means never (pu)",
+      "type": "number"
+    }
+  },
+  "required": [
+    "id",
+    "kp_pll",
+    "ki_pll",
+    "dw_lim",
+    "V_frz"
+  ]
+}

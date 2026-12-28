@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ActiveGridFormingControllerB",
+  "description": "Active power control of a grid-forming inverter with virtual synchronous machine control (WECC model REGFM_B1, UNIFI-2024-6-1, Figure 2): a swing equation with damping, transient damping and a P-f droop.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "description": "Unique integer identifier for this component.",
+      "type": "integer"
+    },
+    "wFlag": {
+      "description": "Input of the P-f droop. `true`: frequency of the PLL. `false`: virtual speed.",
+      "type": "boolean"
+    },
+    "FFlag": {
+      "description": "`true`: the P-f droop is on.",
+      "type": "boolean"
+    },
+    "mp": {
+      "description": "P-f droop gain, above zero with `FFlag = true` (pu)",
+      "type": "number"
+    },
+    "Tp": {
+      "description": "Time constant of the P-f droop. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "H": {
+      "description": "Inertia constant, above zero. Units: s.",
+      "type": "number",
+      "x-unit": "s",
+      "exclusiveMinimum": 0
+    },
+    "D1": {
+      "description": "Damping (pu)",
+      "type": "number"
+    },
+    "D2": {
+      "description": "Transient damping (pu)",
+      "type": "number"
+    },
+    "wD": {
+      "description": "Corner of the transient damping. At zero, `D2` is a permanent damping (1/s)",
+      "type": "number"
+    },
+    "dw_lim": {
+      "description": "Limits of the deviation of the virtual speed, below and above zero. Units: pu.",
+      "$ref": "../../../Core/common.json#/$defs/MinMax"
+    },
+    "TPf": {
+      "description": "Time constant of the active power measurement filter. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "P_ref": {
+      "description": "Active power reference, set by the initialization of the dynamic simulation. Units: pu.",
+      "type": "number",
+      "x-unit": "pu",
+      "default": 1.0,
+      "x-quantity": "ActivePower"
+    }
+  },
+  "required": [
+    "id",
+    "wFlag",
+    "FFlag",
+    "mp",
+    "Tp",
+    "H",
+    "D1",
+    "D2",
+    "wD",
+    "dw_lim",
+    "TPf"
+  ]
+}

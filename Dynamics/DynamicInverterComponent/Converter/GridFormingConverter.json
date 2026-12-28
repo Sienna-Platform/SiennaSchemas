@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "GridFormingConverter",
-  "description": "Converter of a grid-forming inverter: a voltage source behind the impedance of its `RLFilter`, with a transient limit of the current (WECC model REGFM_A1, PNNL-35110, Figure 4). Positive sequence only.",
+  "description": "Converter of a grid-forming inverter: a voltage source behind the impedance of its `RLFilter`, with a transient limit of the current (WECC models REGFM_A1, PNNL-35110, and REGFM_B1, UNIFI-2024-6-1). Positive sequence only.",
   "type": "object",
   "properties": {
     "id": {

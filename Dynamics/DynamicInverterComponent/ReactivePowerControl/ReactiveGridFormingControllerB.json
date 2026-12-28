@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ReactiveGridFormingControllerB",
+  "description": "Reactive power control of a grid-forming inverter with virtual synchronous machine control (WECC model REGFM_B1, UNIFI-2024-6-1, Figure 3): a droop of the voltage with the reactive power or with the reactive current. Its output is the voltage reference of the inner control.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "description": "Unique integer identifier for this component.",
+      "type": "integer"
+    },
+    "VdrpFlag": {
+      "description": "Input of the Q-V droop. `true`: reactive current. `false`: reactive power.",
+      "type": "boolean"
+    },
+    "QVFlag": {
+      "description": "`true`: the plant control moves `V_ref`, and `Q_ref` starts at zero. `false`: it moves `Q_ref`, which starts at the reactive power. No effect with `VdrpFlag = true`.",
+      "type": "boolean"
+    },
+    "mq": {
+      "description": "Q-V droop gain. With `VdrpFlag = true` it is a virtual impedance (pu)",
+      "type": "number"
+    },
+    "TQf": {
+      "description": "Time constant of the reactive power measurement filter. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "V_ref": {
+      "description": "Voltage reference, set by the initialization of the dynamic simulation. Units: pu.",
+      "type": "number",
+      "x-unit": "pu",
+      "default": 1.0,
+      "x-quantity": "Voltage"
+    },
+    "Q_ref": {
+      "description": "Reactive power reference, set by the initialization of the dynamic simulation. Units: pu.",
+      "type": "number",
+      "x-unit": "pu",
+      "default": 0.0,
+      "x-quantity": "ReactivePower"
+    }
+  },
+  "required": [
+    "id",
+    "VdrpFlag",
+    "QVFlag",
+    "mq",
+    "TQf"
+  ]
+}

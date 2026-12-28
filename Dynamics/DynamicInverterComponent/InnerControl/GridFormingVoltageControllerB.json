@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GridFormingVoltageControllerB",
+  "description": "Inner control of a grid-forming inverter with virtual synchronous machine control (WECC model REGFM_B1, UNIFI-2024-6-1, Figures 3, 5 and 6): a control of the terminal voltage that sets the magnitude of the internal voltage, with limits of the active and reactive current in steady state.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "description": "Unique integer identifier for this component.",
+      "type": "integer"
+    },
+    "PQFlag": {
+      "description": "Priority in the steady-state current limit. `true`: active current. `false`: reactive current.",
+      "type": "boolean"
+    },
+    "ESFlag": {
+      "description": "`true`: energy storage, which can take active power from the network.",
+      "type": "boolean"
+    },
+    "kpv": {
+      "description": "Proportional gain of the voltage controller (pu)",
+      "type": "number"
+    },
+    "kiv": {
+      "description": "Integral gain of the voltage controller, above zero (pu/s)",
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "ImaxSS": {
+      "description": "Current limit in steady state. Zero or less means one divided by the reactance `lf` of the filter (pu)",
+      "type": "number"
+    },
+    "kf": {
+      "description": "Part of `ImaxSS` for the current with priority. Zero means 1.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "kI": {
+      "description": "Integral gain of the active current limit, above zero (pu/s)",
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "Ke": {
+      "description": "Factor of the limit of negative active current.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "TVf": {
+      "description": "Time constant of the voltage measurement filter. The simulation uses at least 0.001 s. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "TIf": {
+      "description": "Time constant of the current measurement filter. The simulation uses at least 0.001 s. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    }
+  },
+  "required": [
+    "id",
+    "PQFlag",
+    "ESFlag",
+    "kpv",
+    "kiv",
+    "ImaxSS",
+    "kf",
+    "kI",
+    "Ke",
+    "TVf",
+    "TIf"
+  ]
+}

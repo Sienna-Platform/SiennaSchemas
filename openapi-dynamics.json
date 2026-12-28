@@ -47,6 +47,9 @@
       "ReducedOrderPLL": {
         "$ref": "Dynamics/DynamicInverterComponent/ReferenceFrameRotation/ReducedOrderPLL.json"
       },
+      "LimitedPLL": {
+        "$ref": "Dynamics/DynamicInverterComponent/ReferenceFrameRotation/LimitedPLL.json"
+      },
       "CurrentModeControl": {
         "$ref": "Dynamics/DynamicInverterComponent/InnerControl/CurrentModeControl.json"
       },
@@ -61,6 +64,9 @@
       },
       "GridFormingVoltageControllerA": {
         "$ref": "Dynamics/DynamicInverterComponent/InnerControl/GridFormingVoltageControllerA.json"
+      },
+      "GridFormingVoltageControllerB": {
+        "$ref": "Dynamics/DynamicInverterComponent/InnerControl/GridFormingVoltageControllerB.json"
       },
       "ActivePowerDroop": {
         "$ref": "Dynamics/DynamicInverterComponent/ActivePowerControl/ActivePowerDroop.json"
@@ -95,6 +101,9 @@
       "ReactiveGridFormingControllerA": {
         "$ref": "Dynamics/DynamicInverterComponent/ReactivePowerControl/ReactiveGridFormingControllerA.json"
       },
+      "ReactiveGridFormingControllerB": {
+        "$ref": "Dynamics/DynamicInverterComponent/ReactivePowerControl/ReactiveGridFormingControllerB.json"
+      },
       "VirtualInertia": {
         "$ref": "Dynamics/DynamicInverterComponent/ActivePowerControl/VirtualInertia.json"
       },
@@ -106,6 +115,9 @@
       },
       "ActiveGridFormingControllerA": {
         "$ref": "Dynamics/DynamicInverterComponent/ActivePowerControl/ActiveGridFormingControllerA.json"
+      },
+      "ActiveGridFormingControllerB": {
+        "$ref": "Dynamics/DynamicInverterComponent/ActivePowerControl/ActiveGridFormingControllerB.json"
       },
       "HybridOutputCurrentLimiter": {
         "$ref": "Dynamics/DynamicInverterComponent/CurrentLimitation/HybridOutputCurrentLimiter.json"
@@ -385,9 +397,6 @@
       },
       "GenericDER": {
         "$ref": "Dynamics/DynamicInjection/GenericDER.json"
-      },
-      "REGFMB1": {
-        "$ref": "Dynamics/DynamicInjection/REGFMB1.json"
       },
       "TwoDimensionalFunctionPoint": {
         "$ref": "Core/common.json#/$defs/TwoDimensionalFunctionPoint"
