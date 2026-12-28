@@ -179,6 +179,15 @@
       "ESST3A": {
         "$ref": "Dynamics/DynamicGeneratorComponent/ExcitationSystemDynamics/ESST3A.json"
       },
+      "ESAC7C": {
+        "$ref": "Dynamics/DynamicGeneratorComponent/ExcitationSystemDynamics/ESAC7C.json"
+      },
+      "ESST4C": {
+        "$ref": "Dynamics/DynamicGeneratorComponent/ExcitationSystemDynamics/ESST4C.json"
+      },
+      "REXS": {
+        "$ref": "Dynamics/DynamicGeneratorComponent/ExcitationSystemDynamics/REXS.json"
+      },
       "AndersonFouadMachine": {
         "$ref": "Dynamics/DynamicGeneratorComponent/SynchronousMachineDynamics/AndersonFouadMachine.json"
       },
@@ -223,6 +232,12 @@
       },
       "SimpleMarconatoMachine": {
         "$ref": "Dynamics/DynamicGeneratorComponent/SynchronousMachineDynamics/SimpleMarconatoMachine.json"
+      },
+      "GENTPJ": {
+        "$ref": "Dynamics/DynamicGeneratorComponent/SynchronousMachineDynamics/GENTPJ.json"
+      },
+      "GENQEC": {
+        "$ref": "Dynamics/DynamicGeneratorComponent/SynchronousMachineDynamics/GENQEC.json"
       },
       "IEEEST": {
         "$ref": "Dynamics/DynamicGeneratorComponent/PowerSystemStabilizerDynamics/IEEEST.json"
@@ -289,6 +304,18 @@
       },
       "WPIDHY": {
         "$ref": "Dynamics/DynamicGeneratorComponent/TurbineGovernorDynamics/WPIDHY.json"
+      },
+      "GGOV3": {
+        "$ref": "Dynamics/DynamicGeneratorComponent/TurbineGovernorDynamics/GGOV3.json"
+      },
+      "HYG3": {
+        "$ref": "Dynamics/DynamicGeneratorComponent/TurbineGovernorDynamics/HYG3.json"
+      },
+      "HYGOV4": {
+        "$ref": "Dynamics/DynamicGeneratorComponent/TurbineGovernorDynamics/HYGOV4.json"
+      },
+      "HYGOVR": {
+        "$ref": "Dynamics/DynamicGeneratorComponent/TurbineGovernorDynamics/HYGOVR.json"
       },
       "FrequencyRideThroughPnts": {
         "$ref": "Dynamics/DynamicInjection/GenericDER.json#/$defs/FrequencyRideThroughPnts"

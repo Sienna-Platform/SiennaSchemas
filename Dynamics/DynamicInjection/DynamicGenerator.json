@@ -43,6 +43,20 @@
       "type": "number",
       "exclusiveMinimum": 0,
       "x-unit": "MVA"
+    },
+    "R_comp": {
+      "description": "Compensation resistance of the exciter, which controls `|V - (R_comp + j X_comp) I|`, with the current `I` out of the generator, on the base power of the generator. A negative `X_comp` shares the reactive power of parallel units. Units: pu.",
+      "default": 0.0,
+      "type": "number",
+      "x-unit": "pu",
+      "x-quantity": "Resistance"
+    },
+    "X_comp": {
+      "description": "Compensation reactance of the exciter, which controls `|V - (R_comp + j X_comp) I|`, with the current `I` out of the generator, on the base power of the generator. A negative `X_comp` shares the reactive power of parallel units. Units: pu.",
+      "default": 0.0,
+      "type": "number",
+      "x-unit": "pu",
+      "x-quantity": "Reactance"
     }
   },
   "required": [
