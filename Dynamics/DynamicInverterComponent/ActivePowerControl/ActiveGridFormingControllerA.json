@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ActiveGridFormingControllerA",
+  "description": "Active power control of a grid-forming inverter with droop (WECC model REGFM_A1, PNNL-35110, Figure 3 (a)): a P-f droop with controllers of the active power limits.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "description": "Unique integer identifier for this component.",
+      "type": "integer"
+    },
+    "TPf": {
+      "description": "Time constant of the active power measurement filter. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "mp": {
+      "description": "P-f droop gain (pu)",
+      "type": "number"
+    },
+    "P_lim": {
+      "description": "Active power limits `(Pmin, Pmax)`. `Pmin` is negative for storage. Units: pu.",
+      "$ref": "../../../Core/common.json#/$defs/MinMax"
+    },
+    "kppmax": {
+      "description": "Proportional gain of the active power limit controllers (pu)",
+      "type": "number"
+    },
+    "kipmax": {
+      "description": "Integral gain of the active power limit controllers (pu/s)",
+      "type": "number"
+    },
+    "P_ref": {
+      "description": "Active power reference, set by the initialization of the dynamic simulation. Units: pu.",
+      "type": "number",
+      "x-unit": "pu",
+      "default": 1.0,
+      "x-quantity": "ActivePower"
+    }
+  },
+  "required": [
+    "id",
+    "TPf",
+    "mp",
+    "P_lim",
+    "kppmax",
+    "kipmax"
+  ]
+}

@@ -75,7 +75,6 @@ REFERENCES = {
         "turbine_governor_dynamics": "TurbineGovernorDynamics",
         "power_system_stabilizer_dynamics": "PowerSystemStabilizerDynamics",
     },
-    "REGFMA1": {},
     "REGFMB1": {},
     "DynamicInverter": {
         "converter": "Converter",

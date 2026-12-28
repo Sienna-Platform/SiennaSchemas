@@ -20,6 +20,9 @@
       "RenewableEnergyConverterTypeC": {
         "$ref": "Dynamics/DynamicInverterComponent/Converter/RenewableEnergyConverterTypeC.json"
       },
+      "GridFormingConverter": {
+        "$ref": "Dynamics/DynamicInverterComponent/Converter/GridFormingConverter.json"
+      },
       "FixedDCSource": {
         "$ref": "Dynamics/DynamicInverterComponent/DCSource/FixedDCSource.json"
       },
@@ -56,6 +59,9 @@
       "RECurrentControlD": {
         "$ref": "Dynamics/DynamicInverterComponent/InnerControl/RECurrentControlD.json"
       },
+      "GridFormingVoltageControllerA": {
+        "$ref": "Dynamics/DynamicInverterComponent/InnerControl/GridFormingVoltageControllerA.json"
+      },
       "ActivePowerDroop": {
         "$ref": "Dynamics/DynamicInverterComponent/ActivePowerControl/ActivePowerDroop.json"
       },
@@ -86,6 +92,9 @@
       "ReactiveOuterBESSController": {
         "$ref": "Dynamics/DynamicInverterComponent/ReactivePowerControl/ReactiveOuterBESSController.json"
       },
+      "ReactiveGridFormingControllerA": {
+        "$ref": "Dynamics/DynamicInverterComponent/ReactivePowerControl/ReactiveGridFormingControllerA.json"
+      },
       "VirtualInertia": {
         "$ref": "Dynamics/DynamicInverterComponent/ActivePowerControl/VirtualInertia.json"
       },
@@ -94,6 +103,9 @@
       },
       "ActiveOuterBESSController": {
         "$ref": "Dynamics/DynamicInverterComponent/ActivePowerControl/ActiveOuterBESSController.json"
+      },
+      "ActiveGridFormingControllerA": {
+        "$ref": "Dynamics/DynamicInverterComponent/ActivePowerControl/ActiveGridFormingControllerA.json"
       },
       "HybridOutputCurrentLimiter": {
         "$ref": "Dynamics/DynamicInverterComponent/CurrentLimitation/HybridOutputCurrentLimiter.json"
@@ -373,9 +385,6 @@
       },
       "GenericDER": {
         "$ref": "Dynamics/DynamicInjection/GenericDER.json"
-      },
-      "REGFMA1": {
-        "$ref": "Dynamics/DynamicInjection/REGFMA1.json"
       },
       "REGFMB1": {
         "$ref": "Dynamics/DynamicInjection/REGFMB1.json"

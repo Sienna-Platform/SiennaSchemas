@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ReactiveGridFormingControllerA",
+  "description": "Reactive power control of a grid-forming inverter with droop (WECC model REGFM_A1, PNNL-35110, Figure 3 (b)): a Q-V droop with controllers of the reactive power limits. Its output is the voltage reference of the inner control.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "description": "Unique integer identifier for this component.",
+      "type": "integer"
+    },
+    "TQf": {
+      "description": "Time constant of the reactive power measurement filter. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "mq": {
+      "description": "Q-V droop gain (pu)",
+      "type": "number"
+    },
+    "Q_lim": {
+      "description": "Reactive power limits `(Qmin, Qmax)`. Units: pu.",
+      "$ref": "../../../Core/common.json#/$defs/MinMax"
+    },
+    "kpqmax": {
+      "description": "Proportional gain of the reactive power limit controllers. Its usual value depends on the `VFlag` of the inner control (pu)",
+      "type": "number"
+    },
+    "kiqmax": {
+      "description": "Integral gain of the reactive power limit controllers. Its usual value depends on the `VFlag` of the inner control (pu/s)",
+      "type": "number"
+    },
+    "QVFlag": {
+      "description": "`true`: the plant control moves `V_ref`, and `Q_ref` starts at zero. `false`: it moves `Q_ref`, which starts at the reactive power.",
+      "type": "boolean"
+    },
+    "V_ref": {
+      "description": "Voltage reference, set by the initialization of the dynamic simulation. Units: pu.",
+      "type": "number",
+      "x-unit": "pu",
+      "default": 1.0,
+      "x-quantity": "Voltage"
+    },
+    "Q_ref": {
+      "description": "Reactive power reference, set by the initialization of the dynamic simulation. Units: pu.",
+      "type": "number",
+      "x-unit": "pu",
+      "default": 0.0,
+      "x-quantity": "ReactivePower"
+    }
+  },
+  "required": [
+    "id",
+    "TQf",
+    "mq",
+    "Q_lim",
+    "kpqmax",
+    "kiqmax",
+    "QVFlag"
+  ]
+}

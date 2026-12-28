@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GridFormingConverter",
+  "description": "Converter of a grid-forming inverter: a voltage source behind the impedance of its `RLFilter`, with a transient limit of the current (WECC model REGFM_A1, PNNL-35110, Figure 4). Positive sequence only.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "description": "Unique integer identifier for this component.",
+      "type": "integer"
+    },
+    "ImaxF": {
+      "description": "Maximum transient output current. Zero means no limit (pu)",
+      "type": "number"
+    }
+  },
+  "required": [
+    "id",
+    "ImaxF"
+  ]
+}
