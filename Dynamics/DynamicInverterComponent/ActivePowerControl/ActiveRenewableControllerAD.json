@@ -71,6 +71,12 @@
       "x-unit": "s",
       "default": 0.02
     },
+    "T_freq": {
+      "description": "Time constant of the measurement of the bus frequency. Units: s.",
+      "type": "number",
+      "x-unit": "s",
+      "default": 0.02
+    },
     "fdbd_pnts": {
       "description": "Dead band `(fdbd1, fdbd2)` of the frequency error. In pu.",
       "$ref": "../../../Core/common.json#/$defs/FdbdPnts",
