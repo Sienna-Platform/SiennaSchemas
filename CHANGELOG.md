@@ -7,6 +7,36 @@ This project is pre-1.0; any release may change schemas incompatibly.
 
 ## [Unreleased]
 
+### Added
+
+- Inverter models: `RenewableEnergyConverterTypeC` (REGC_C); `ActiveRenewableControllerAD`,
+  `ReactiveRenewableControllerAD` and `RECurrentControlD` (REEC_D); `ActiveOuterBESSController`
+  and `ReactiveOuterBESSController` for batteries; `ActiveGridFormingControllerA`,
+  `ReactiveGridFormingControllerA`, `GridFormingVoltageControllerA` and `GridFormingConverter`
+  (REGFM_A1); `ActiveGridFormingControllerB`, `ReactiveGridFormingControllerB`,
+  `GridFormingVoltageControllerB` and `LimitedPLL` (REGFM_B1).
+- Synchronous machine models: the machines `GENTPJ` and `GENQEC`, the exciters `ESST3A`, `ESAC7C`,
+  `ESST4C` and `REXS`, and the governors `GGOV3`, `HYG3`, `HYGOV4` and `HYGOVR`.
+- `DynamicGenerator.R_comp` and `X_comp`, default 0: the voltage compensation of the exciter.
+- `Plant_Flag` in the two `AB` renewable controls, default `true`. `false` is a unit without a
+  plant control.
+- `T_freq`, default 0.02 s, in `ActiveRenewableControllerAB`, `IEEEST`, `PSS2A`, `PSS2B` and
+  `PSS2C`: the time constant of the measured bus frequency.
+- `T_vlag`, default 0.001 s, in `RenewableEnergyConverterTypeA` and
+  `AggregateDistributedGenerationA`: a lag of the voltage that sets the direction of the current.
+- `RECurrentControlB.Ke`, default 0: the part of the current limit for the charge of a battery.
+
+### Changed
+
+- **Breaking:** `ActiveRenewableControllerAB.branch_id_control` is a string, as in
+  `ReactiveRenewableControllerAB`.
+- **Breaking:** `FixedFrequency.frequency` is in per unit of the system frequency, not in Hz, with
+  default 1.0. A document with 60.0 must change to 1.0.
+- **Breaking:** `DEGOV1.droop_flag`, `GeneralGovModel.R` and `ActiveRenewableControllerAB.T_pord`
+  are required.
+- The plant control fields of the two `AB` renewable controls are optional and have defaults.
+- `P_ref` of `SteamTurbineGov1`, `TGTypeI` and `TGTypeII` has the default 1.0.
+
 ## [0.6.1] - 2026-12-18
 
 0.6.1 adds units to the vocabulary. Documents written at 0.6.0 read at 0.6.1.
