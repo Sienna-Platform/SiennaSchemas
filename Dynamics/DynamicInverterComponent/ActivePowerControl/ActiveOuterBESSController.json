@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ActiveOuterBESSController",
+  "description": "Active power control of a battery plant: constant power, damping of oscillations, frequency regulation, or the last two together. Calero et al., DOI 10.1109/TSG.2020.3016298, Figure 3.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "description": "Unique integer identifier for this component.",
+      "type": "integer"
+    },
+    "FL_P": {
+      "description": "0: constant power, 1: damping of oscillations, 2: frequency regulation, 3: both.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+    },
+    "T_rf": {
+      "description": "Time constant of the frequency measurement. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "K_osc": {
+      "description": "Gain of the damping branch. In pu.",
+      "type": "number"
+    },
+    "K_w": {
+      "description": "Gain of the washout.",
+      "type": "number"
+    },
+    "T_w": {
+      "description": "Time constant of the washout. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "T_l1": {
+      "description": "Lead time constant of the first lead-lag, not used if `T_l2` is zero. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "T_l2": {
+      "description": "Lag time constant of the first lead-lag. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "T_lg1": {
+      "description": "Lead time constant of the second lead-lag, not used if `T_lg2` is zero. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "T_lg2": {
+      "description": "Lag time constant of the second lead-lag. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "K_d": {
+      "description": "Droop gain, power for each pu of frequency. Zero selects the PI control. In pu.",
+      "type": "number"
+    },
+    "db_p": {
+      "description": "Dead band of the droop, on each side of zero. In pu.",
+      "type": "number"
+    },
+    "K_pf": {
+      "description": "Proportional gain of the PI control. In pu.",
+      "type": "number"
+    },
+    "K_if": {
+      "description": "Integral gain of the PI control. In pu/s.",
+      "type": "number"
+    },
+    "K_wd": {
+      "description": "Anti-windup gain of the PI control. In 1/s.",
+      "type": "number"
+    },
+    "P_lim": {
+      "description": "Limits `(P_min, P_max)` of each branch and of the reference. They must contain zero. Units: pu.",
+      "$ref": "../../../Core/common.json#/$defs/MinMax"
+    },
+    "dP_lim": {
+      "description": "Ramp limits `(dP_min, dP_max)` of the reference, without effect on the damping branch. They must contain zero. `(-99, 99)` means no limit. Units: pu/s.",
+      "$ref": "../../../Core/common.json#/$defs/MinMax"
+    },
+    "P_ref": {
+      "description": "Active power reference, set by the initialization of the dynamic simulation. Units: pu.",
+      "type": "number",
+      "default": 1.0,
+      "x-unit": "pu",
+      "x-quantity": "ActivePower"
+    }
+  },
+  "required": [
+    "id",
+    "FL_P",
+    "T_rf",
+    "K_osc",
+    "K_w",
+    "T_w",
+    "T_l1",
+    "T_l2",
+    "T_lg1",
+    "T_lg2",
+    "K_d",
+    "db_p",
+    "K_pf",
+    "K_if",
+    "K_wd",
+    "P_lim",
+    "dP_lim"
+  ]
+}

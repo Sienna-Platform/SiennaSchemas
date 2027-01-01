@@ -74,6 +74,12 @@
       "description": "Output reactance used for the Thevenin Equivalent.",
       "type": "number",
       "default": 100000.0
+    },
+    "T_vlag": {
+      "description": "Time constant of the lag of the voltage that sets the direction of the current. 0.0 is the published model, which is unstable in many cases under faults. Units: s.",
+      "type": "number",
+      "x-unit": "s",
+      "default": 0.001
     }
   },
   "required": [

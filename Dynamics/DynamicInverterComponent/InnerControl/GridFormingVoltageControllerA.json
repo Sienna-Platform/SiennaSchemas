@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GridFormingVoltageControllerA",
+  "description": "Inner control of a grid-forming inverter with droop (WECC model REGFM_A1, PNNL-35110, Figure 3 (b)): it sets the magnitude of the internal voltage, from a control of the terminal voltage or directly from the voltage reference.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "description": "Unique integer identifier for this component.",
+      "type": "integer"
+    },
+    "TVf": {
+      "description": "Time constant of the voltage measurement filter. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "kpv": {
+      "description": "Proportional gain of the voltage controller (pu)",
+      "type": "number"
+    },
+    "kiv": {
+      "description": "Integral gain of the voltage controller, above zero (pu/s)",
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "E_lim": {
+      "description": "Limits of the internal voltage `(Emin, Emax)`. Units: pu.",
+      "$ref": "../../../Core/common.json#/$defs/MinMax"
+    },
+    "VFlag": {
+      "description": "`true`: control the terminal voltage. `false`: the droop sets the internal voltage.",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "TVf",
+    "kpv",
+    "kiv",
+    "E_lim",
+    "VFlag"
+  ]
+}

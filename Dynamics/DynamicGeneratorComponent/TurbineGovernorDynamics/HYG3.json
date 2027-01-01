@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HYG3",
+  "description": "WECC hydro governor and turbine HYG3, with a PID control or a double derivative control. HYG3 in PSS/E and PSLF.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "description": "Unique integer identifier for this component.",
+      "type": "integer"
+    },
+    "PID_Flag": {
+      "description": "`true`: PID control. `false`: double derivative control.",
+      "type": "boolean"
+    },
+    "R_gate": {
+      "description": "Droop of the gate command. Units: pu.",
+      "type": "number"
+    },
+    "R_elec": {
+      "description": "Droop of the electrical power. Units: pu.",
+      "type": "number"
+    },
+    "Tt": {
+      "description": "Time constant of the electrical power. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "Td": {
+      "description": "Time constant of the input. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "K1": {
+      "description": "Derivative gain.",
+      "type": "number"
+    },
+    "K2": {
+      "description": "Proportional gain of the PID control, or gain of the double derivative.",
+      "type": "number"
+    },
+    "Ki": {
+      "description": "Integral gain.",
+      "type": "number"
+    },
+    "Tf": {
+      "description": "Time constant of the derivatives, above zero. Units: s.",
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "x-unit": "s"
+    },
+    "Kg": {
+      "description": "Gate servo gain.",
+      "type": "number"
+    },
+    "Tp": {
+      "description": "Gate servo time constant. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "V_lim": {
+      "description": "Rate limits of the gate `(closing, opening)`, in pu/s.",
+      "$ref": "../../../Core/common.json#/$defs/MinMax"
+    },
+    "G_lim": {
+      "description": "Position limits of the gate. Units: pu.",
+      "$ref": "../../../Core/common.json#/$defs/MinMax"
+    },
+    "Tw": {
+      "description": "Water inertia time constant, above zero. Units: s.",
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "x-unit": "s"
+    },
+    "At": {
+      "description": "Turbine gain, above zero.",
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "q_nl": {
+      "description": "No-load flow of the turbine at the nominal head.",
+      "type": "number"
+    },
+    "D_turb": {
+      "description": "Turbine damping factor.",
+      "type": "number"
+    },
+    "h0": {
+      "description": "Nominal head of the turbine, above zero.",
+      "default": 1.0,
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "gate_curve": {
+      "description": "Power of the turbine by gate position, as increasing points `(x = gate, y = power)`. The points (0, 0) and (1, 1) are added if they are not there. Empty means a straight line.",
+      "type": "array",
+      "items": {
+        "$ref": "../../../Core/common.json#/$defs/TwoDimensionalFunctionPoint"
+      }
+    },
+    "T_rate": {
+      "description": "Turbine rating. Zero means the base power of the generator. Units: MW.",
+      "default": 0.0,
+      "type": "number",
+      "x-unit": "MW"
+    },
+    "db": {
+      "description": "Speed deviation without a response of the governor. Units: pu.",
+      "default": 0.0,
+      "type": "number"
+    },
+    "P_ref": {
+      "description": "Reference Power Set-point. Units: pu.",
+      "default": 1.0,
+      "type": "number"
+    }
+  },
+  "required": [
+    "id",
+    "PID_Flag",
+    "R_gate",
+    "R_elec",
+    "Tt",
+    "Td",
+    "K1",
+    "K2",
+    "Ki",
+    "Tf",
+    "Kg",
+    "Tp",
+    "V_lim",
+    "G_lim",
+    "Tw",
+    "At",
+    "q_nl",
+    "D_turb"
+  ]
+}

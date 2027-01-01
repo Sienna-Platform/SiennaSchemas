@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ReactiveOuterBESSController",
+  "description": "Reactive power control of a battery plant: constant reactive power, constant power factor or voltage regulation. Calero et al., DOI 10.1109/TSG.2020.3016298, Figure 4.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "description": "Unique integer identifier for this component.",
+      "type": "integer"
+    },
+    "FL_Q": {
+      "description": "0: constant reactive power, 1: constant power factor, 2: voltage regulation.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2
+    },
+    "T_p": {
+      "description": "Time constant of the active power measurement. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "T_rv": {
+      "description": "Time constant of the voltage measurement. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "db_q": {
+      "description": "Dead band of the voltage error, on each side of zero. In pu.",
+      "type": "number"
+    },
+    "Kp_vr": {
+      "description": "Proportional gain of the voltage control. In pu.",
+      "type": "number"
+    },
+    "Ki_vr": {
+      "description": "Integral gain of the voltage control. In pu/s.",
+      "type": "number"
+    },
+    "Q_lim": {
+      "description": "Limits `(Q_min, Q_max)` of the reference. Units: pu.",
+      "$ref": "../../../Core/common.json#/$defs/MinMax"
+    },
+    "QP_ratio": {
+      "description": "Reactive power for each pu of active power with `FL_Q` = 1, set by the initialization of the dynamic simulation.",
+      "type": "number",
+      "default": 0.0
+    },
+    "Q_ref": {
+      "description": "Reactive power reference, set by the initialization of the dynamic simulation. Units: pu.",
+      "type": "number",
+      "default": 1.0,
+      "x-unit": "pu",
+      "x-quantity": "ReactivePower"
+    },
+    "V_ref": {
+      "description": "Voltage reference, set by the initialization of the dynamic simulation. Units: pu.",
+      "type": "number",
+      "default": 1.0,
+      "x-unit": "pu",
+      "x-quantity": "Voltage"
+    }
+  },
+  "required": [
+    "id",
+    "FL_Q",
+    "T_p",
+    "T_rv",
+    "db_q",
+    "Kp_vr",
+    "Ki_vr",
+    "Q_lim"
+  ]
+}

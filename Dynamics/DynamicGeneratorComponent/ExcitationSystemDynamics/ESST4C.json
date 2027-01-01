@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ESST4C",
+  "description": "IEEE 421.5 (2016) type ST4C static excitation system: a voltage regulator, a field voltage regulator and a compound source. ST4C in PSS/E, and ESST4C in PSLF.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "description": "Unique integer identifier for this component.",
+      "type": "integer"
+    },
+    "Tr": {
+      "description": "Voltage measurement time constant. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "K_pr": {
+      "description": "Voltage regulator proportional gain.",
+      "type": "number"
+    },
+    "K_ir": {
+      "description": "Voltage regulator integral gain.",
+      "type": "number"
+    },
+    "Vr_lim": {
+      "description": "Limits of the voltage regulator output `(Vr_min, Vr_max)`. Units: pu.",
+      "$ref": "../../../Core/common.json#/$defs/MinMax"
+    },
+    "K_pm": {
+      "description": "Field voltage regulator proportional gain.",
+      "type": "number"
+    },
+    "K_im": {
+      "description": "Field voltage regulator integral gain.",
+      "type": "number"
+    },
+    "Vm_lim": {
+      "description": "Limits of the field voltage regulator output `(Vm_min, Vm_max)`. Units: pu.",
+      "$ref": "../../../Core/common.json#/$defs/MinMax"
+    },
+    "Ta": {
+      "description": "Time constant of the bridge. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "Va_lim": {
+      "description": "Limits of the bridge `(Va_min, Va_max)`. Units: pu.",
+      "$ref": "../../../Core/common.json#/$defs/MinMax"
+    },
+    "Kg": {
+      "description": "Feedback gain of the field voltage regulator.",
+      "type": "number"
+    },
+    "Tg": {
+      "description": "Feedback time constant of the field voltage regulator. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "VG_max": {
+      "description": "Maximum feedback of the field voltage regulator. Units: pu.",
+      "type": "number"
+    },
+    "Kp": {
+      "description": "Potential gain of the power source.",
+      "type": "number"
+    },
+    "Ki": {
+      "description": "Current gain of the power source.",
+      "type": "number"
+    },
+    "Xl": {
+      "description": "Reactance of the power source. Units: pu.",
+      "type": "number",
+      "x-unit": "pu",
+      "x-quantity": "Reactance"
+    },
+    "thetap": {
+      "description": "Phase angle of the potential gain `Kp`. Units: degrees.",
+      "type": "number"
+    },
+    "Kc": {
+      "description": "Rectifier loading factor proportional to the commutating reactance.",
+      "type": "number"
+    },
+    "VB_max": {
+      "description": "Maximum voltage of the power source. Units: pu.",
+      "type": "number"
+    },
+    "SW1_Flag": {
+      "description": "Power source: 1 from the terminal of the generator, 2 independent of it.",
+      "default": 1,
+      "type": "integer"
+    },
+    "V_ref": {
+      "description": "Reference Voltage Set-point. Units: pu.",
+      "default": 1.0,
+      "type": "number",
+      "x-unit": "pu",
+      "x-quantity": "Voltage"
+    }
+  },
+  "required": [
+    "id",
+    "Tr",
+    "K_pr",
+    "K_ir",
+    "Vr_lim",
+    "K_pm",
+    "K_im",
+    "Vm_lim",
+    "Ta",
+    "Va_lim",
+    "Kg",
+    "Tg",
+    "VG_max",
+    "Kp",
+    "Ki",
+    "Xl",
+    "thetap",
+    "Kc",
+    "VB_max"
+  ]
+}

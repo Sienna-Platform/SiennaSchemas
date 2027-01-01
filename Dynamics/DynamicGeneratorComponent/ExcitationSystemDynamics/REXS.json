@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "REXS",
+  "description": "General purpose rotating excitation system. REXSYS or REXSY1 in PSS/E, and REXS in PSLF.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "description": "Unique integer identifier for this component.",
+      "type": "integer"
+    },
+    "Tr": {
+      "description": "Voltage measurement time constant. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "K_vp": {
+      "description": "Voltage regulator proportional gain.",
+      "type": "number"
+    },
+    "K_vi": {
+      "description": "Voltage regulator integral gain.",
+      "type": "number"
+    },
+    "Vi_max": {
+      "description": "Limit of the voltage regulator input. Zero means no limit. Units: pu.",
+      "type": "number"
+    },
+    "Ta": {
+      "description": "Time constant of the regulator output. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "Tb1": {
+      "description": "First lag time constant. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "Tc1": {
+      "description": "First lead time constant. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "Tb2": {
+      "description": "Second lag time constant. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "Tc2": {
+      "description": "Second lead time constant. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "Vr_lim": {
+      "description": "Limits of the regulator output `(Vr_min, Vr_max)`. Units: pu.",
+      "$ref": "../../../Core/common.json#/$defs/MinMax"
+    },
+    "Kf": {
+      "description": "Rate feedback gain.",
+      "type": "number"
+    },
+    "Tf": {
+      "description": "Rate feedback time constant, above zero. Units: s.",
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "x-unit": "s"
+    },
+    "T_f1": {
+      "description": "Lead time constant of the feedback. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "T_f2": {
+      "description": "Lag time constant of the feedback. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "feedback_flag": {
+      "description": "Signal of the rate feedback: 0 regulator output, 1 exciter field current, 2 generator field voltage.",
+      "type": "integer"
+    },
+    "K_ip": {
+      "description": "Field current regulator proportional gain.",
+      "type": "number"
+    },
+    "K_ii": {
+      "description": "Field current regulator integral gain.",
+      "type": "number"
+    },
+    "Tp": {
+      "description": "Time constant of the field current bridge. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "Vf_lim": {
+      "description": "Limits of the field current bridge `(Vf_min, Vf_max)`. Units: pu.",
+      "$ref": "../../../Core/common.json#/$defs/MinMax"
+    },
+    "Kh": {
+      "description": "Feedback gain of the exciter field current.",
+      "type": "number"
+    },
+    "Kc": {
+      "description": "Rectifier loading factor proportional to the commutating reactance.",
+      "type": "number"
+    },
+    "Kd": {
+      "description": "Demagnetizing factor, function of the exciter reactances.",
+      "type": "number"
+    },
+    "Ke": {
+      "description": "Exciter constant of the self-excited field.",
+      "type": "number"
+    },
+    "Te": {
+      "description": "Exciter time constant, above zero. Units: s.",
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "x-unit": "s"
+    },
+    "E_sat": {
+      "description": "Exciter output voltages for the saturation factors: (E1, E2).",
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "Se": {
+      "description": "Exciter saturation factors at these voltages: (Se(E1), Se(E2)).",
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "F_1imf": {
+      "description": "Dependence of the limits `Vr_lim` and `Vf_lim` on the terminal voltage: 0 constant, 1 in proportion.",
+      "default": 0.0,
+      "type": "number"
+    },
+    "limit_flag": {
+      "description": "Base of the limits `Vr_lim` and `Vf_lim`: 0 exciter field current, 1 exciter voltage, which multiplies them by `Ke + Kd + Se`.",
+      "default": 0,
+      "type": "integer"
+    },
+    "Xc": {
+      "description": "Compounding reactance of the terminal current. Units: pu.",
+      "default": 0.0,
+      "type": "number",
+      "x-unit": "pu",
+      "x-quantity": "Reactance"
+    },
+    "VC_max": {
+      "description": "Maximum compounding voltage. Units: pu.",
+      "default": 0.0,
+      "type": "number"
+    },
+    "speed_flag": {
+      "description": "`true`: the field voltage is in proportion to the speed.",
+      "default": false,
+      "type": "boolean"
+    },
+    "V_ref": {
+      "description": "Reference Voltage Set-point. Units: pu.",
+      "default": 1.0,
+      "type": "number",
+      "x-unit": "pu",
+      "x-quantity": "Voltage"
+    }
+  },
+  "required": [
+    "id",
+    "Tr",
+    "K_vp",
+    "K_vi",
+    "Vi_max",
+    "Ta",
+    "Tb1",
+    "Tc1",
+    "Tb2",
+    "Tc2",
+    "Vr_lim",
+    "Kf",
+    "Tf",
+    "T_f1",
+    "T_f2",
+    "feedback_flag",
+    "K_ip",
+    "K_ii",
+    "Tp",
+    "Vf_lim",
+    "Kh",
+    "Kc",
+    "Kd",
+    "Ke",
+    "Te",
+    "E_sat",
+    "Se"
+  ]
+}

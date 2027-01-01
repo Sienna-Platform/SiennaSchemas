@@ -25,7 +25,8 @@
     },
     "P_ref": {
       "description": "Reference power set-point",
-      "type": "number"
+      "type": "number",
+      "default": 1.0
     }
   },
   "required": [

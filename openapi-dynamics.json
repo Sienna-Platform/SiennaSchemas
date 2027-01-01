@@ -17,6 +17,12 @@
       "RenewableEnergyVoltageConverterTypeA": {
         "$ref": "Dynamics/DynamicInverterComponent/Converter/RenewableEnergyVoltageConverterTypeA.json"
       },
+      "RenewableEnergyConverterTypeC": {
+        "$ref": "Dynamics/DynamicInverterComponent/Converter/RenewableEnergyConverterTypeC.json"
+      },
+      "GridFormingConverter": {
+        "$ref": "Dynamics/DynamicInverterComponent/Converter/GridFormingConverter.json"
+      },
       "FixedDCSource": {
         "$ref": "Dynamics/DynamicInverterComponent/DCSource/FixedDCSource.json"
       },
@@ -41,6 +47,9 @@
       "ReducedOrderPLL": {
         "$ref": "Dynamics/DynamicInverterComponent/ReferenceFrameRotation/ReducedOrderPLL.json"
       },
+      "LimitedPLL": {
+        "$ref": "Dynamics/DynamicInverterComponent/ReferenceFrameRotation/LimitedPLL.json"
+      },
       "CurrentModeControl": {
         "$ref": "Dynamics/DynamicInverterComponent/InnerControl/CurrentModeControl.json"
       },
@@ -49,6 +58,15 @@
       },
       "VoltageModeControl": {
         "$ref": "Dynamics/DynamicInverterComponent/InnerControl/VoltageModeControl.json"
+      },
+      "RECurrentControlD": {
+        "$ref": "Dynamics/DynamicInverterComponent/InnerControl/RECurrentControlD.json"
+      },
+      "GridFormingVoltageControllerA": {
+        "$ref": "Dynamics/DynamicInverterComponent/InnerControl/GridFormingVoltageControllerA.json"
+      },
+      "GridFormingVoltageControllerB": {
+        "$ref": "Dynamics/DynamicInverterComponent/InnerControl/GridFormingVoltageControllerB.json"
       },
       "ActivePowerDroop": {
         "$ref": "Dynamics/DynamicInverterComponent/ActivePowerControl/ActivePowerDroop.json"
@@ -74,8 +92,32 @@
       "ReactiveVirtualOscillator": {
         "$ref": "Dynamics/DynamicInverterComponent/ReactivePowerControl/ReactiveVirtualOscillator.json"
       },
+      "ReactiveRenewableControllerAD": {
+        "$ref": "Dynamics/DynamicInverterComponent/ReactivePowerControl/ReactiveRenewableControllerAD.json"
+      },
+      "ReactiveOuterBESSController": {
+        "$ref": "Dynamics/DynamicInverterComponent/ReactivePowerControl/ReactiveOuterBESSController.json"
+      },
+      "ReactiveGridFormingControllerA": {
+        "$ref": "Dynamics/DynamicInverterComponent/ReactivePowerControl/ReactiveGridFormingControllerA.json"
+      },
+      "ReactiveGridFormingControllerB": {
+        "$ref": "Dynamics/DynamicInverterComponent/ReactivePowerControl/ReactiveGridFormingControllerB.json"
+      },
       "VirtualInertia": {
         "$ref": "Dynamics/DynamicInverterComponent/ActivePowerControl/VirtualInertia.json"
+      },
+      "ActiveRenewableControllerAD": {
+        "$ref": "Dynamics/DynamicInverterComponent/ActivePowerControl/ActiveRenewableControllerAD.json"
+      },
+      "ActiveOuterBESSController": {
+        "$ref": "Dynamics/DynamicInverterComponent/ActivePowerControl/ActiveOuterBESSController.json"
+      },
+      "ActiveGridFormingControllerA": {
+        "$ref": "Dynamics/DynamicInverterComponent/ActivePowerControl/ActiveGridFormingControllerA.json"
+      },
+      "ActiveGridFormingControllerB": {
+        "$ref": "Dynamics/DynamicInverterComponent/ActivePowerControl/ActiveGridFormingControllerB.json"
       },
       "HybridOutputCurrentLimiter": {
         "$ref": "Dynamics/DynamicInverterComponent/CurrentLimitation/HybridOutputCurrentLimiter.json"
@@ -158,6 +200,18 @@
       "ST8C": {
         "$ref": "Dynamics/DynamicGeneratorComponent/ExcitationSystemDynamics/ST8C.json"
       },
+      "ESST3A": {
+        "$ref": "Dynamics/DynamicGeneratorComponent/ExcitationSystemDynamics/ESST3A.json"
+      },
+      "ESAC7C": {
+        "$ref": "Dynamics/DynamicGeneratorComponent/ExcitationSystemDynamics/ESAC7C.json"
+      },
+      "ESST4C": {
+        "$ref": "Dynamics/DynamicGeneratorComponent/ExcitationSystemDynamics/ESST4C.json"
+      },
+      "REXS": {
+        "$ref": "Dynamics/DynamicGeneratorComponent/ExcitationSystemDynamics/REXS.json"
+      },
       "AndersonFouadMachine": {
         "$ref": "Dynamics/DynamicGeneratorComponent/SynchronousMachineDynamics/AndersonFouadMachine.json"
       },
@@ -202,6 +256,12 @@
       },
       "SimpleMarconatoMachine": {
         "$ref": "Dynamics/DynamicGeneratorComponent/SynchronousMachineDynamics/SimpleMarconatoMachine.json"
+      },
+      "GENTPJ": {
+        "$ref": "Dynamics/DynamicGeneratorComponent/SynchronousMachineDynamics/GENTPJ.json"
+      },
+      "GENQEC": {
+        "$ref": "Dynamics/DynamicGeneratorComponent/SynchronousMachineDynamics/GENQEC.json"
       },
       "IEEEST": {
         "$ref": "Dynamics/DynamicGeneratorComponent/PowerSystemStabilizerDynamics/IEEEST.json"
@@ -269,6 +329,18 @@
       "WPIDHY": {
         "$ref": "Dynamics/DynamicGeneratorComponent/TurbineGovernorDynamics/WPIDHY.json"
       },
+      "GGOV3": {
+        "$ref": "Dynamics/DynamicGeneratorComponent/TurbineGovernorDynamics/GGOV3.json"
+      },
+      "HYG3": {
+        "$ref": "Dynamics/DynamicGeneratorComponent/TurbineGovernorDynamics/HYG3.json"
+      },
+      "HYGOV4": {
+        "$ref": "Dynamics/DynamicGeneratorComponent/TurbineGovernorDynamics/HYGOV4.json"
+      },
+      "HYGOVR": {
+        "$ref": "Dynamics/DynamicGeneratorComponent/TurbineGovernorDynamics/HYGOVR.json"
+      },
       "FrequencyRideThroughPnts": {
         "$ref": "Dynamics/DynamicInjection/GenericDER.json#/$defs/FrequencyRideThroughPnts"
       },
@@ -325,6 +397,9 @@
       },
       "GenericDER": {
         "$ref": "Dynamics/DynamicInjection/GenericDER.json"
+      },
+      "TwoDimensionalFunctionPoint": {
+        "$ref": "Core/common.json#/$defs/TwoDimensionalFunctionPoint"
       }
     }
   }

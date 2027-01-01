@@ -138,6 +138,12 @@
       },
       "minItems": 2,
       "maxItems": 2
+    },
+    "T_freq": {
+      "description": "Time constant of the measurement of the bus frequency. Units: s.",
+      "type": "number",
+      "x-unit": "s",
+      "default": 0.02
     }
   },
   "required": [

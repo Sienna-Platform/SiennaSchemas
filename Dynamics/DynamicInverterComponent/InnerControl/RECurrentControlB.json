@@ -54,6 +54,13 @@
     "I_max": {
       "description": "Maximum limit on total converter current",
       "type": "number"
+    },
+    "Ke": {
+      "description": "Lower limit of the active current, `Ip_min = -Ke Ip_max`. 0 for a generator, 1 for a battery that can charge at its full current.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.0
     }
   },
   "required": [

@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ReactiveRenewableControllerAD",
+  "description": "Reactive power part of the WECC generic electrical control REEC_D, with the plant control REPC_A. WECC memo RES Modeling Updates, Rev27b, February 2023, Figure 3.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "description": "Unique integer identifier for this component",
+      "type": "integer"
+    },
+    "PF_Flag": {
+      "description": "`true`: constant power factor. `false`: the reference of the outer control.",
+      "type": "boolean"
+    },
+    "V_Flag": {
+      "description": "`true`: PI control of the reactive power. `false`: the reference is a voltage.",
+      "type": "boolean"
+    },
+    "T_p": {
+      "description": "Time constant of the active power measurement. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "Q_lim_inner": {
+      "description": "Limits `(qvmin, qvmax)` of the reactive power or voltage reference. In pu.",
+      "$ref": "../../../Core/common.json#/$defs/MinMax"
+    },
+    "V_lim": {
+      "description": "Limits of the voltage reference. In pu.",
+      "$ref": "../../../Core/common.json#/$defs/MinMax"
+    },
+    "V_ref1": {
+      "description": "Bias of the voltage reference, used only with `V_Flag = false`. In pu.",
+      "type": "number"
+    },
+    "K_qp": {
+      "description": "Proportional gain of the reactive power control. In pu.",
+      "type": "number"
+    },
+    "K_qi": {
+      "description": "Integral gain of the reactive power control. In pu/s.",
+      "type": "number"
+    },
+    "Plant_Flag": {
+      "description": "`true`: use the plant control REPC_A. `false`: the reference goes straight to the electrical control. Both outer controls need the same value.",
+      "type": "boolean",
+      "default": true
+    },
+    "bus_control": {
+      "description": "Bus that the plant control measures. `0` is the bus of the device.",
+      "type": "integer",
+      "default": 0
+    },
+    "from_branch_control": {
+      "description": "From bus of the branch that the plant control measures. `0` is the output of the device.",
+      "type": "integer",
+      "default": 0
+    },
+    "to_branch_control": {
+      "description": "To bus of the branch that the plant control measures. `0` is the output of the device.",
+      "type": "integer",
+      "default": 0
+    },
+    "branch_id_control": {
+      "description": "Circuit of the branch that the plant control measures.",
+      "type": "string",
+      "default": "0"
+    },
+    "VC_Flag": {
+      "description": "Voltage of the plant control. `true`: line drop compensation. `false`: reactive droop.",
+      "type": "boolean",
+      "default": false
+    },
+    "Ref_Flag": {
+      "description": "`true`: the plant control holds the voltage. `false`: it holds the reactive power.",
+      "type": "boolean",
+      "default": false
+    },
+    "T_fltr": {
+      "description": "Time constant of the measured voltage or reactive power. Units: s.",
+      "type": "number",
+      "x-unit": "s",
+      "default": 0.02
+    },
+    "K_p": {
+      "description": "Proportional gain of the reactive power or voltage control of the plant. In pu.",
+      "type": "number",
+      "default": 0.0
+    },
+    "K_i": {
+      "description": "Integral gain of the reactive power or voltage control of the plant. In pu/s.",
+      "type": "number",
+      "default": 0.0
+    },
+    "T_ft": {
+      "description": "Lead time constant of the reactive output of the plant control. Units: s.",
+      "type": "number",
+      "x-unit": "s",
+      "default": 0.0
+    },
+    "T_fv": {
+      "description": "Lag time constant of the reactive output of the plant control. Units: s.",
+      "type": "number",
+      "x-unit": "s",
+      "default": 0.05
+    },
+    "V_frz": {
+      "description": "Voltage below which the integrator of the plant control stops. In pu.",
+      "type": "number",
+      "default": 0.0
+    },
+    "R_c": {
+      "description": "Resistance of the line drop compensation of the plant control. In pu.",
+      "type": "number",
+      "default": 0.0
+    },
+    "X_c": {
+      "description": "Reactance of the line drop compensation of the plant control. In pu.",
+      "type": "number",
+      "default": 0.0
+    },
+    "K_c": {
+      "description": "Gain of the reactive droop of the plant control. In pu.",
+      "type": "number",
+      "default": 0.0
+    },
+    "e_lim": {
+      "description": "Limits of the voltage or reactive power error. In pu.",
+      "$ref": "../../../Core/common.json#/$defs/MinMax",
+      "default": {
+        "min": -99.0,
+        "max": 99.0
+      }
+    },
+    "dbd_pnts": {
+      "description": "Dead band `(dbd1, dbd2)` of the voltage or reactive power error. In pu.",
+      "$ref": "../../../Core/common.json#/$defs/DbdPnts",
+      "default": {
+        "dbd1": 0.0,
+        "dbd2": 0.0
+      }
+    },
+    "Q_lim": {
+      "description": "Limits of the reactive output of the plant control. In pu.",
+      "$ref": "../../../Core/common.json#/$defs/MinMax",
+      "default": {
+        "min": -99.0,
+        "max": 99.0
+      }
+    },
+    "QP_ratio": {
+      "description": "Reactive power for each pu of active power with `PF_Flag = true`, set by the initialization of the dynamic simulation.",
+      "type": "number",
+      "default": 0.0
+    },
+    "Q_ref": {
+      "description": "Reference of the reactive power, set by the initialization of the dynamic simulation. Units: pu.",
+      "type": "number",
+      "default": 1.0,
+      "x-unit": "pu",
+      "x-quantity": "ReactivePower"
+    },
+    "V_ref": {
+      "description": "Reference of the voltage, set by the initialization of the dynamic simulation. Units: pu.",
+      "type": "number",
+      "default": 1.0,
+      "x-unit": "pu",
+      "x-quantity": "Voltage"
+    }
+  },
+  "required": [
+    "id",
+    "PF_Flag",
+    "V_Flag",
+    "T_p",
+    "Q_lim_inner",
+    "V_lim",
+    "V_ref1",
+    "K_qp",
+    "K_qi"
+  ]
+}

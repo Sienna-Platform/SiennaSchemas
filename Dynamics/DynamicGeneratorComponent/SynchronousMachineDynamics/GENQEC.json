@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GENQEC",
+  "description": "WECC synchronous machine GENQEC, with the same saturation in the two axes and a compensation of the field current. GENQECU in PSS/E, and GENQEC in PSLF.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "description": "Unique integer identifier for this component.",
+      "type": "integer"
+    },
+    "R": {
+      "description": "Armature resistance. Units: pu.",
+      "type": "number",
+      "x-unit": "pu",
+      "x-quantity": "Resistance"
+    },
+    "Td0_p": {
+      "description": "Time constant of transient d-axis voltage, above zero. Units: s.",
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "x-unit": "s"
+    },
+    "Td0_pp": {
+      "description": "Time constant of sub-transient d-axis voltage. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "Tq0_p": {
+      "description": "Time constant of transient q-axis voltage. Zero for a salient pole machine, which has `Xq_p = Xq`. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "Tq0_pp": {
+      "description": "Time constant of sub-transient q-axis voltage. Units: s.",
+      "type": "number",
+      "x-unit": "s"
+    },
+    "Xd": {
+      "description": "Unsaturated synchronous reactance in d-axis. Units: pu.",
+      "type": "number",
+      "x-unit": "pu",
+      "x-quantity": "Reactance"
+    },
+    "Xq": {
+      "description": "Unsaturated synchronous reactance in q-axis. Units: pu.",
+      "type": "number",
+      "x-unit": "pu",
+      "x-quantity": "Reactance"
+    },
+    "Xd_p": {
+      "description": "Unsaturated transient reactance in d-axis. Units: pu.",
+      "type": "number",
+      "x-unit": "pu",
+      "x-quantity": "Reactance"
+    },
+    "Xq_p": {
+      "description": "Unsaturated transient reactance in q-axis. Units: pu.",
+      "type": "number",
+      "x-unit": "pu",
+      "x-quantity": "Reactance"
+    },
+    "Xd_pp": {
+      "description": "Unsaturated sub-transient reactance in d-axis. Units: pu.",
+      "type": "number",
+      "x-unit": "pu",
+      "x-quantity": "Reactance"
+    },
+    "Xq_pp": {
+      "description": "Unsaturated sub-transient reactance in q-axis. Units: pu.",
+      "type": "number",
+      "x-unit": "pu",
+      "x-quantity": "Reactance"
+    },
+    "Xl": {
+      "description": "Stator leakage reactance. Units: pu.",
+      "type": "number",
+      "x-unit": "pu",
+      "x-quantity": "Reactance"
+    },
+    "Se": {
+      "description": "Saturation factors at 1.0 and 1.2 pu flux. A zero value means no saturation.",
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "Kw": {
+      "description": "Compensation factor of the field current.",
+      "default": 0.0,
+      "type": "number"
+    },
+    "sat_flag": {
+      "description": "Saturation function: 0 exponential, 1 scaled quadratic, 2 quadratic.",
+      "default": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "id",
+    "R",
+    "Td0_p",
+    "Td0_pp",
+    "Tq0_p",
+    "Tq0_pp",
+    "Xd",
+    "Xq",
+    "Xd_p",
+    "Xq_p",
+    "Xd_pp",
+    "Xq_pp",
+    "Xl",
+    "Se"
+  ]
+}

@@ -88,6 +88,12 @@
     "Vcl": {
       "description": "Cutoff limiter lower bound",
       "type": "number"
+    },
+    "T_freq": {
+      "description": "Time constant of the measurement of the bus frequency. Units: s.",
+      "type": "number",
+      "x-unit": "s",
+      "default": 0.02
     }
   },
   "required": [
