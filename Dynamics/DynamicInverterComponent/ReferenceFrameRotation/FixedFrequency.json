@@ -7,14 +7,15 @@
       "type": "integer"
     },
     "frequency": {
-      "description": "Reference frequency, per unit of the system frequency. In pu.",
+      "description": "Reference frequency, in natural units. Units: Hz.",
       "type": "number",
       "exclusiveMinimum": 0,
-      "default": 1.0
+      "x-unit": "Hz"
     }
   },
   "required": [
-    "id"
+    "id",
+    "frequency"
   ],
   "title": "FixedFrequency",
   "type": "object"

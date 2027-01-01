@@ -30,8 +30,6 @@ This project is pre-1.0; any release may change schemas incompatibly.
 
 - **Breaking:** `ActiveRenewableControllerAB.branch_id_control` is a string, as in
   `ReactiveRenewableControllerAB`.
-- **Breaking:** `FixedFrequency.frequency` is in per unit of the system frequency, not in Hz, with
-  default 1.0. A document with 60.0 must change to 1.0.
 - **Breaking:** `DEGOV1.droop_flag`, `GeneralGovModel.R` and `ActiveRenewableControllerAB.T_pord`
   are required.
 - The plant control fields of the two `AB` renewable controls are optional and have defaults.
